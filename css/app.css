@@ -44,11 +44,8 @@ a { color: inherit; }
 #bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; background: #000; }
 /* each layer is painted once by JS; only transform/opacity change afterwards (compositor, no repaint) */
 .bg-layer { position: absolute; left: -35%; top: -35%; width: 170%; height: 170%; opacity: 0; transform: scale(1.12);
-  transition: opacity 1.5s ease; will-change: opacity; }
-.bg-layer.on { opacity: 1; }
-body.np-open .bg-layer.on { animation: bg-drift 150s linear infinite; will-change: transform, opacity; }
-body.np-open .bg-layer.b.on { animation-direction: reverse; animation-duration: 190s; }
-@keyframes bg-drift { from { transform: rotate(0deg) scale(1.12); } to { transform: rotate(360deg) scale(1.12); } }
+  transition: opacity 1.5s ease; }
+.bg-layer.on { opacity: .82; }
 .bg-shade { position: absolute; inset: 0;
   background: radial-gradient(120% 70% at 50% 108%, rgba(0,0,0,.0), rgba(0,0,0,calc(var(--shade) + .22))),
               linear-gradient(180deg, rgba(0,0,0,calc(var(--shade) + .08)) 0%, rgba(0,0,0,var(--shade)) 45%, rgba(0,0,0,calc(var(--shade) + .2)) 100%); }
@@ -389,12 +386,12 @@ body.is-paused .eq i { animation-play-state: paused; }
 .ly-line.far { visibility: hidden; will-change: auto; } /* off screen: not drawn */
 .ly-inner { font-size: clamp(27px, 8.1vw, 36px); font-weight: 800; line-height: 1.2; letter-spacing: -.016em;
   --sa: .45; --ua: .45;
-  filter: blur(calc(var(--blur) * 1px)) drop-shadow(0 0 0 rgba(255,255,255,0)) drop-shadow(0 0 0 rgba(255,255,255,0));
+  filter: blur(calc(var(--blur) * 1px));
   transition: filter .9s ease, --sa .8s ease, --ua .8s ease; }
 .ly-line[dir="rtl"] { --gdir: 270deg; }
 .ly-line[dir="rtl"] .ly-inner { text-align: right; font-family: 'Heebo', 'Inter', system-ui, sans-serif; }
-.ly-line.active .ly-inner { --sa: 1; --ua: .42; filter: blur(0px) drop-shadow(0 0 2px rgba(255,255,255,.14)) drop-shadow(0 0 18px rgba(255,255,255,.18)); }
-.lyrics.manual .ly-line:not(.active) .ly-inner { --sa: .62; --ua: .62; filter: blur(0px) drop-shadow(0 0 0 rgba(255,255,255,0)) drop-shadow(0 0 0 rgba(255,255,255,0)); }
+.ly-line.active .ly-inner { --sa: 1; --ua: .42; filter: none; } /* no filter on the line that repaints every frame: the letters carry their own glow */
+.lyrics.manual .ly-line:not(.active) .ly-inner { --sa: .62; --ua: .62; filter: none; }
 .lyrics.plain .ly-line .ly-inner { --sa: .9; --ua: .9; transform: none; filter: none; font-size: clamp(24px, 7vw, 30px); }
 
 /* Each letter: fill sweeps with a short soft edge; size/height come from JS springs;

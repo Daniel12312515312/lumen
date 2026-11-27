@@ -19,7 +19,7 @@ function paint(canvas, img) {
   const H = canvas.height = Math.max(120, Math.round(W * innerHeight / innerWidth));
   const ctx = canvas.getContext('2d');
   ctx.clearRect(0, 0, W, H);
-  ctx.filter = 'blur(8px) saturate(2.2) brightness(1.5)'; // one-time cost
+  ctx.filter = 'blur(8px) saturate(2.1) brightness(1.35)'; // one-time cost
   const base = Math.max(W, H);
   for (const L of LAYERS) {
     const size = base * L.s;
