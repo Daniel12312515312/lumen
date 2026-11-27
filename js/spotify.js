@@ -43,7 +43,7 @@ async function req(method, path, { query, body, retried = false } = {}) {
   const text = await res.text();
   let data = null;
   try { data = text ? JSON.parse(text) : null; } catch { /* empty / non-JSON body */ }
-  if (!res.ok) throw new ApiError(res.status, data?.error?.message || res.statusText || (res.status === 429 ? 'Spotify asked Lumen to slow down — wait a minute' : `Request failed (${res.status})`), data?.error?.reason);
+  if (!res.ok) throw new ApiError(res.status, data?.error?.message || res.statusText || (res.status === 429 ? 'Spotify asked Lumen to slow down — wait a minute' : `Spotify refused the request (${res.status}${text ? ': ' + text.slice(0, 80).replace(/\s+/g, ' ') : ', no details'})`), data?.error?.reason);
   return data;
 }
 
