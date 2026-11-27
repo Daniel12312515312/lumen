@@ -79,7 +79,7 @@ async function runJob() {
       done();
       break;
     }
-    await new Promise(r => setTimeout(r, 450));
+    await new Promise(r => setTimeout(r, 220));
   }
   if (job) { const { done } = job; job = null; toast('Couldn’t wake Spotify — open it once and try again'); done(); }
   jobRunning = false;
@@ -88,9 +88,9 @@ async function runJob() {
 function wake(fn) {
   return new Promise(done => {
     job = { fn, done, until: Date.now() + 45_000 };
-    toast('Waking Spotify… swipe back to Lumen', { duration: 3500 });
+    toast('Starting your song… swipe back to Lumen', { duration: 2500 });
     runJob();
-    setTimeout(() => { location.href = 'spotify:'; }, 120);
+    setTimeout(() => { location.href = 'spotify:'; }, 30);
   });
 }
 
