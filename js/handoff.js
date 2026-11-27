@@ -68,7 +68,9 @@ async function runJob() {
   if (jobRunning || !job) return;
   jobRunning = true;
   while (job && Date.now() < job.until) {
-    const devs = await sp.devices().catch(() => []);
+    let limited = false;
+    const devs = await sp.devices().catch(e => { if (e?.status === 429) limited = true; return []; });
+    if (limited) break; // Spotify asked us to slow down: stop polling right away
     const last = store('lumen.lastDevice');
     const d = (last && devs.find(x => x.id === last.id)) || findPhone(devs) || devs[0];
     if (d) {
@@ -79,7 +81,7 @@ async function runJob() {
       done();
       break;
     }
-    await new Promise(r => setTimeout(r, 220));
+    await new Promise(r => setTimeout(r, 1300));
   }
   if (job) { const { done } = job; job = null; toast('Couldn’t wake Spotify — open it once and try again'); done(); }
   jobRunning = false;
@@ -90,7 +92,7 @@ function wake(fn) {
     job = { fn, done, until: Date.now() + 45_000 };
     toast('Starting your song… swipe back to Lumen', { duration: 2500 });
     runJob();
-    setTimeout(() => { location.href = 'spotify:'; }, 30);
+    setTimeout(() => { location.href = 'spotify:'; }, 60);
   });
 }
 
