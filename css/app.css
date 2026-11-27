@@ -45,13 +45,13 @@ a { color: inherit; }
 /* each layer is painted once by JS; only transform/opacity change afterwards (compositor, no repaint) */
 .bg-layer { position: absolute; left: -35%; top: -35%; width: 170%; height: 170%; opacity: 0; transform: scale(1.12);
   transition: opacity 1.5s ease; will-change: opacity; }
-.bg-layer.on { opacity: .62; }
+.bg-layer.on { opacity: 1; }
 body.np-open .bg-layer.on { animation: bg-drift 150s linear infinite; will-change: transform, opacity; }
 body.np-open .bg-layer.b.on { animation-direction: reverse; animation-duration: 190s; }
 @keyframes bg-drift { from { transform: rotate(0deg) scale(1.12); } to { transform: rotate(360deg) scale(1.12); } }
 .bg-shade { position: absolute; inset: 0;
-  background: radial-gradient(120% 70% at 50% 108%, rgba(0,0,0,.0), rgba(0,0,0,calc(var(--shade) + .5))),
-              linear-gradient(180deg, rgba(0,0,0,calc(var(--shade) + .1)) 0%, rgba(0,0,0,var(--shade)) 45%, rgba(0,0,0,calc(var(--shade) + .3)) 100%); }
+  background: radial-gradient(120% 70% at 50% 108%, rgba(0,0,0,.0), rgba(0,0,0,calc(var(--shade) + .22))),
+              linear-gradient(180deg, rgba(0,0,0,calc(var(--shade) + .08)) 0%, rgba(0,0,0,var(--shade)) 45%, rgba(0,0,0,calc(var(--shade) + .2)) 100%); }
 .bg-grain { position: absolute; inset: 0; opacity: .04; pointer-events: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 

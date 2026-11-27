@@ -19,7 +19,7 @@ function paint(canvas, img) {
   const H = canvas.height = Math.max(120, Math.round(W * innerHeight / innerWidth));
   const ctx = canvas.getContext('2d');
   ctx.clearRect(0, 0, W, H);
-  ctx.filter = 'blur(8px) saturate(1.4)'; // one-time cost
+  ctx.filter = 'blur(8px) saturate(2.2) brightness(1.5)'; // one-time cost
   const base = Math.max(W, H);
   for (const L of LAYERS) {
     const size = base * L.s;
@@ -119,7 +119,7 @@ function applyColors(info) {
   const [r, g, b] = info.accent;
   root.setProperty('--accent', `rgb(${r}, ${g}, ${b})`);
   root.setProperty('--on-accent', (.2126 * r + .7152 * g + .0722 * b) / 255 > .55 ? '#0b0b0f' : '#ffffff');
-  root.setProperty('--shade', (.3 + info.lum * .3).toFixed(3)); // calm: darker, so text stays crisp
+  root.setProperty('--shade', (.1 + info.lum * .2).toFixed(3)); // calm: darker, so text stays crisp
   meta?.setAttribute('content', '#000000'); // the status bar stays pure black: the screen reads as one piece
 }
 
