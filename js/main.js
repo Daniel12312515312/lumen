@@ -51,6 +51,7 @@ function showRoute() {
   current = entry;
   entry.onShow?.();
   $$('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === r.tab));
+  document.documentElement.style.setProperty('--ti', String(Math.max(0, TABS.indexOf(r.tab)))); // slides the dock's glass pill
   markPlaying(entry.el);
   trim();
 }

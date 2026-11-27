@@ -1,6 +1,9 @@
 // Playback state: polls Spotify, interpolates the position smoothly, and sends commands.
 import { sp, isDemo } from './client.js';
 import { toast } from './ui.js';
+import { store } from './util.js';
+
+const LAST = 'lumen.lastDevice';
 
 const subs = new Set();
 const contextNames = new Map();
@@ -73,9 +76,13 @@ export const player = {
     // right after the volume was dragged, keep our value until Spotify's state catches up
     if (pb.device && this.pb?.device && performance.now() - (this.volAt || 0) < 2500) pb.device.volume = this.pb.device.volume;
     this.pb = pb;
+    if (pb.device?.id) store(LAST, { id: pb.device.id, name: pb.device.name, type: pb.device.type });
     if (!same || pb.isPlaying !== wasPlaying || Math.abs(pos - predicted) > 450) {
       this.basePos = pos;
       this.baseAt = performance.now();
+    } else if (pb.isPlaying) {
+      // small drift: nudge toward Spotify's time instead of jumping, so lyrics stay in step without line flicker
+      this.basePos += (pos - predicted) * .35;
     }
     if (!same) this.trackChanged();
     this.emit('state');
@@ -114,16 +121,24 @@ export const player = {
     polls.forEach(d => setTimeout(() => this.poll(), d));
   },
 
+  /** Run a Spotify command. With no active device it tries, in order: a listed device, the last
+   *  device that played (even if Spotify hasn't listed it), then wakes the Spotify app and finishes there. */
   async withDevice(fn) {
     try {
       return await fn(undefined);
     } catch (e) {
       if (!isNoDevice(e)) throw e;
-      const devices = await sp.devices();
-      const d = devices.find(x => x.active) || devices.find(x => x.type === 'Smartphone') || devices[0];
-      if (!d) { const err = new Error('No device'); err.noDevice = true; throw err; }
-      return fn(d.id);
     }
+    const devices = await sp.devices().catch(() => []);
+    const last = store(LAST);
+    const d = devices.find(x => x.active) || (last && devices.find(x => x.id === last.id))
+      || devices.find(x => x.type === 'Smartphone') || devices[0];
+    if (d) return fn(d.id);
+    if (last?.id) { // not listed (app asleep): Spotify can often still wake a device it knows by id
+      try { return await fn(last.id); } catch (e) { if (!isNoDevice(e) && e.status !== 404) throw e; }
+    }
+    if (this.wake) return this.wake(fn);
+    const err = new Error('No device'); err.noDevice = true; throw err;
   },
 
   handleError(e) {

@@ -61,6 +61,39 @@ async function watch() {
   paint();
 }
 
+/* ───── tap play while Spotify is asleep: wake it, finish the command, you swipe back ───── */
+let job = null, jobRunning = false;
+
+async function runJob() {
+  if (jobRunning || !job) return;
+  jobRunning = true;
+  while (job && Date.now() < job.until) {
+    const devs = await sp.devices().catch(() => []);
+    const last = store('lumen.lastDevice');
+    const d = (last && devs.find(x => x.id === last.id)) || findPhone(devs) || devs[0];
+    if (d) {
+      const { fn, done } = job;
+      job = null;
+      try { await fn(d.id); rememberPhone(d); toast(`Playing on ${d.name}`); } catch (e) { player.handleError(e); }
+      setTimeout(() => player.poll(), 500);
+      done();
+      break;
+    }
+    await new Promise(r => setTimeout(r, 450));
+  }
+  if (job) { const { done } = job; job = null; toast('Couldn’t wake Spotify — open it once and try again'); done(); }
+  jobRunning = false;
+}
+
+function wake(fn) {
+  return new Promise(done => {
+    job = { fn, done, until: Date.now() + 45_000 };
+    toast('Waking Spotify… swipe back to Lumen', { duration: 3500 });
+    runJob();
+    setTimeout(() => { location.href = 'spotify:'; }, 120);
+  });
+}
+
 export async function playOnThisPhone() {
   haptic();
   const play = player.playing || !player.pb;
@@ -91,7 +124,8 @@ function paint() {
 export function initHandoff() {
   player.on(type => { if (type === 'state' || type === 'track') paint(); });
   addEventListener('resize', paint);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && pending) watch(); });
+  player.wake = wake;
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (pending) watch(); if (job) runJob(); } });
   bar.addEventListener('click', e => {
     const a = e.target.closest('[data-a]')?.dataset.a;
     if (a === 'x') { dismissed = player.pb?.device?.id || null; paint(); }
