@@ -266,7 +266,7 @@ function updateContext() {
   E.ctxName.textContent = player.contextName || player.track?.album?.name || '';
 }
 
-let lastStateKey = '';
+let lastStateKey = '', lastMiniKey = '', lastMarkedUri = null;
 function updateState() {
   const pb = player.pb;
   const playing = player.playing;
@@ -291,8 +291,12 @@ function updateState() {
     }
     poke();
   }
-  syncMiniProgress();
-  markPlaying();
+  // the mini progress bar and the playing-row marks only need redoing when something real changed;
+  // doing it on every poll forced a layout pass over the whole page every few seconds
+  const mk = `${player.track?.uri}|${playing}|${Math.round(player.basePos / 1500)}`;
+  if (mk !== lastMiniKey) { lastMiniKey = mk; syncMiniProgress(); }
+  const uri = player.track?.uri;
+  if (uri !== lastMarkedUri) { lastMarkedUri = uri; markPlaying(); }
 }
 
 function syncMiniProgress() {
