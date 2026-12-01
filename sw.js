@@ -1,7 +1,5 @@
-// Network-first service worker: always the latest version when online, still opens offline.
-// GitHub Pages tells browsers to keep files for 10 minutes; every request here revalidates
-// with the server instead (a tiny "not modified" check), so updates show up on the next open.
-const CACHE = 'lumen-v21';
+// Cache-first service worker: opens instantly, even offline. Updates arrive with each release (see CACHE).
+const CACHE = 'lumen-v22';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/main.js', 'js/util.js', 'js/auth.js', 'js/client.js', 'js/spotify.js', 'js/mock.js', 'js/normalize.js',
@@ -29,12 +27,12 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
+  // The app starts straight from the cache (no network round trips for ~30 files). A new release
+  // changes CACHE above, which installs a fresh copy and makes the page reload once.
   e.respondWith(
-    fetch(e.request, { cache: 'no-cache' })
-      .then(res => {
-        if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); }
-        return res;
-      })
-      .catch(() => caches.match(e.request, { ignoreSearch: true }).then(r => r || caches.match('index.html'))),
+    caches.match(e.request, { ignoreSearch: true }).then(hit => hit || fetch(e.request).then(res => {
+      if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); }
+      return res;
+    }).catch(() => caches.match('index.html'))),
   );
 });

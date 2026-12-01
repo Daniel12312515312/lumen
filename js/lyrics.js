@@ -454,7 +454,7 @@ export class LyricsView {
       // the active line plus any line whose letters are still settling. Letters repaint at most
       // ~60 times a second (the S25 runs at 120 Hz); the lines themselves still glide every frame.
       this.letterDt = (this.letterDt || 0) + dt;
-      if (now - (this.lettersAt || 0) >= 15) {
+      if (now - (this.lettersAt || 0) >= 30) {
         const ldt = Math.min(.05, this.letterDt);
         this.letterDt = 0;
         this.lettersAt = now;

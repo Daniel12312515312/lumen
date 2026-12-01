@@ -854,3 +854,39 @@ body.np-open #toast { bottom: calc(var(--safe-b) + 150px); }
   .db-right .np-device span { display: none; }
 }
 .icon-btn.on .i.icon-out { animation: icon-out .22s ease-out both; } /* the like "pop" must not hold the old heart back */
+
+/* ───────── Glass v2 (richer glass, still no extra live blur) ───────── */
+:root { --edge: inset 0 0 0 1px rgba(255,255,255,.09), inset 0 1px 0 rgba(255,255,255,.26); --glass: linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.05)); }
+.bg-grain { display: none; } /* a full-screen texture layer under everything: not worth the overdraw */
+.page-title { font-size: 36px; letter-spacing: -.035em; }
+.sec-h h2 { font-size: 21px; letter-spacing: -.025em; }
+.avatar { background: var(--glass); box-shadow: var(--edge); }
+.shortcut { background: var(--glass); border-radius: 16px; box-shadow: var(--edge), 0 8px 22px rgba(0,0,0,.26); }
+.shortcut .sc-art { border-radius: 0; }
+.card .card-art { border-radius: 18px; outline: 1px solid rgba(255,255,255,.13); outline-offset: -1px; box-shadow: 0 14px 30px rgba(0,0,0,.42); }
+.card.round .card-art { border-radius: 50%; }
+.chip, .pill-btn { background: var(--glass); box-shadow: var(--edge); }
+.chip.on { background: var(--accent); box-shadow: none; }
+.sheet { box-shadow: var(--edge), 0 -10px 50px rgba(0,0,0,.45); }
+.ly-pill { background: var(--glass); box-shadow: var(--edge), 0 8px 24px rgba(0,0,0,.25); }
+.ly-pill.on { background: var(--accent); box-shadow: 0 8px 28px color-mix(in srgb, var(--accent) 45%, transparent); }
+.np-art { outline: 1px solid rgba(255,255,255,.14); outline-offset: -1px;
+  box-shadow: 0 30px 70px rgba(0,0,0,.55), 0 0 90px -24px color-mix(in srgb, var(--accent) 65%, transparent); }
+.ctl.play { background: var(--glass); box-shadow: var(--edge), 0 14px 32px rgba(0,0,0,.35); }
+.ctl.play:active { background: var(--fill-2); }
+.np-bar { height: 7px; border-radius: 4px; }
+.row-art { border-radius: 11px; outline: 1px solid rgba(255,255,255,.1); outline-offset: -1px; }
+.row-art.round { border-radius: 50%; }
+.row-title { font-weight: 600; }
+
+@media (max-width: 999px) {
+  .row { margin: 2px 8px; padding: 7px 8px 7px 12px; border-radius: 18px; contain-intrinsic-size: auto 68px; }
+  .row.playing { background: var(--glass); box-shadow: var(--edge); }
+  #mini { border-radius: 24px; box-shadow: var(--edge), 0 14px 36px rgba(0,0,0,.5), 0 0 44px -14px color-mix(in srgb, var(--accent) 55%, transparent); }
+  .mini-art-wrap { border-radius: 14px; }
+  #tabbar::before { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    background: linear-gradient(180deg, rgba(255,255,255,.13), rgba(255,255,255,0) 45%); }
+  .tab-ind { background: linear-gradient(180deg, rgba(255,255,255,.24), rgba(255,255,255,.08));
+    box-shadow: var(--edge), 0 0 24px -4px color-mix(in srgb, var(--accent) 60%, transparent); }
+  #np, #queue { will-change: transform; }
+}

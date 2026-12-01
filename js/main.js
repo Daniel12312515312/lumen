@@ -214,8 +214,9 @@ function start() {
   showRoute();
   player.start();
   // keep the on-device listening history growing: Spotify only remembers the last 50 plays
-  listening.syncRecent();
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) listening.syncRecent(); });
+  const later = fn => (window.requestIdleCallback ? requestIdleCallback(fn, { timeout: 6000 }) : setTimeout(fn, 4000));
+  later(() => listening.syncRecent());
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) later(() => listening.syncRecent()); });
   setInterval(() => { if (!document.hidden) listening.syncRecent(); }, 15 * 60_000);
 }
 
