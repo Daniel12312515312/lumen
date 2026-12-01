@@ -1,8 +1,8 @@
 {
-    "versionCode":  7,
-    "versionName":  "0.7.0",
-    "url":  "https://daniel12312515312.github.io/lumen/terra/terra-0.7.0.apk",
-    "sha256":  "e17a827e619c80c56e2a9273a39ffd68ba2dc6ae6276fcc554970ff9a8210ff1",
-    "size":  20543784,
-    "notes":  "השורה למטה חלקה, זכוכית מהירה פי כמה"
+    "versionCode":  8,
+    "versionName":  "0.8.0",
+    "url":  "https://daniel12312515312.github.io/lumen/terra/terra-0.8.0.apk",
+    "sha256":  "0be5b95508b0d37604bf1a7c7901d923af5a5d6ac4eea5dae6529c7159fc93eb",
+    "size":  20588676,
+    "notes":  "כותרת זכוכית בגלילה, משיכה לסריקה, מה לחפש עכשיו, הישגים, מועדפים, סטטיסטיקות, התראה על מין חדש"
 }
