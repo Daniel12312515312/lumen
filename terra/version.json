@@ -1,8 +1,8 @@
 {
-    "versionCode":  3,
-    "versionName":  "0.3.0",
-    "url":  "https://daniel12312515312.github.io/lumen/terra/terra-0.3.0.apk",
-    "sha256":  "1c908a0ab2d943436c4ff845c0f021dec4a2bb6e2656ee87e5e07aeb291d77ab",
-    "size":  20492332,
-    "notes":  "החרק רואים אותו מעל הזכוכית, פאנל קומפקטי יותר, ביצועים טובים יותר"
+    "versionCode":  4,
+    "versionName":  "0.4.0",
+    "url":  "https://daniel12312515312.github.io/lumen/terra/terra-0.4.0.apk",
+    "sha256":  "dca8fa306c47a1f2c120f399f19dab5e3c8df2a46cf209076d227ef4da07392a",
+    "size":  20493284,
+    "notes":  "אנימציות נקיות בסגנון Apple: זום מכרטיס לדף, קפיצים חלקים בלי קפיצה"
 }
