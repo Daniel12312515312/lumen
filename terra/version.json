@@ -1,8 +1,8 @@
 {
-    "versionCode":  1,
-    "versionName":  "0.1.0",
-    "url":  "https://daniel12312515312.github.io/lumen/terra/terra-0.1.0.apk",
-    "sha256":  "8f7b1504076d92163d90aba24701f22898739eaf4ed390b7f0198b8aa4afcb43",
-    "size":  20490552,
-    "notes":  "גרסה ראשונה של Terra"
+    "versionCode":  2,
+    "versionName":  "0.2.0",
+    "url":  "https://daniel12312515312.github.io/lumen/terra/terra-0.2.0.apk",
+    "sha256":  "228c088362a58e01894ac0e265b1d6b386f857aadfed982fa0a561c67e7826cc",
+    "size":  20491420,
+    "notes":  "זכוכית נוזלית אמיתית בכל הכרטיסים + מהירות גבוהה יותר"
 }
