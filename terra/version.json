@@ -1,8 +1,8 @@
 {
-    "versionCode":  11,
-    "versionName":  "0.10.0",
-    "url":  "https://daniel12312515312.github.io/lumen/terra/terra-0.10.0.apk",
-    "sha256":  "d250bf36d5c7c4487e81ccdb85efaf47332e253dd88f29f298f7dc6bda6cb2cc",
-    "size":  20625436,
-    "notes":  "חידון: בעכבישים אפשר לבחור להיבחן על מינים או על משפחות. שמות כל משפחות העכבישים בעברית."
+    "versionCode":  12,
+    "versionName":  "0.11.0",
+    "url":  "https://daniel12312515312.github.io/lumen/terra/terra-0.11.0.apk",
+    "sha256":  "3dd938da09e0435aa180ce45bfcef087da2e3fe710b2715caec30e8d9c4c5484",
+    "size":  20654828,
+    "notes":  "חידון: בחירת מספר שאלות (5/10/20/30), מצב קשה עם תמונות אמיתיות מתצפיות בארץ ו-15 שניות לשאלה, ואנימציות לתשובה נכונה ושגויה."
 }
