@@ -1,8 +1,8 @@
 {
-    "versionCode":  9,
-    "versionName":  "0.8.1",
-    "url":  "https://daniel12312515312.github.io/lumen/terra/terra-0.8.1.apk",
-    "sha256":  "2b2850d2f5df191022ff98d099b2b237e6d01cbad00f6b0b1004ce4a3a60b071",
-    "size":  20591184,
-    "notes":  "אלבום נדירים בלשונית אוסף"
+    "versionCode":  10,
+    "versionName":  "0.9.0",
+    "url":  "https://daniel12312515312.github.io/lumen/terra/terra-0.9.0.apk",
+    "sha256":  "9dea97e2e1634d693174b8289d2dcb03328d4d6e4ed9bc56e32aa9b84a82959e",
+    "size":  20618052,
+    "notes":  "חידון עם בחירת נושא + סיכום שנתי"
 }
