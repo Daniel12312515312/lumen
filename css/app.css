@@ -890,3 +890,34 @@ body.np-open #toast { bottom: calc(var(--safe-b) + 150px); }
     box-shadow: var(--edge), 0 0 24px -4px color-mix(in srgb, var(--accent) 60%, transparent); }
   #np, #queue { will-change: transform; }
 }
+
+/* ───────── Seamless edges + window-controls overlay (PC) ───────── */
+#drag { display: none; }
+@media (display-mode: window-controls-overlay) {
+  :root { --tb: env(titlebar-area-height, 34px); }
+  /* the app reaches the very top of the window; the close / minimise buttons float on the same background */
+  #drag { display: block; position: fixed; top: 0; left: 0; right: 0; height: var(--tb); z-index: 50; -webkit-app-region: drag; app-region: drag; }
+}
+@media (min-width: 1000px) {
+  :root { --tb: 0px; }
+  @media (display-mode: window-controls-overlay) { :root { --tb: env(titlebar-area-height, 34px); } }
+  /* side menu and player bar fade into the background instead of ending in a hard edge */
+  #tabbar { background: linear-gradient(90deg, rgba(0,0,0,.6), rgba(0,0,0,.35) 70%, rgba(0,0,0,0));
+    backdrop-filter: none; -webkit-backdrop-filter: none; padding-top: calc(22px + var(--tb)); }
+  #views { top: var(--tb); }
+  #np, #queue { padding-top: calc(var(--safe-t) + var(--tb)); }
+  .tab.active { background: var(--glass); box-shadow: var(--edge); }
+  .tab { transition: background .3s, color .3s; }
+  #dbar { background: linear-gradient(0deg, rgba(0,0,0,.78) 30%, rgba(0,0,0,0));
+    backdrop-filter: none; -webkit-backdrop-filter: none; }
+  /* playlist / album header glow and the artist photo fade out on every side */
+  .ch-bg { -webkit-mask-image: linear-gradient(to bottom, #000 25%, transparent), linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent);
+    mask-image: linear-gradient(to bottom, #000 25%, transparent), linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent);
+    -webkit-mask-composite: source-in; mask-composite: intersect; }
+  .ah-photo { border-radius: 0; -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent), linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+    mask-image: linear-gradient(to bottom, #000 40%, transparent), linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+    -webkit-mask-composite: source-in; mask-composite: intersect; }
+  .artist-hero::before { border-radius: 0; }
+  .topbar.solid { background: linear-gradient(180deg, rgba(0,0,0,.7), rgba(0,0,0,0)); }
+  .shortcut, .card .card-art { box-shadow: var(--edge), 0 10px 26px rgba(0,0,0,.32); }
+}
