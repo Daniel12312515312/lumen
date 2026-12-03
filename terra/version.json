@@ -1,8 +1,8 @@
 {
-    "versionCode":  21,
-    "versionName":  "0.17.1",
-    "url":  "https://daniel12312515312.github.io/lumen/terra/terra-0.17.1.apk",
-    "sha256":  "8fe25a651786411663db26af79be343eca83b9e09192d15a390b1f41ee63f6ca",
-    "size":  20740288,
-    "notes":  "הכרטיסים חזרו לעיצוב של MacroCam: מסגרת שחורה, תאריך בנקודות ונקודה אדומה למעלה, ולמטה שם החרק, השם המדעי, המקום ופרטי הצילום."
+    "versionCode":  22,
+    "versionName":  "0.17.2",
+    "url":  "https://daniel12312515312.github.io/lumen/terra/terra-0.17.2.apk",
+    "sha256":  "1cceca8e22e2b56a3d58239e6755a60445d2fb5d09bea3129138070658315d02",
+    "size":  20735676,
+    "notes":  "הכרטיסים: אותה מסגרת שחורה, עכשיו עם גופן נקי (Heebo) במקום הנקודות."
 }
