@@ -2,7 +2,7 @@
 import { $, el, esc, icon, setIcon, art, artistNames, greeting, debounce, store, haptic, fmtLong } from './util.js';
 import { sp, isDemo } from './client.js';
 import { player } from './player.js';
-import { go, back } from './nav.js';
+import { go, back, takePreview } from './nav.js';
 import { lib } from './lib.js';
 import { trackRow, itemRow, card, itemArt, itemSub, markPlaying } from './rows.js';
 import { trackActions, settingsSheet, itemActions, homeEditor } from './sheets.js';
@@ -13,10 +13,10 @@ import { mountInstall } from './install.js';
 
 export function createView(r) {
   switch (r.type) {
-    case 'playlist': return collectionView('playlist', r.id);
-    case 'album': return collectionView('album', r.id);
+    case 'playlist': return collectionView('playlist', r.id, takePreview(r.key));
+    case 'album': return collectionView('album', r.id, takePreview(r.key));
     case 'liked': return collectionView('liked');
-    case 'artist': return artistView(r.id);
+    case 'artist': return artistView(r.id, takePreview(r.key));
     case 'artistliked': return artistLikedView(r.id);
     default: return { home: homeView, search: searchView, library: libraryView, stats: statsView }[r.tab]();
   }
@@ -70,10 +70,48 @@ function wirePin(btn, item) {
   });
 }
 
-function wireTopbar(v, threshold = 190) {
+/** Floating glass bubbles over a sub-page: back · name (once scrolled) · more. */
+const topbar = (more = true) => `<div class="topbar"><button class="icon-btn tb-btn lg back" aria-label="Back">${icon('chevLeft')}</button>`
+  + `<div class="topbar-title lg"></div>`
+  + (more ? `<button class="icon-btn tb-btn lg tb-more" aria-label="More">${icon('more')}</button>` : '<span class="topbar-gap"></span>') + '</div>';
+
+function wireTopbar(v, threshold = 190, onMore) {
   const bar = $('.topbar', v);
   $('.back', v).onclick = () => back();
-  v.addEventListener('scroll', () => bar.classList.toggle('solid', v.scrollTop > threshold), { passive: true });
+  if (onMore) $('.tb-more', v)?.addEventListener('click', onMore);
+  let solid = false;
+  v.addEventListener('scroll', () => {
+    const s = v.scrollTop > threshold;
+    if (s !== solid) { solid = s; bar.classList.toggle('solid', s); }
+    bar.classList.toggle('scrolled', v.scrollTop > 8);
+  }, { passive: true });
+}
+
+/** A soft glow of a cover behind a page head: drawn tiny once, then stretched by the GPU (no live blur). */
+function paintGlow(box, url) {
+  if (!box || box.dataset.url === (url || '')) return;
+  box.dataset.url = url || '';
+  if (!url) { box.innerHTML = ''; return; }
+  const img = new Image();
+  img.onload = () => {
+    if (box.dataset.url !== url) return;
+    const c = document.createElement('canvas');
+    c.width = 48; c.height = 40;
+    const x = c.getContext('2d');
+    x.filter = 'blur(4px) saturate(1.6)';
+    x.drawImage(img, -8, -10, 64, 64);
+    x.filter = 'none';
+    // fade out towards the edges, baked into the pixels (no CSS mask to re-apply while scrolling)
+    const g = x.createRadialGradient(24, 15, 4, 24, 18, 28);
+    g.addColorStop(0, 'rgba(0,0,0,1)');
+    g.addColorStop(1, 'rgba(0,0,0,0)');
+    x.globalCompositeOperation = 'destination-in';
+    x.fillStyle = g;
+    x.fillRect(0, 0, 48, 40);
+    box.replaceChildren(c);
+    requestAnimationFrame(() => c.classList.add('on'));
+  };
+  img.src = url;
 }
 
 function playTrackInContext(t) {
@@ -233,7 +271,7 @@ function nameMatch(query, name) {
 function searchView() {
   const v = el(`<div class="view search has-topbar">
     <h1 class="page-title search-title">Search</h1>
-    <div class="search-head"><label class="search-box">${icon('search')}
+    <div class="search-head"><label class="search-box lg">${icon('search')}
       <input type="search" placeholder="Songs, artists, albums…" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false">
       <button class="clear hidden" aria-label="Clear">${icon('x')}</button></label></div>
     <div class="search-body"></div></div>`);
@@ -421,20 +459,23 @@ function libraryView() {
 }
 
 /* ───────── Playlist / Album / Liked Songs ───────── */
-function collectionView(kind, id) {
+function collectionView(kind, id, preview) {
   const v = el(`<div class="view coll has-topbar">
-    <div class="topbar"><button class="icon-btn back" aria-label="Back">${icon('chevLeft')}</button><div class="topbar-title"></div><span class="topbar-gap"></span></div>
+    ${topbar(kind !== 'liked')}
     <div class="ch">
       <div class="ch-bg"></div>
-      <div class="ch-top"><div class="ch-art sk"></div><div class="ch-info"><div class="sk sk-line" style="width:40%"></div>
-        <div class="sk sk-line" style="width:85%;height:24px;margin-top:10px"></div><div class="sk sk-line" style="width:60%;margin-top:10px"></div></div></div>
+      <div class="ch-art-wrap">${kind === 'liked' ? `<div class="ch-art liked-art">${icon('heartFill')}</div>`
+        : preview?.image ? art(preview.image, 'ch-art') : '<div class="ch-art sk"></div>'}</div>
+      <h1 class="ch-name">${kind === 'liked' ? 'Liked Songs' : '<span class="sk sk-line"></span>'}</h1>
+      <div class="ch-meta"><span class="sk sk-line"></span></div>
       <div class="ch-desc hidden"></div>
       <div class="ch-actions"></div>
     </div>
-    <div class="tracklist">${skRows(6)}</div><div class="list-foot"></div></div>`);
-  wireTopbar(v, 200);
+    <div class="tracklist${kind === 'album' ? ' nums' : ''}">${skRows(6)}</div><div class="list-foot"></div></div>`);
+  wireTopbar(v, 330, () => info && itemActions(info));
   const head = $('.ch', v), list = $('.tracklist', v), foot = $('.list-foot', v);
   let info = null, tracks = [], next = null, pager = null, loading = false, saved = false;
+  if (preview?.image) paintGlow($('.ch-bg', v), preview.image);
 
   async function load() {
     try {
@@ -452,13 +493,13 @@ function collectionView(kind, id) {
         pager = o => sp.albumTracks(id, o, info.ref || info);
       }
     } catch (e) {
-      $('.ch-top', v).innerHTML = '';
+      $('.ch-meta', v).innerHTML = '';
       list.innerHTML = errorBox(e.message);
       list.querySelector('[data-retry]').onclick = () => { list.innerHTML = skRows(6); load(); };
       return;
     }
     renderHead();
-    if (kind !== 'liked') wirePin($('[data-a="pin"]', head), info);
+    if (kind === 'playlist') wirePin($('[data-a="pin"]', head), info);
     if (kind === 'playlist' && !info.firstPage) {
       list.innerHTML = '<div class="note-card glass-card"><b>Song list not available</b><br>Spotify only lets apps show the songs of playlists you created. You can still play or shuffle this playlist.</div>';
     } else {
@@ -469,7 +510,7 @@ function collectionView(kind, id) {
     observe();
   }
 
-  /** Header: blurred cover behind, cover + title on the left, round play button + icons below. */
+  /** Header: big centered cover with its glow behind, name + details under it, a row of glass buttons. */
   function renderHead() {
     const count = info.total ?? tracks.length;
     const minutes = count && tracks.length >= count ? fmtLong(tracks.reduce((s, t) => s + (t.duration || 0), 0)) : '';
@@ -478,16 +519,22 @@ function collectionView(kind, id) {
     const meta = [by ? `<b class="ch-by">${esc(by)}</b>` : '', kind === 'album' ? esc(info.year || '') : '',
       count != null ? `${count} song${count === 1 ? '' : 's'}` : '', minutes].filter(Boolean).join(' · ');
     const cover = info.imageLarge || info.image;
-    $('.ch-bg', v).innerHTML = kind === 'liked' ? '<div class="liked-bg"></div>' : (cover ? `<img src="${esc(cover)}" alt="">` : '');
-    $('.ch-top', v).innerHTML = (kind === 'liked' ? `<div class="ch-art liked-art">${icon('heartFill')}</div>` : art(cover, 'ch-art'))
-      + `<div class="ch-info"><div class="ch-kind">${kindLabel}</div><h1>${esc(info.name)}</h1><div class="ch-meta">${meta}</div></div>`;
+    if (kind !== 'liked') {
+      paintGlow($('.ch-bg', v), info.image || cover);
+      const cur = $('.ch-art', v);
+      if (cur?.tagName === 'IMG' && cover) { // already showing the tapped cover: swap in the sharp one once it's loaded
+        if (cur.getAttribute('src') !== cover) { const big = new Image(); big.onload = () => { cur.src = cover; }; big.src = cover; }
+      } else $('.ch-art-wrap', v).innerHTML = art(cover, 'ch-art');
+    }
+    $('.ch-name', v).textContent = info.name;
+    $('.ch-meta', v).innerHTML = [kindLabel, meta].filter(Boolean).join(' · ');
     const desc = $('.ch-desc', v);
     desc.textContent = info.description || '';
     desc.classList.toggle('hidden', !info.description);
-    $('.ch-actions', v).innerHTML = `<button class="ch-play" data-a="play" aria-label="Play">${icon('play')}</button>`
-      + `<button class="icon-btn" data-a="shuffle" aria-label="Shuffle">${icon('shuffle')}</button>`
-      + (kind === 'album' ? `<button class="icon-btn" data-a="save" aria-label="Save to library">${icon('heart')}</button>` : '')
-      + (kind !== 'liked' ? `<button class="icon-btn" data-a="pin" aria-label="Pin to Home">${icon('pin')}</button>` : '');
+    const side = kind === 'album' ? `<button class="icon-btn" data-a="save" aria-label="Save to library">${icon('heart')}</button>`
+      : kind === 'playlist' ? `<button class="icon-btn" data-a="pin" aria-label="Pin to Home">${icon('pin')}</button>` : '<span class="ch-gap"></span>';
+    $('.ch-actions', v).innerHTML = `<button class="icon-btn" data-a="shuffle" aria-label="Shuffle">${icon('shuffle')}</button>`
+      + `<button class="ch-play" data-a="play" aria-label="Play">${icon('play')}</button>` + side;
     $('.topbar-title', v).textContent = info.name;
     paintPlay();
   }
@@ -583,14 +630,14 @@ const POPULAR_PREVIEW = 5;
 const numRow = (t, i) => trackRow(t, i).replace('>', `><div class="st-num">${i + 1}</div>`);
 const likedByArtist = async id => (await lib.liked()).filter(t => t.artists?.some(x => x.id === id));
 
-function artistView(id) {
+function artistView(id, preview) {
   const v = el(`<div class="view artist has-topbar">
-    <div class="topbar"><button class="icon-btn back" aria-label="Back">${icon('chevLeft')}</button><div class="topbar-title"></div><span class="topbar-gap"></span></div>
-    <div class="artist-hero"><div class="ah-photo sk"></div><h1></h1></div>
+    ${topbar()}
+    <div class="artist-hero">${preview?.image ? `<img class="ah-photo" src="${esc(preview.image)}" alt="">` : '<div class="ah-photo sk"></div>'}<h1></h1></div>
     <div class="ch-actions ar-actions"></div>
     <div class="ar-popular"></div>
     <div class="artist-body">${skCards(3)}</div></div>`);
-  wireTopbar(v, 300);
+  wireTopbar(v, 300, () => artist && itemActions(artist));
   const heroEl = $('.artist-hero', v), actions = $('.ar-actions', v), popEl = $('.ar-popular', v), body = $('.artist-body', v);
   let artist = null, albums = [], singles = [], popular = [], popAll = false, liked = null;
 
@@ -606,7 +653,11 @@ function artistView(id) {
     albums = al.value || [];
     singles = si.value || [];
     // the photo fades into the background; just the name on it
-    heroEl.innerHTML = (artist.imageLarge ? `<img class="ah-photo" src="${esc(artist.imageLarge)}" alt="">` : `<div class="ah-photo ph">${icon('artist')}</div>`)
+    const shown = $('img.ah-photo', heroEl);
+    if (shown && artist.imageLarge) { // keep the tapped photo; swap in the sharp one once it's loaded
+      const big = new Image(); big.onload = () => { shown.src = artist.imageLarge; }; big.src = artist.imageLarge;
+      $('h1', heroEl).textContent = artist.name;
+    } else heroEl.innerHTML = (artist.imageLarge ? `<img class="ah-photo" src="${esc(artist.imageLarge)}" alt="">` : `<div class="ah-photo ph">${icon('artist')}</div>`)
       + `<h1>${esc(artist.name)}</h1>`;
     $('.topbar-title', v).textContent = artist.name;
     actions.innerHTML = `<button class="ch-play" data-a="play" aria-label="Play">${icon('play')}</button>`
@@ -696,33 +747,34 @@ function artistView(id) {
 /* ───────── Your liked songs by one artist (the heart on their page) ───────── */
 function artistLikedView(id) {
   const v = el(`<div class="view coll has-topbar">
-    <div class="topbar"><button class="icon-btn back" aria-label="Back">${icon('chevLeft')}</button><div class="topbar-title">Liked songs</div><span class="topbar-gap"></span></div>
+    ${topbar(false)}
     <div class="ch">
       <div class="ch-bg"></div>
-      <div class="ch-top"><div class="al-art"><div class="ch-art round sk"></div></div><div class="ch-info"><div class="sk sk-line" style="width:40%"></div>
-        <div class="sk sk-line" style="width:75%;height:24px;margin-top:10px"></div></div></div>
+      <div class="ch-art-wrap al-art"><div class="ch-art round sk"></div></div>
+      <h1 class="ch-name"><span class="sk sk-line"></span></h1>
+      <div class="ch-meta"></div>
       <div class="ch-actions"></div>
     </div>
     <div class="tracklist">${skRows(6)}</div></div>`);
-  wireTopbar(v, 200);
+  wireTopbar(v, 330);
   const head = $('.ch', v), list = $('.tracklist', v);
   let tracks = [];
 
   async function load() {
     let artist;
     try { [artist, tracks] = await Promise.all([sp.artist(id), likedByArtist(id)]); } catch (e) {
-      $('.ch-top', v).innerHTML = '';
+      $('.ch-name', v).innerHTML = '';
       list.innerHTML = errorBox(e.message);
       list.querySelector('[data-retry]').onclick = () => { list.innerHTML = skRows(6); load(); };
       return;
     }
     const img = artist.imageLarge || artist.image;
-    $('.ch-bg', v).innerHTML = img ? `<img src="${esc(img)}" alt="">` : '<div class="liked-bg"></div>';
+    paintGlow($('.ch-bg', v), artist.image || img);
     $('.al-art', v).innerHTML = art(img, 'ch-art round', 'artist') + `<span class="al-badge">${icon('heartFill')}</span>`;
-    $('.ch-info', v).innerHTML = `<div class="ch-kind">Liked songs</div><h1>${esc(artist.name)}</h1>`
-      + `<div class="ch-meta">${tracks.length} song${tracks.length === 1 ? '' : 's'} you’ve liked</div>`;
-    $('.ch-actions', v).innerHTML = `<button class="ch-play" data-a="play" aria-label="Play">${icon('play')}</button>`
-      + `<button class="icon-btn" data-a="shuffle" aria-label="Shuffle">${icon('shuffle')}</button>`;
+    $('.ch-name', v).textContent = artist.name;
+    $('.ch-meta', v).textContent = `Liked songs · ${tracks.length} song${tracks.length === 1 ? '' : 's'}`;
+    $('.ch-actions', v).innerHTML = `<button class="icon-btn" data-a="shuffle" aria-label="Shuffle">${icon('shuffle')}</button>`
+      + `<button class="ch-play" data-a="play" aria-label="Play">${icon('play')}</button><span class="ch-gap"></span>`;
     $('.topbar-title', v).textContent = `Liked · ${artist.name}`;
     list.innerHTML = tracks.map((t, i) => trackRow(t, i)).join('') || '<div class="empty">No liked songs by them yet.</div>';
     markPlaying(list);

@@ -18,3 +18,9 @@ export function back() {
   if (navStack.length > 1) history.back();
   else goTab(currentTab());
 }
+
+// The cover that was tapped to open a page: the new page shows it right away (it flies into place)
+// while the full details load.
+const previews = new Map();
+export function setPreview(key, p) { previews.set(key, p); }
+export function takePreview(key) { const p = previews.get(key); previews.delete(key); return p; }

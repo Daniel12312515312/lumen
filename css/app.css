@@ -27,7 +27,6 @@
   --spring: cubic-bezier(.3,1.35,.5,1);
   --font: 'Inter', 'Heebo', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   color-scheme: dark;
-  transition: --accent 1.2s ease;
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -62,12 +61,6 @@ a { color: inherit; }
 .view.has-topbar { padding-top: 0; }
 .view.off { visibility: hidden; pointer-events: none; content-visibility: hidden; } /* keeps scroll position */
 .view { contain: layout style; }
-.view.enter { animation: view-in .46s var(--ease) both; }
-.view.enter-back { animation: view-back .46s var(--ease) both; }
-.view.enter-fade { animation: view-fade .3s ease both; }
-@keyframes view-in { from { opacity: 0; transform: translate3d(34px,0,0) scale(.985); } }
-@keyframes view-back { from { opacity: 0; transform: translate3d(-26px,0,0) scale(.985); } }
-@keyframes view-fade { from { opacity: 0; transform: translate3d(0,10px,0); } }
 
 /* ───────── Tab bar ───────── */
 #tabbar { position: absolute; left: 0; right: 0; bottom: 0; z-index: 5; display: flex;
@@ -187,19 +180,19 @@ a { color: inherit; }
 
 /* Playing equalizer */
 .eq { display: none; gap: 2.5px; align-items: flex-end; width: 16px; height: 15px; }
-.eq i { flex: 1; border-radius: 1.5px; background: var(--accent); height: 40%; animation: eq .8s ease-in-out infinite alternate; }
+.eq i { flex: 1; border-radius: 1.5px; background: var(--accent); height: 100%; transform-origin: 50% 100%; transform: scaleY(.4); animation: eq .8s ease-in-out infinite alternate; }
 .eq i:nth-child(2) { animation-delay: -.35s; animation-duration: .7s; }
 .eq i:nth-child(3) { animation-delay: -.6s; animation-duration: .9s; }
 body.is-paused .eq i { animation-play-state: paused; }
-@keyframes eq { from { height: 22%; } to { height: 100%; } }
+@keyframes eq { from { transform: scaleY(.22); } to { transform: scaleY(1); } }
 .row.playing .eq { display: flex; }
 .row.playing .row-num span { display: none; }
 .row-art-wrap .eq { position: absolute; inset: 0; margin: auto; z-index: 1; }
 .row.playing .row-art-wrap::after { content: ''; position: absolute; inset: 0; border-radius: 8px; background: rgba(0,0,0,.45); }
 
 /* Skeletons */
-.sk { background: linear-gradient(100deg, rgba(255,255,255,.06) 30%, rgba(255,255,255,.13) 50%, rgba(255,255,255,.06) 70%); background-size: 300% 100%; animation: sk 1.3s linear infinite; border-radius: 10px; }
-@keyframes sk { from { background-position: 100% 0; } to { background-position: 0 0; } }
+.sk { background: rgba(255,255,255,.09); animation: sk 1.4s ease-in-out infinite; border-radius: 10px; }
+@keyframes sk { 50% { opacity: .45; } }
 .sk-line { height: 12px; border-radius: 6px; }
 
 .empty { padding: 48px 32px; text-align: center; color: var(--text-2); font-size: 15px; line-height: 1.5; }
@@ -207,22 +200,7 @@ body.is-paused .eq i { animation-play-state: paused; }
 .note-card { margin: 18px 16px; padding: 16px 18px; font-size: 14px; line-height: 1.5; color: var(--text-2); }
 .note-card b { color: var(--text); }
 
-/* ───────── Sub-page top bar & hero ───────── */
-.topbar { position: sticky; top: 0; z-index: 4; display: flex; align-items: center; gap: 6px;
-  height: calc(56px + var(--safe-t)); padding: var(--safe-t) 8px 0;
-  transition: background .3s; }
-.topbar.solid { background: rgba(0,0,0,.8); }
-.topbar-title { flex: 1; min-width: 0; font-size: 16.5px; font-weight: 700; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  opacity: 0; transform: translateY(8px); transition: opacity .3s, transform .3s var(--ease); unicode-bidi: plaintext; }
-.topbar.solid .topbar-title { opacity: 1; transform: none; }
-.icon-btn { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; flex: none; transition: transform .2s var(--spring), background .2s, color .3s; }
-.icon-btn:active { transform: scale(.86); background: var(--fill-1); }
-.topbar .icon-btn { background: rgba(0,0,0,.16); }
-.topbar.solid .icon-btn { background: transparent; }
-.icon-btn.on { color: var(--accent); }
-.icon-btn.on .i { animation: pop .45s var(--spring); }
-@keyframes pop { 40% { transform: scale(1.3); } }
-
+/* ───────── Sub-page hero (top bubbles: see Liquid glass) ───────── */
 .hero-sub { font-size: 13px; color: var(--text-2); margin-top: 5px; }
 .pill-btn { flex: 1; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; gap: 8px;
   background: rgba(255,255,255,.1); color: var(--accent); font-size: 15.5px; font-weight: 700;
@@ -764,46 +742,14 @@ body.np-open #toast { bottom: calc(var(--safe-b) + 150px); }
   .qp-body { padding-left: max(0px, calc((100% - 860px) / 2)); padding-right: max(0px, calc((100% - 860px) / 2)); }
 }
 
-/* ───────── Playlist / album header ───────── */
-.head-actions { display: flex; align-items: center; gap: 4px; flex: none; }
-.home .page-title { font-size: clamp(28px, 8.4vw, 34px); }
-.home-edit .i { width: 21px; height: 21px; color: var(--text-2); }
-.topbar-gap { width: 44px; flex: none; }
-.ch { position: relative; isolation: isolate; padding: 6px 20px 4px; }
-.ch-bg { position: absolute; left: 0; right: 0; top: calc(-56px - var(--safe-t)); height: 380px; z-index: -1; overflow: hidden; pointer-events: none;
-  -webkit-mask-image: linear-gradient(to bottom, #000 25%, transparent); mask-image: linear-gradient(to bottom, #000 25%, transparent); }
-.ch-bg img, .ch-bg .liked-bg { width: 100%; height: 100%; object-fit: cover; filter: blur(44px) saturate(1.3); transform: scale(1.35); opacity: .55; }
-.liked-bg { background: linear-gradient(135deg, #3a3a44, #e9e9f2); }
-.ch-top { display: flex; align-items: flex-end; gap: 16px; }
-.ch-art { width: 132px; height: 132px; flex: none; border-radius: 12px; object-fit: cover; background: var(--fill-1); box-shadow: 0 18px 40px rgba(0,0,0,.45); }
-.ch-art.liked-art .i { width: 40%; height: 40%; }
-.ch-info { flex: 1; min-width: 0; padding-bottom: 2px; }
-.ch-kind { font-size: 11.5px; font-weight: 700; color: var(--text-2); text-transform: uppercase; letter-spacing: .09em; }
-.ch-info h1 { margin: 5px 0 7px; font-size: 26px; font-weight: 800; letter-spacing: -.025em; line-height: 1.12; unicode-bidi: plaintext; text-align: left;
-  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-.ch-meta { font-size: 13px; line-height: 1.45; color: var(--text-2); }
-.ch-meta b { font-weight: 650; color: var(--text); unicode-bidi: plaintext; }
-.ch-desc { margin-top: 16px; font-size: 13.5px; line-height: 1.45; color: var(--text-2);
-  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.ch-actions { display: flex; align-items: center; gap: 4px; min-height: 56px; margin-top: 18px; }
-.ch-play { width: 56px; height: 56px; margin-right: 10px; border-radius: 50%; display: grid; place-items: center; flex: none;
-  background: var(--accent); color: var(--on-accent); box-shadow: 0 10px 26px rgba(0,0,0,.3); transition: transform .22s var(--spring); }
-.ch-play .i { width: 26px; height: 26px; }
-.ch-play:active { transform: scale(.92); }
-.ch-actions .icon-btn .i { width: 24px; height: 24px; color: var(--text-2); transition: color .3s; }
-.ch-actions .icon-btn.on .i { color: var(--accent); }
-.coll .tracklist { padding-top: 12px; }
-@media (hover: hover) and (pointer: fine) { .ch-play:hover { transform: scale(1.06); } }
+/* ───────── Playlist / album header on PC (phone: see Liquid glass) ───────── */
 @media (min-width: 1000px) {
-  .ch { padding: 26px 20px 8px; }
-  .ch-bg { height: 480px; }
-  .ch-top { gap: 30px; }
-  .ch-art { width: 224px; height: 224px; border-radius: 14px; }
-  .ch-kind { font-size: 12.5px; }
-  .ch-info h1 { font-size: 52px; letter-spacing: -.035em; -webkit-line-clamp: 2; }
+  .ch { padding: 18px 20px 0; }
+  .ch-bg { height: 640px; }
+  .ch-art-wrap { width: 270px; }
+  .ch-name { font-size: 44px; letter-spacing: -.035em; }
   .ch-meta { font-size: 14.5px; }
   .ch-desc { max-width: 720px; }
-  .ch-actions { margin-top: 24px; }
 }
 /* ───────── Jam ───────── */
 .jam-box { padding: 0 20px 8px; }
@@ -855,41 +801,201 @@ body.np-open #toast { bottom: calc(var(--safe-b) + 150px); }
 }
 .icon-btn.on .i.icon-out { animation: icon-out .22s ease-out both; } /* the like "pop" must not hold the old heart back */
 
-/* ───────── Glass v2 (richer glass, still no extra live blur) ───────── */
-:root { --edge: inset 0 0 0 1px rgba(255,255,255,.09), inset 0 1px 0 rgba(255,255,255,.26); --glass: linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.05)); }
-.bg-grain { display: none; } /* a full-screen texture layer under everything: not worth the overdraw */
-.page-title { font-size: 36px; letter-spacing: -.035em; }
-.sec-h h2 { font-size: 21px; letter-spacing: -.025em; }
-.avatar { background: var(--glass); box-shadow: var(--edge); }
-.shortcut { background: var(--glass); border-radius: 16px; box-shadow: var(--edge), 0 8px 22px rgba(0,0,0,.26); }
-.shortcut .sc-art { border-radius: 0; }
-.card .card-art { border-radius: 18px; outline: 1px solid rgba(255,255,255,.13); outline-offset: -1px; box-shadow: 0 14px 30px rgba(0,0,0,.42); }
-.card.round .card-art { border-radius: 50%; }
-.chip, .pill-btn { background: var(--glass); box-shadow: var(--edge); }
-.chip.on { background: var(--accent); box-shadow: none; }
-.sheet { box-shadow: var(--edge), 0 -10px 50px rgba(0,0,0,.45); }
-.ly-pill { background: var(--glass); box-shadow: var(--edge), 0 8px 24px rgba(0,0,0,.25); }
-.ly-pill.on { background: var(--accent); box-shadow: 0 8px 28px color-mix(in srgb, var(--accent) 45%, transparent); }
-.np-art { outline: 1px solid rgba(255,255,255,.14); outline-offset: -1px;
-  box-shadow: 0 30px 70px rgba(0,0,0,.55), 0 0 90px -24px color-mix(in srgb, var(--accent) 65%, transparent); }
-.ctl.play { background: var(--glass); box-shadow: var(--edge), 0 14px 32px rgba(0,0,0,.35); }
-.ctl.play:active { background: var(--fill-2); }
-.np-bar { height: 7px; border-radius: 4px; }
+/* ───────── Liquid glass (v3) ───────── */
+/* Two kinds of glass:
+   .lg    — real glass: bends, blurs and brightens whatever passes behind it (glass.js builds the filter).
+            For things that float over content: top bubbles, search field, dock, mini player, sheets, toasts.
+   static — the same look without a live filter, for panels resting on the background. The background is
+            already one soft blur, so bending it would look identical and only cost frames. */
+:root {
+  --sg: linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.045));
+  --rim: inset 1px 1px 0 -.25px rgba(255,255,255,.55), inset -1px -1px 0 -.25px rgba(255,255,255,.2), inset 0 0 0 1px rgba(255,255,255,.07);
+  --rim-soft: inset 1px 1px 0 -.25px rgba(255,255,255,.3), inset -1px -1px 0 -.25px rgba(255,255,255,.11), inset 0 0 0 1px rgba(255,255,255,.05);
+  --drop: 0 12px 32px rgba(0,0,0,.3);
+  --glide: cubic-bezier(.2,.85,.25,1);
+}
+.lg { --lg-bezel: 16; --lg-depth: 12; --lg-blur: 3; --lg-sat: 1.8;
+  background: linear-gradient(180deg, rgba(255,255,255,.13), rgba(255,255,255,.035)), rgba(14,14,20,.14);
+  box-shadow: var(--rim), inset 0 0 20px rgba(255,255,255,.05), var(--drop);
+  -webkit-backdrop-filter: blur(16px) saturate(1.8); backdrop-filter: blur(16px) saturate(1.8); }
+.glass-card { background: var(--sg); border-radius: 22px; box-shadow: var(--rim-soft), 0 14px 34px rgba(0,0,0,.16); }
+.avatar { background: var(--sg); box-shadow: var(--rim-soft); }
+
+/* glass bubbles grow a little and light up while pressed, like a drop of liquid */
+.tb-btn { width: 44px; height: 44px; --lg-bezel: 13; --lg-depth: 9; transition: transform .5s var(--spring), background .3s; }
+.tb-btn .i { width: 24px; height: 24px; }
+.tb-btn:active { transform: scale(1.14); background: linear-gradient(180deg, rgba(255,255,255,.26), rgba(255,255,255,.08)), rgba(14,14,20,.08); }
+
+/* ── Sub-page top: floating bubbles instead of a bar ── */
+.topbar { position: sticky; top: 0; z-index: 4; display: flex; align-items: center; gap: 8px;
+  height: calc(60px + var(--safe-t)); padding: var(--safe-t) 12px 0; pointer-events: none; }
+.topbar > * { pointer-events: auto; }
+/* a soft shade under the status bar once the page has moved, so its icons stay readable */
+.topbar::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: calc(var(--safe-t) + 22px); pointer-events: none;
+  background: linear-gradient(rgba(0,0,0,.5), rgba(0,0,0,0)); opacity: 0; transition: opacity .3s; }
+.topbar.scrolled::before { opacity: 1; }
+.topbar-title { flex: 0 1 auto; min-width: 0; max-width: calc(100% - 128px); margin: 0 auto; height: 40px; line-height: 40px; padding: 0 18px;
+  border-radius: 20px; --lg-bezel: 12; --lg-depth: 8;
+  font-size: 15px; font-weight: 700; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; unicode-bidi: plaintext;
+  opacity: 0; visibility: hidden; transform: translateY(-10px) scale(.84); pointer-events: none;
+  transition: opacity .22s, transform .6s var(--spring), visibility 0s linear .3s; }
+.topbar.solid .topbar-title { opacity: 1; visibility: visible; transform: none; pointer-events: auto;
+  transition: opacity .22s, transform .6s var(--spring), visibility 0s; }
+.topbar-gap { width: 44px; flex: none; }
+.icon-btn { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; flex: none; transition: transform .2s var(--spring), background .2s, color .3s; }
+.icon-btn:active { transform: scale(.86); background: var(--fill-1); }
+.icon-btn.on { color: var(--accent); }
+.icon-btn.on .i { animation: pop .45s var(--spring); }
+@keyframes pop { 40% { transform: scale(1.3); } }
+.icon-btn.tb-btn:active { transform: scale(1.14); }
+
+/* ── Playlist / album page: big centered cover ── */
+.head-actions { display: flex; align-items: center; gap: 4px; flex: none; }
+.home .page-title { font-size: clamp(28px, 8.4vw, 34px); }
+.home-edit .i { width: 21px; height: 21px; color: var(--text-2); }
+.ch { position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 4px 28px 0; }
+.ch-bg { position: absolute; left: -15%; right: -15%; top: calc(-60px - var(--safe-t)); height: 600px; z-index: -1; pointer-events: none; }
+.ch-bg canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity .9s ease; }
+.ch-bg canvas.on { opacity: .8; }
+.ch-art-wrap { position: relative; width: min(64vw, 290px); aspect-ratio: 1; flex: none; }
+.ch-art { width: 100%; height: 100%; border-radius: 24px; object-fit: cover; background: var(--fill-1); box-shadow: 0 26px 60px rgba(0,0,0,.5), 0 6px 16px rgba(0,0,0,.25); }
+.ch-art-wrap::after { content: ''; position: absolute; inset: 0; border-radius: 24px; box-shadow: var(--rim); pointer-events: none; }
+.ch-art.round, .al-art::after { border-radius: 50%; }
+.ch-art.liked-art .i { width: 36%; height: 36%; }
+.ch-name { margin: 22px 0 0; max-width: 100%; font-size: clamp(24px, 7.2vw, 30px); font-weight: 800; letter-spacing: -.03em; line-height: 1.14;
+  unicode-bidi: plaintext; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ch-name .sk-line { display: inline-block; width: 170px; height: 24px; vertical-align: middle; }
+.ch-meta { margin-top: 7px; font-size: 13.5px; line-height: 1.45; color: var(--text-2); }
+.ch-meta .sk-line { display: inline-block; width: 120px; height: 12px; }
+.ch-meta b { font-weight: 650; color: var(--text); unicode-bidi: plaintext; }
+.ch-desc { margin-top: 10px; max-width: 520px; font-size: 13px; line-height: 1.45; color: var(--text-3);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ch-actions { display: flex; align-items: center; justify-content: center; gap: 24px; min-height: 70px; margin-top: 20px; }
+.ch-actions .icon-btn { width: 52px; height: 52px; background: var(--sg); box-shadow: var(--rim-soft), 0 8px 22px rgba(0,0,0,.2); transition: transform .45s var(--spring), background .2s; }
+.ch-actions .icon-btn:active { transform: scale(.9); background: var(--fill-2); }
+.ch-actions .icon-btn .i { width: 23px; height: 23px; color: var(--text); transition: color .3s; }
+.ch-actions .icon-btn.on .i { color: var(--accent); }
+.ch-gap { width: 52px; flex: none; }
+.ch-play { width: 70px; height: 70px; border-radius: 50%; display: grid; place-items: center; flex: none; color: var(--on-accent);
+  background: linear-gradient(180deg, rgba(255,255,255,.38), rgba(255,255,255,0) 62%), var(--accent);
+  box-shadow: inset 1px 1px 0 rgba(255,255,255,.6), inset -1px -1px 0 rgba(0,0,0,.12), 0 14px 34px rgba(0,0,0,.35), 0 0 40px -8px color-mix(in srgb, var(--accent) 60%, transparent);
+  transition: transform .45s var(--spring); }
+.ch-play .i { width: 30px; height: 30px; }
+.ch-play:active { transform: scale(.9); }
+.coll .tracklist { margin-top: 26px; }
+.ar-actions { justify-content: flex-start; gap: 12px; }
+.ar-actions .ch-play { width: 58px; height: 58px; margin-right: 4px; }
+.ar-actions .ch-play .i { width: 26px; height: 26px; }
+.ar-actions .icon-btn { width: 48px; height: 48px; }
+.ar-heart { width: auto !important; min-width: 48px; padding: 0 14px; border-radius: 24px !important; }
+.al-art .ch-art { border-radius: 50%; }
+.al-badge { width: 54px; height: 54px; right: 4%; bottom: 4%; }
+.al-badge .i { width: 24px; height: 24px; }
+@media (hover: hover) and (pointer: fine) { .ch-play:hover { transform: scale(1.06); } }
+
+/* ── Lists: one glass panel, songs separated by hairlines ── */
+.list, .tracklist, .lib-list { margin: 0 12px; padding: 6px 0; border-radius: 26px; background: var(--sg); box-shadow: var(--rim-soft), 0 18px 44px rgba(0,0,0,.14); }
+.tracklist > .note-card, .tracklist > .empty { margin: 4px 6px; background: none; box-shadow: none; }
+.row { margin: 0 6px; padding: 7px 6px 7px 10px; gap: 13px; min-height: 64px; border-radius: 18px; contain-intrinsic-size: auto 64px; }
+.row + .row::before { content: ''; position: absolute; top: 0; left: 72px; right: 14px; height: 1px; background: rgba(255,255,255,.065); pointer-events: none; }
+.tracklist.nums .row + .row::before { left: 48px; }
+.row.playing { background: rgba(255,255,255,.085); box-shadow: var(--rim-soft); }
+.row.playing::before, .row.playing + .row::before, .row:active::before, .row:active + .row::before { opacity: 0; }
+.row:active { background: rgba(255,255,255,.07); }
+.row-art-wrap, .row-art { width: 48px; height: 48px; }
 .row-art { border-radius: 11px; outline: 1px solid rgba(255,255,255,.1); outline-offset: -1px; }
 .row-art.round { border-radius: 50%; }
 .row-title { font-weight: 600; }
+.row.playing .row-art-wrap::after { border-radius: 11px; }
 
+/* ── Cards, shortcuts, chips ── */
+.card .card-art { border-radius: 20px; outline: none; box-shadow: 0 14px 30px rgba(0,0,0,.4); }
+.card.round .card-art { border-radius: 50%; }
+.card-art-wrap::after { content: ''; position: absolute; inset: 0; border-radius: 20px; box-shadow: var(--rim); pointer-events: none; }
+.card.round .card-art-wrap::after { border-radius: 50%; }
+.shortcut { height: 62px; border-radius: 18px; background: var(--sg); box-shadow: var(--rim-soft), 0 10px 26px rgba(0,0,0,.22); transition: transform .4s var(--spring), background .2s; }
+.shortcut .sc-art { width: 62px; height: 62px; border-radius: 0; }
+.chip, .pill-btn, .more-btn { background: var(--sg); box-shadow: var(--rim-soft); }
+.chip { height: 36px; border-radius: 18px; transition: background .25s, color .25s, transform .4s var(--spring); }
+.chip.on { background: linear-gradient(180deg, rgba(255,255,255,.32), rgba(255,255,255,0) 70%), var(--accent); box-shadow: inset 1px 1px 0 rgba(255,255,255,.5); }
+
+/* ── Search: a glass field that the results slide under ── */
+.search-head, .search-head.solid { background: none; }
+.search-head::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: calc(var(--safe-t) + 22px); pointer-events: none;
+  background: linear-gradient(rgba(0,0,0,.5), rgba(0,0,0,0)); opacity: 0; transition: opacity .3s; }
+.search-head.solid::before { opacity: 1; }
+.search-box.lg { --lg-bezel: 16; --lg-depth: 10; height: 50px; margin: 4px 14px 0; border-radius: 25px; padding: 0 6px 0 16px; }
+.search-box.lg:focus-within { background: linear-gradient(180deg, rgba(255,255,255,.18), rgba(255,255,255,.06)), rgba(14,14,20,.16); }
+
+/* ── Dock (phone) ── */
 @media (max-width: 999px) {
-  .row { margin: 2px 8px; padding: 7px 8px 7px 12px; border-radius: 18px; contain-intrinsic-size: auto 68px; }
-  .row.playing { background: var(--glass); box-shadow: var(--edge); }
-  #mini { border-radius: 24px; box-shadow: var(--edge), 0 14px 36px rgba(0,0,0,.5), 0 0 44px -14px color-mix(in srgb, var(--accent) 55%, transparent); }
-  .mini-art-wrap { border-radius: 14px; }
-  #tabbar::before { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-    background: linear-gradient(180deg, rgba(255,255,255,.13), rgba(255,255,255,0) 45%); }
-  .tab-ind { background: linear-gradient(180deg, rgba(255,255,255,.24), rgba(255,255,255,.08));
-    box-shadow: var(--edge), 0 0 24px -4px color-mix(in srgb, var(--accent) 60%, transparent); }
+  :root { --tab-h: 84px; --mini-h: 64px; }
+  #tabbar.lg { --lg-bezel: 22; --lg-depth: 14; --lg-blur: 3.5; left: 16px; right: 16px; bottom: calc(var(--safe-b) + 12px); height: 66px; padding: 6px; border-radius: 33px;
+    background: linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.03)), rgba(12,12,18,.3);
+    box-shadow: var(--rim), inset 0 0 24px rgba(255,255,255,.05), 0 18px 44px rgba(0,0,0,.5); }
+  .tab-ind { top: 6px; bottom: 6px; border-radius: 27px;
+    background: linear-gradient(180deg, rgba(255,255,255,.26), rgba(255,255,255,.07));
+    box-shadow: var(--rim), 0 4px 16px rgba(0,0,0,.25), 0 0 26px -6px color-mix(in srgb, var(--accent) 55%, transparent);
+    transition: transform .6s var(--spring); }
+  .tab { border-radius: 27px; }
+
+  #mini.lg { --lg-bezel: 20; --lg-depth: 13; --lg-blur: 4.5; left: 12px; right: 12px; bottom: calc(var(--tab-h) + var(--safe-b) + 4px); height: var(--mini-h); border-radius: 26px;
+    background: linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.03)), rgba(12,12,18,.42);
+    box-shadow: var(--rim), inset 0 0 22px rgba(255,255,255,.05), 0 16px 40px rgba(0,0,0,.45), 0 0 46px -16px color-mix(in srgb, var(--accent) 60%, transparent); }
+  .mini-art-wrap { border-radius: 15px; }
+  .mini-progress { left: 22px; right: 22px; bottom: 1px; }
+  #handoff { bottom: calc(var(--tab-h) + var(--safe-b) + var(--mini-h) + 14px); }
   #np, #queue { will-change: transform; }
 }
+#handoff.lg { --lg-bezel: 16; --lg-depth: 10; --lg-blur: 4.5; border-radius: 22px;
+  background: linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.03)), rgba(12,12,18,.45); }
+#toast.lg { --lg-bezel: 14; --lg-depth: 9; --lg-blur: 5; border-radius: 20px;
+  background: linear-gradient(180deg, rgba(255,255,255,.13), rgba(255,255,255,.03)), rgba(12,12,18,.5); }
+
+/* ── Sheets: a slab of glass that springs up ── */
+.sheet.lg { --lg-bezel: 26; --lg-depth: 16; --lg-blur: 9; left: 10px; right: 10px; bottom: calc(10px + var(--safe-b)); border-radius: 32px;
+  background: linear-gradient(180deg, rgba(255,255,255,.1), rgba(255,255,255,.02)), rgba(16,16,22,.55);
+  box-shadow: var(--rim), 0 -10px 50px rgba(0,0,0,.4);
+  transition: transform .6s cubic-bezier(.25,1.12,.4,1); }
+.sheet-item { border-radius: 16px; margin: 0 6px; width: calc(100% - 12px); padding: 0 14px; }
+
+/* ── Song screen: static glass on its buttons (lyrics move behind them every frame, so no live filter) ── */
+.np-top .icon-btn { width: 42px; height: 42px; background: var(--sg); box-shadow: var(--rim-soft); }
+.np-top .icon-btn .i { width: 24px; height: 24px; }
+.ctl.play { background: var(--sg); box-shadow: var(--rim), 0 14px 32px rgba(0,0,0,.35); }
+.ctl.play:active { background: var(--fill-2); }
+.ly-pill, .np-device, .np-sleep { background: var(--sg); box-shadow: var(--rim-soft), 0 8px 22px rgba(0,0,0,.2); }
+.ly-pill.on { background: linear-gradient(180deg, rgba(255,255,255,.34), rgba(255,255,255,0) 65%), var(--accent); box-shadow: inset 1px 1px 0 rgba(255,255,255,.5), 0 8px 28px color-mix(in srgb, var(--accent) 45%, transparent); }
+.np-bottom .ctl { background: var(--sg); box-shadow: var(--rim-soft); }
+.np-art { outline: 1px solid rgba(255,255,255,.14); outline-offset: -1px; transition: transform .7s var(--spring), border-radius .4s;
+  box-shadow: 0 30px 70px rgba(0,0,0,.55), 0 0 90px -24px color-mix(in srgb, var(--accent) 65%, transparent); }
+#np.paused[data-mode="cover"] .np-art { box-shadow: 0 30px 70px rgba(0,0,0,.55), 0 0 90px -24px color-mix(in srgb, var(--accent) 65%, transparent); }
+.np-bar { height: 7px; border-radius: 4px; }
+
+/* ── Queue: rows scroll under a floating back bubble ── */
+#queue .qp-top { position: absolute; left: 0; right: 0; top: var(--safe-t); z-index: 2; height: 60px; padding: 0 12px; pointer-events: none; }
+#queue .qp-top > * { pointer-events: auto; }
+.qp-title { flex: 0 1 auto; margin: 0 auto; height: 40px; line-height: 40px; padding: 0 20px; border-radius: 20px; font-size: 15.5px; --lg-bezel: 12; --lg-depth: 8; }
+.qp-body { padding-top: 62px; }
+#queue .list { margin-bottom: 8px; }
+
+/* ── Page changes: zoom out of the tapped cover, shrink back into it, cross-fade between tabs ── */
+.view.pg-in { animation: pg-in .54s var(--glide) both; transform-origin: var(--ox, 50%) var(--oy, 40%); }
+.view.pg-out { animation: pg-out .46s ease both; pointer-events: none; }
+.view.pg-back-in { animation: pg-back-in .48s var(--glide) both; }
+.view.pg-back-out { animation: pg-back-out .46s cubic-bezier(.3,.7,.3,1) both; transform-origin: var(--ox, 50%) var(--oy, 40%); pointer-events: none; }
+.view.pg-fade { animation: pg-fade .34s var(--glide) both; }
+@keyframes pg-in { 0% { opacity: 0; transform: scale(.84); } 45% { opacity: 1; } 100% { opacity: 1; transform: none; } }
+@keyframes pg-out { to { opacity: 0; transform: scale(.94); } }
+@keyframes pg-back-in { from { opacity: 0; transform: scale(.95); } }
+@keyframes pg-back-out { 0% { opacity: 1; } 55% { opacity: .7; } 100% { opacity: 0; transform: scale(.82); } }
+@keyframes pg-fade { from { opacity: 0; transform: translate3d(0, 8px, 0) scale(.99); } }
+@media (prefers-reduced-motion: reduce) { .view.pg-in, .view.pg-out, .view.pg-back-in, .view.pg-back-out, .view.pg-fade { animation: none; } }
+
+/* content arriving after a load rises in softly (once) */
+.tracklist > .row, .lib-list > .row { animation: rise .45s var(--glide); }
+.tracklist > .row:nth-child(n+12), .lib-list > .row:nth-child(n+12) { animation: none; }
+@keyframes rise { from { opacity: 0; transform: translate3d(0, 10px, 0); } }
 
 /* ───────── Seamless edges + window-controls overlay (PC) ───────── */
 #drag { display: none; }
@@ -911,13 +1017,25 @@ body.np-open #toast { bottom: calc(var(--safe-b) + 150px); }
   #dbar { background: linear-gradient(0deg, rgba(0,0,0,.78) 30%, rgba(0,0,0,0));
     backdrop-filter: none; -webkit-backdrop-filter: none; }
   /* playlist / album header glow and the artist photo fade out on every side */
-  .ch-bg { -webkit-mask-image: linear-gradient(to bottom, #000 25%, transparent), linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent);
-    mask-image: linear-gradient(to bottom, #000 25%, transparent), linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent);
-    -webkit-mask-composite: source-in; mask-composite: intersect; }
   .ah-photo { border-radius: 0; -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent), linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
     mask-image: linear-gradient(to bottom, #000 40%, transparent), linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
     -webkit-mask-composite: source-in; mask-composite: intersect; }
   .artist-hero::before { border-radius: 0; }
-  .topbar.solid { background: linear-gradient(180deg, rgba(0,0,0,.7), rgba(0,0,0,0)); }
   .shortcut, .card .card-art { box-shadow: var(--edge), 0 10px 26px rgba(0,0,0,.32); }
 }
+
+/* ───────── PC: the side menu and lists are not floating glass ───────── */
+@media (min-width: 1000px) {
+  #tabbar.lg { --lg-off: 1; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; box-shadow: none; border-radius: 0; }
+  .tab-ind { display: none; }
+  .list, .tracklist, .lib-list { margin: 0; }
+  .search-box.lg { max-width: 620px; }
+  .sheet.lg { left: 50%; right: auto; bottom: auto; border-radius: 26px; transition: transform .35s var(--ease), opacity .25s; }
+}
+
+/* ───────── Flying cover (page changes, song screen) ───────── */
+.hero-fly { position: fixed; z-index: 3; margin: 0 !important; aspect-ratio: auto !important; max-width: none; object-fit: cover; pointer-events: none;
+  transform-origin: 0 0; will-change: transform; box-shadow: 0 20px 50px rgba(0,0,0,.4); outline: none; overflow: hidden; }
+.hero-src, .hero-wait .ch-art, .hero-wait .ah-photo { visibility: hidden; }
+.glass-pick { min-height: 50px; }
+.gl-chips { padding: 0 20px 10px 59px; }

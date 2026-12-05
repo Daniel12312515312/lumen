@@ -357,6 +357,32 @@ function tick() {
 }
 
 /* ───────── Open / close / modes ───────── */
+/**
+ * The mini player's cover glides into the big one while the song screen slides up, and back down
+ * into the mini player when it closes. Both moves share the screen's easing and length, so the
+ * cover travels in a straight line on screen. Transform only: the GPU does it.
+ */
+let glide = null;
+function artGlide(opening) {
+  glide?.forEach(a => a.cancel());
+  glide = null;
+  if (isDesktop() || mini.classList.contains('hidden') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const m = E.miniArt.getBoundingClientRect(), a = E.artWrap.getBoundingClientRect();
+  if (!m.width || !a.width) return;
+  const H = np.offsetHeight;
+  const rest = { x: a.left, y: opening ? a.top - H : a.top }; // the big cover once the screen is up
+  const s = m.width / a.width;
+  const away = `translate(${m.left - rest.x}px, ${m.top - rest.y - H}px) scale(${s})`;
+  const rMini = parseFloat(getComputedStyle(E.miniArt.parentElement).borderTopLeftRadius) || 14;
+  const rBig = parseFloat(getComputedStyle(E.art).borderTopLeftRadius) || 14;
+  const opts = { duration: 520, easing: 'cubic-bezier(.22,.9,.24,1)', fill: opening ? 'none' : 'forwards' };
+  const moves = [{ transformOrigin: '0 0', transform: away }, { transformOrigin: '0 0', transform: 'none' }];
+  const corners = [{ borderRadius: `${rMini / s}px` }, { borderRadius: `${rBig}px` }];
+  if (!opening) { moves.reverse(); corners.reverse(); }
+  glide = [E.artWrap.animate(moves, opts), E.art.animate(corners, opts)];
+  if (!opening) glide[0].onfinish = () => { if (!open) { glide?.forEach(x => x.cancel()); glide = null; } };
+}
+
 export function openNP(m) {
   if (!player.track) return;
   if (isDesktop() && !m && mode === 'cover') m = 'lyrics'; // on PC the cover is always shown beside the lyrics
@@ -365,6 +391,7 @@ export function openNP(m) {
   open = true;
   lyrics.snap();
   np.classList.add('open');
+  artGlide(true);
   np.setAttribute('aria-hidden', 'false');
   document.body.classList.add('np-open');
   pushOverlay('np', closeNow);
@@ -384,10 +411,12 @@ function settle() {
 
 function closeNow() {
   open = false;
+  const dragged = !!np.style.transform;
   clearTimeout(settleTimer);
   np.classList.remove('settled', 'idle', 'dragging');
   app.classList.remove('behind');
   np.style.transform = '';
+  if (!dragged) artGlide(false);
   np.classList.remove('open');
   np.setAttribute('aria-hidden', 'true');
   document.body.classList.remove('np-open');

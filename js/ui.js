@@ -51,7 +51,7 @@ export function openSheet(html) {
   const root = $('#sheet-root');
   root.innerHTML = '';
   const scrim = el('<div class="sheet-scrim"></div>');
-  const sheet = el(`<div class="sheet" role="dialog"><div class="sheet-grab"></div>${html}</div>`);
+  const sheet = el(`<div class="sheet lg" role="dialog"><div class="sheet-grab"></div>${html}</div>`);
   root.append(scrim, sheet);
   requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('open')));
   pushOverlay('sheet', () => {

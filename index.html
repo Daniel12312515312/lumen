@@ -23,7 +23,7 @@
 <div id="app" class="hidden">
   <main id="views"></main>
 
-  <div id="mini" class="hidden" role="button" aria-label="Open player">
+  <div id="mini" class="lg hidden" role="button" aria-label="Open player">
     <div class="mini-inner">
       <div class="mini-art-wrap"><img class="mini-art" alt=""></div>
       <div class="mini-text"><div class="mini-title"></div><div class="mini-artist"></div></div>
@@ -32,9 +32,9 @@
     </div>
     <div class="mini-progress"><i></i></div>
   </div>
-  <div id="handoff" role="status"></div>
+  <div id="handoff" class="lg" role="status"></div>
 
-  <nav id="tabbar">
+  <nav id="tabbar" class="lg">
     <i class="tab-ind" aria-hidden="true"></i>
     <div class="side-brand"><img src="icons/icon-192.png" alt=""><span>Lumen</span></div>
     <button class="tab" data-tab="home"></button>
@@ -118,15 +118,15 @@
 
 <section id="queue" aria-hidden="true">
   <header class="qp-top">
-    <button class="icon-btn qp-back" aria-label="Back"></button>
-    <h1 class="qp-title">Queue</h1>
+    <button class="icon-btn tb-btn lg qp-back" aria-label="Back"></button>
+    <h1 class="qp-title lg">Queue</h1>
     <span class="topbar-gap"></span>
   </header>
   <div class="qp-body"></div>
 </section>
 
 <div id="sheet-root"></div>
-<div id="toast" role="status"></div>
+<div id="toast" class="lg" role="status"></div>
 <div id="setup" class="hidden"></div>
 
 <script type="module" src="js/main.js"></script>
