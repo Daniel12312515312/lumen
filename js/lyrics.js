@@ -300,14 +300,17 @@ export class LyricsView {
 
     it.units = [];
     const words = L.rtl ? mergeLatin(L.words) : L.words;
+    // one smooth sweep across the whole line: each word knows where its letters sit in the line
+    const line = { start: words[0]?.start ?? L.start, end: words.length ? words[words.length - 1].end : L.end, tot: 0 };
+    line.dur = Math.max(1, line.end - line.start);
     words.forEach((w, k) => {
       if (k) inner.append(' ');
       const span = document.createElement('span');
       span.className = 'w';
       const dur = Math.max(1, w.end - w.start);
       const chars = graphemes(w.text);
-      // long held words get the stronger look (bigger bob, brighter glow)
-      const word = { start: w.start, dur, held: chars.length <= 12 ? clamp((dur - 800) / 500, 0, 1) : 0 };
+      const word = { start: w.start, dur, line, c0: line.tot + (k ? 1 : 0), cn: Math.max(1, chars.length) };
+      line.tot = word.c0 + word.cn;
       if (w.latin) { span.dir = 'ltr'; span.style.setProperty('--gdir', '90deg'); }
       if (SPLIT_LETTERS && !isArabic(w.text)) { // Arabic letters join, so they can't be split apart
         span.classList.add('split');
@@ -357,7 +360,7 @@ export class LyricsView {
     this.items.forEach((it, i) => {
       if (immediate) { it.spring.set(target); return; }
       const steps = forward ? clamp(i - a, 0, 10) : clamp(a - i, 0, 10);
-      it.spring.schedule(target, now + steps * 28); // a light stagger, no wave
+      it.spring.schedule(target, now); // every line moves together, as one block
     });
   }
 
@@ -387,7 +390,7 @@ export class LyricsView {
     if (this.items[a]?.units) this.awake.add(this.items[a]);
     this.items.forEach((it, i) => {
       const d = a < 0 ? i + 1 : Math.abs(i - a);
-      const b = Math.min(d * .6, 2.4).toFixed(2);
+      const b = '0'; // no blur on the other lines: cleaner and cheaper
       if (it.blur !== b) { it.inner.style.setProperty('--blur', b); it.blur = b; }
     });
     if (!this.manual) this.retarget(immediate || prev === -2, prev);
@@ -445,8 +448,9 @@ export class LyricsView {
 
   /** Progress of one letter: [fill/motion progress, glow progress], both 0..1. */
   progress(u, t) {
-    const w = u.word;
-    const wt = clamp((t - w.start) / w.dur, 0, 1);
+    const w = u.word, L = w.line;
+    const pos = clamp((t - L.start) / L.dur, 0, 1) * L.tot; // where the sweep is, in letters
+    const wt = clamp((pos - w.c0) / w.cn, 0, 1);
     if (!u.letter) return [wt, wt];
     const a = sinOut(wt); // letters early in the word move a little quicker
     const from = u.j / u.n;

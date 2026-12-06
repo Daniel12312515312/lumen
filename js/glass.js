@@ -15,7 +15,9 @@ const chromium = /Chrome\/\d|Chromium\/\d/.test(UA) && !/Firefox\//.test(UA);
 /** 'liquid' = the Prism engine (liquid-glass.js): a thick lens that really bends what moves behind it,
  *  'full' = bending + rainbow rim, 'lite' = bending only, 'frost' = blur only */
 export const GLASS_MODES = ['liquid', 'full', 'lite', 'frost'];
-let mode = GLASS_MODES.includes(store('lumen.glass')) ? store('lumen.glass') : 'liquid';
+// Rainbow is the look (the user prefers it to the Prism engine); one-time move off 'liquid', which was the default for a day
+if (!store('lumen.glass2')) { if (store('lumen.glass') === 'liquid') store('lumen.glass', 'full'); store('lumen.glass2', 1); }
+let mode = GLASS_MODES.includes(store('lumen.glass')) ? store('lumen.glass') : 'full';
 
 let defs = null;
 const filters = new Map(); // key → id

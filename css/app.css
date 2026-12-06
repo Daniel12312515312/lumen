@@ -1141,3 +1141,8 @@ body.np-open .bg-layer { animation-play-state: running; }
 .ly-line.active .ly-inner { --sa: 1; --ua: .42; }
 .lyrics.manual .ly-line:not(.active) .ly-inner { --sa: .55; --ua: .55; }
 .w { padding: .08em .02em; margin: -.08em -.02em; }
+/* Rainbow glass on the song screen's control card: the lyrics bend through its rim; a darker body keeps the buttons readable */
+.np-card.lg { --lg-bezel: 22; --lg-depth: 14; --lg-blur: 6; --lg-sat: 1.7;
+  background: linear-gradient(180deg, rgba(255,255,255,.13), rgba(255,255,255,.03)), rgba(12,12,18,.38);
+  box-shadow: var(--rim), inset 0 0 24px rgba(255,255,255,.05), 0 18px 44px rgba(0,0,0,.45); }
+.np-top .tb-btn.lg { --lg-bezel: 13; --lg-depth: 9; }
