@@ -1146,3 +1146,6 @@ body.np-open .bg-layer { animation-play-state: running; }
   background: linear-gradient(180deg, rgba(255,255,255,.13), rgba(255,255,255,.03)), rgba(12,12,18,.38);
   box-shadow: var(--rim), inset 0 0 24px rgba(255,255,255,.05), 0 18px 44px rgba(0,0,0,.45); }
 .np-top .tb-btn.lg { --lg-bezel: 13; --lg-depth: 9; }
+/* glow: the words already sung on the current line shine softly; fades in once per word */
+.w { transition: text-shadow .6s ease; }
+.ly-line.active .w.sung { text-shadow: 0 0 14px rgba(255,255,255,.55), 0 0 32px color-mix(in srgb, var(--accent) 55%, transparent); }
