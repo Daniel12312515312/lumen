@@ -147,7 +147,7 @@ let lgApi = null, lgLoading = null;
 function kindOf(el) {
   if (el.classList.contains('tb-btn')) return 'button';
   if (el.id === 'tabbar') return 'bar';
-  if (el.classList.contains('sheet')) return 'sheet';
+  if (el.classList.contains('sheet') || el.classList.contains('np-card')) return 'sheet';
   if (el.id === 'toast' || el.classList.contains('topbar-title') || el.classList.contains('qp-title')) return 'pill';
   return 'lens';
 }

@@ -1066,3 +1066,78 @@ html.lg-on .lg[data-glass="pill"] { box-shadow: 0 5px 12px -4px rgba(0,0,0,.6) !
 .icon-btn[data-a="shuffle"]::after { content: ''; position: absolute; left: 50%; bottom: 6px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%;
   background: var(--on-accent); opacity: 0; transform: scale(0); transition: opacity .25s, transform .35s var(--spring); }
 .icon-btn[data-a="shuffle"].on::after { opacity: 1; transform: none; }
+
+/* ───────── Song screen v4: liquid glass ─────────
+   - the controls live in one floating slab of glass; lyrics and the drifting colours bend through its rim
+   - the background's cover colours drift slowly while the song screen is open (one GPU transform, no repaint)
+   - lyrics: whole words fill in, the line glides into place; nothing wobbles */
+.bg-layer { animation: bg-drift 34s ease-in-out infinite alternate; animation-play-state: paused; }
+body.np-open .bg-layer { animation-play-state: running; }
+@keyframes bg-drift {
+  0%   { transform: scale(1.12) rotate(0deg) translate3d(0, 0, 0); }
+  50%  { transform: scale(1.26) rotate(9deg) translate3d(3%, -2.5%, 0); }
+  100% { transform: scale(1.18) rotate(-7deg) translate3d(-3%, 2%, 0); }
+}
+@media (prefers-reduced-motion: reduce) { .bg-layer { animation: none; } }
+
+.np-top { height: 64px; padding: 0 14px; gap: 10px; }
+.np-top .tb-btn { width: 44px; height: 44px; flex: none; }
+.np-context small { font-size: 10px; letter-spacing: .14em; color: var(--text-3); }
+.np-context b { font-size: 14px; margin-top: 1px; }
+
+/* cover mode: a big rounded cover, title row under it */
+.np-head { --art: min(calc(100vw - 56px), calc(100dvh - 520px)); padding: 0 28px; }
+.np-art { border-radius: 22px; }
+.np-meta { margin-top: 26px; }
+.np-title { font-size: 23px; font-weight: 800; letter-spacing: -.02em; }
+.np-artist { font-size: 16.5px; }
+
+/* lyrics / queue: a slim title row */
+#np:not([data-mode="cover"]) .np-head { --art: 50px; padding: 0 20px 8px 22px; }
+#np:not([data-mode="cover"]) .np-art { border-radius: 11px; }
+#np:not([data-mode="cover"]) .np-title { font-size: 16px; font-weight: 750; }
+#np:not([data-mode="cover"]) .np-artist { font-size: 14px; }
+
+/* the glass slab */
+.np-controls { padding: 0 12px 12px; }
+@media (max-width: 999px) { .np-controls { padding-bottom: calc(12px + var(--safe-b)); } }
+#np:not([data-mode="cover"]) .np-controls { padding-top: 0; background: none; }
+.np-card { position: relative; border-radius: 34px; padding: 8px 20px 10px; }
+#np.idle[data-mode="lyrics"] .np-controls { transform: translateY(40px); }
+
+.np-progress { padding: 14px 0 0; }
+.np-bar { height: 5px; border-radius: 3px; background: rgba(255,255,255,.18); }
+.np-fill { background: #fff; }
+.np-progress.drag .np-bar { height: 9px; margin: -2px -3px; }
+.np-times { margin-top: 8px; font-size: 11px; color: rgba(255,255,255,.55); }
+
+.np-buttons { margin: 4px -4px 6px; }
+.ctl { width: 52px; height: 52px; }
+.ctl .i { width: 32px; height: 32px; }
+.ctl.play { width: 70px; height: 70px; background: #fff !important; color: #0b0b0f; box-shadow: 0 10px 28px rgba(0,0,0,.35) !important; }
+.ctl.play .i { width: 34px; height: 34px; }
+.ctl.play:active { transform: scale(.9); }
+.ctl.small { width: 42px; height: 42px; }
+.ctl.small .i { width: 22px; height: 22px; color: rgba(255,255,255,.55); }
+/* shuffle / repeat: off = quiet, on = filled with the song's colour */
+.np-buttons .ctl.small.on { background: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 28%, transparent), 0 6px 18px color-mix(in srgb, var(--accent) 50%, transparent); }
+.np-buttons .ctl.small.on .i { color: var(--on-accent); }
+.np-buttons .ctl.small.on::after { display: none; }
+
+.np-bottom { margin: 0 -6px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,.08); }
+.np-bottom .ctl { width: 42px; height: 42px; }
+.np-device { height: 34px; font-size: 12px; color: rgba(255,255,255,.6); }
+.ly-pill { height: 40px; padding: 0 20px 0 16px; border-radius: 20px; font-size: 14.5px; color: #fff;
+  background: rgba(255,255,255,.1); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); }
+.ly-pill .i { width: 19px; height: 19px; }
+.ly-pill.on { background: #fff; color: #0b0b0f; box-shadow: 0 6px 20px rgba(0,0,0,.25); }
+
+/* lyrics: quiet lines, the sung words fill in white; they run on behind the glass */
+#np[data-mode="lyrics"]:not(.idle) .lyrics { --fadeb: 30px; }
+.ly-track { padding: 0 30px 0 26px; }
+.ly-line { padding: 12px 0; }
+.ly-inner { font-weight: 800; line-height: 1.22; letter-spacing: -.02em; --sa: .3; --ua: .3; }
+@media (max-width: 999px) { .ly-inner { font-size: clamp(26px, 7.4vw, 33px); } }
+.ly-line.active .ly-inner { --sa: 1; --ua: .42; }
+.lyrics.manual .ly-line:not(.active) .ly-inner { --sa: .55; --ua: .55; }
+.w { padding: .08em .02em; margin: -.08em -.02em; }

@@ -1,5 +1,5 @@
 // Synced lyrics: fetching (LRCLIB), LRC parsing, word-timing estimation and the
-// Beautiful-Lyrics-style renderer (glowing word fill, spring-cascaded scrolling).
+// Apple-style lyrics: words fill in as they're sung, lines glide smoothly into place.
 import { isRTL, isArabic, clamp, easeOut, store, icon } from './util.js';
 
 /* ───────────────────────── Fetching ───────────────────────── */
@@ -211,45 +211,8 @@ class Spring {
 
 /* ───────────────────────── Renderer ───────────────────────── */
 const ANCHOR = .26; // active line sits ~a quarter of the way down
-const SPLIT_LETTERS = true; // every character animates on its own → a wave runs through the line
-const smooth = t => t * t * (3 - 2 * t);
+const SPLIT_LETTERS = false; // calm, Apple-style: whole words fill in, nothing bobs or waves
 const sinOut = t => Math.sin((t * Math.PI) / 2);
-
-/*
- * Beautiful-Lyrics-style motion. Every letter follows keyframed targets for size, height
- * and glow as it's sung, and reaches them through damped springs — so it swells softly
- * past full size, bobs a touch and settles, a little behind the singing.
- */
-const keyframes = kf => t => {
-  if (t <= kf[0][0]) return kf[0][1];
-  for (let i = 1; i < kf.length; i++) {
-    const [t1, v1] = kf[i];
-    if (t <= t1) { const [t0, v0] = kf[i - 1]; return v0 + (v1 - v0) * smooth((t - t0) / (t1 - t0)); }
-  }
-  return kf[kf.length - 1][1];
-};
-const SCALE = keyframes([[0, .95], [.7, 1.025], [1, 1]]); // upcoming text sits a bit smaller
-const RISE = keyframes([[0, .01], [.9, -1 / 60], [1, 0]]); // em; negative = up
-const GLOW = keyframes([[0, 0], [.15, 1], [.6, 1], [1, 0]]);
-const MOTION = { scale: [.6, .7], rise: [.4, 1.25], glow: [.5, 1] }; // [damping ratio, Hz]
-// glow at full strength: [extra blur px, opacity] for normal letters and for long held words
-const GLOW_LOOK = { base: 4, normal: [2, .3], held: [6, .8] };
-
-class Motion {
-  constructor(x, [zeta, hz]) { this.x = x; this.v = 0; this.target = x; this.z = zeta; this.w = hz * 2 * Math.PI; }
-  set(x) { this.x = this.target = x; this.v = 0; }
-  get asleep() { return this.x === this.target && this.v === 0; }
-  step(dt) {
-    if (this.asleep) return;
-    const { z, w } = this;
-    for (let left = dt; left > 1e-6; left -= 1 / 240) {
-      const h = Math.min(left, 1 / 240);
-      this.v += (-w * w * (this.x - this.target) - 2 * z * w * this.v) * h;
-      this.x += this.v * h;
-    }
-    if (Math.abs(this.x - this.target) < 2e-4 && Math.abs(this.v) < 2e-3) this.set(this.target);
-  }
-}
 
 export class LyricsView {
   constructor(root, { onSeek, onTap } = {}) {
@@ -365,10 +328,7 @@ export class LyricsView {
   }
 
   unit(el, word, j, n, letter) {
-    const u = {
-      el, word, j, n, letter, key: '',
-      s: new Motion(SCALE(0), MOTION.scale), y: new Motion(RISE(0), MOTION.rise), g: new Motion(0, MOTION.glow),
-    };
+    const u = { el, word, j, n, letter, key: '' };
     this.paint(u, 0);
     return u;
   }
@@ -397,7 +357,7 @@ export class LyricsView {
     this.items.forEach((it, i) => {
       if (immediate) { it.spring.set(target); return; }
       const steps = forward ? clamp(i - a, 0, 10) : clamp(a - i, 0, 10);
-      it.spring.schedule(target, now + steps * 55);
+      it.spring.schedule(target, now + steps * 28); // a light stagger, no wave
     });
   }
 
@@ -493,40 +453,23 @@ export class LyricsView {
     return [clamp((a - from) * u.n, 0, 1), clamp((a - from) / (1 - from), 0, 1)]; // glow lasts to the word's end
   }
 
-  /** Steps every letter of a line toward its targets; returns true once all have settled. */
-  animUnits(it, t, dt, immediate = false) {
+  /** Fills every word of a line up to the singing position; returns true once nothing is mid-fill. */
+  animUnits(it, t) {
     let settled = true;
     for (const u of it.units) {
-      const [p, gp] = this.progress(u, t);
-      u.s.target = SCALE(p);
-      u.y.target = RISE(p);
-      u.g.target = GLOW(gp);
-      if (immediate) { u.s.set(u.s.target); u.y.set(u.y.target); u.g.set(u.g.target); } else { u.s.step(dt); u.y.step(dt); u.g.step(dt); }
+      const p = this.progress(u, t)[0];
       this.paint(u, p);
-      if (!(u.s.asleep && u.y.asleep && u.g.asleep)) settled = false;
+      if (p > 0 && p < 1) settled = false;
     }
     return settled;
   }
 
+  /** Only the fill moves (one custom property per word): no size, height or glow animation. */
   paint(u, p) {
-    const h = u.word.held;
-    const y = u.y.x * (1 + h); // held words bob twice as much
-    const g = Math.max(0, u.g.x);
-    const blur = GLOW_LOOK.base + g * (GLOW_LOOK.normal[0] + (GLOW_LOOK.held[0] - GLOW_LOOK.normal[0]) * h);
-    const alpha = g * (GLOW_LOOK.normal[1] + (GLOW_LOOK.held[1] - GLOW_LOOK.normal[1]) * h);
-    const key = `${p.toFixed(3)}|${u.s.x.toFixed(4)}|${y.toFixed(4)}|${alpha.toFixed(3)}`;
+    const key = p.toFixed(3);
     if (key === u.key) return;
     u.key = key;
-    const st = u.el.style;
-    st.setProperty('--p', p.toFixed(3));
-    st.transform = `translateY(${y.toFixed(4)}em) scale(${u.s.x.toFixed(4)})`;
-    // only letters that are glowing right now draw a (blurred) shadow — the rest skip it entirely
-    const lit = alpha > .003;
-    if (lit !== u.lit) { u.lit = lit; u.el.classList.toggle('lit', lit); }
-    if (lit) {
-      st.setProperty('--gr', `${blur.toFixed(1)}px`);
-      st.setProperty('--go', alpha.toFixed(3));
-    }
+    u.el.style.setProperty('--p', key);
   }
 
   animDots(it, t) {
