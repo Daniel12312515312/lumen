@@ -1173,3 +1173,9 @@ html.lg-prism .lg:not([data-glass]) { background: linear-gradient(160deg, rgba(2
     inset 0 0 18px rgba(255,255,255,.08), 0 14px 34px rgba(0,0,0,.4); }
 /* the song screen card and sheets keep a little darkness so their buttons and text stay readable */
 html.lg-prism .np-card.lg, html.lg-prism .sheet.lg { background: linear-gradient(160deg, rgba(255,255,255,.16), rgba(255,255,255,0) 38%), rgba(10,10,16,.42); }
+
+/* FPS: glass that is invisible must not keep filtering what scrolls behind it */
+#toast { visibility: hidden; transition: opacity .3s, transform .4s var(--spring), visibility 0s linear .4s; }
+#toast.show { visibility: visible; transition: opacity .3s, transform .4s var(--spring), visibility 0s; }
+#np.idle[data-mode="lyrics"] .np-controls { visibility: hidden;
+  transition: opacity .3s ease, transform .4s cubic-bezier(.5, 0, .75, .2), visibility 0s linear .4s; }

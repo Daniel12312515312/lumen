@@ -48,6 +48,7 @@ const lyrics = new LyricsView($('.np-lyrics', np), {
 });
 
 export function initNowPlaying() {
+  setTimeout(measureBars, 600);
   $('#np-close').innerHTML = icon('chevDown');
   $('#np-more').innerHTML = icon('more');
   $('[data-act="prev"]', np).innerHTML = icon('prev');
@@ -310,7 +311,9 @@ function syncMiniProgress() {
   f.style.transform = `scaleX(${clamp(pos / d, 0, 1)})`;
   if (player.playing) {
     void f.offsetWidth;
-    f.style.transition = `transform ${Math.max(0, d - pos)}ms linear`;
+    // steps: the bar moves one screen pixel at a time, so between steps nothing is redrawn (the glass around it rests)
+    const px = Math.max(1, Math.round((f.parentElement?.offsetWidth || 300) * (devicePixelRatio || 1) * (1 - pos / d)));
+    f.style.transition = `transform ${Math.max(0, d - pos)}ms steps(${px}, end)`;
     f.style.transform = 'scaleX(1)';
   }
 }
@@ -329,21 +332,29 @@ function setupMarquee() {
 }
 
 /* ───────── Frame loop: progress + lyrics ───────── */
-let dbPos = '', dbDur = '', wasCovered = false;
+let dbPos = '', dbDur = '', wasCovered = false, lastFillStep = -1, lastDbStep = -1;
+/** A progress bar only gets a new transform when it would move by a whole screen pixel.
+ *  (Bar widths are measured once, never inside the frame loop, so no layout is forced there.) */
+const barW = new WeakMap();
+const measureBars = () => { for (const el of [E.fill, D.fill]) if (el) barW.set(el, el.parentElement?.offsetWidth || 300); lastFillStep = lastDbStep = -1; };
+addEventListener('resize', measureBars, { passive: true });
+const fillStep = (el, frac) => Math.round(clamp(frac, 0, 1) * (barW.get(el) || 300) * (devicePixelRatio || 1));
 function tick() {
   requestAnimationFrame(tick);
   if (document.hidden || !player.track) return;
   const pos = player.position();
   const d = player.track.duration || 1;
   if (isDesktop() && scrub?.el !== D.progress) { // desktop player bar
-    D.fill.style.transform = `scaleX(${clamp(pos / d, 0, 1)})`;
+    const k = fillStep(D.fill, pos / d);
+    if (k !== lastDbStep) { lastDbStep = k; D.fill.style.transform = `scaleX(${clamp(pos / d, 0, 1)})`; }
     const a = fmtTime(pos), b = fmtTime(d);
     if (a !== dbPos) { D.pos.textContent = a; dbPos = a; }
     if (b !== dbDur) { D.dur.textContent = b; dbDur = b; }
   }
   if (!open) return;
   if (scrub?.el !== E.progress) {
-    E.fill.style.transform = `scaleX(${clamp(pos / d, 0, 1)})`;
+    const k = fillStep(E.fill, pos / d);
+    if (k !== lastFillStep) { lastFillStep = k; E.fill.style.transform = `scaleX(${clamp(pos / d, 0, 1)})`; }
     const a = fmtTime(pos), b = `-${fmtTime(d - pos)}`;
     if (a !== lastPosText) { E.pos.textContent = a; lastPosText = a; }
     if (b !== lastRemain) { E.dur.textContent = b; lastRemain = b; }
@@ -406,6 +417,7 @@ export function openNP(m) {
 
 function settle() {
   if (!open) return;
+  measureBars();
   np.classList.add('settled');
   app.classList.add('behind');
 }
