@@ -40,10 +40,11 @@ let mode = store('lumen.npMode') === 'lyrics' ? 'lyrics' : 'cover';
 let settleTimer = 0, idleTimer = 0, suppressClick = false, scrub = null, lastPosText = '', lastRemain = '';
 let swipeOut = null;
 let lyricsFor = null;
+let wakeTap = false; // the touch that brought the hidden controls back only does that (no seek / no hide)
 
 const lyrics = new LyricsView($('.np-lyrics', np), {
-  onSeek: ms => { haptic(); player.seek(ms - getLyricsOffset()); },
-  onTap: () => poke(true),
+  onSeek: ms => { if (wakeTap) { wakeTap = false; return; } haptic(); player.seek(ms - getLyricsOffset()); },
+  onTap: () => { if (wakeTap) { wakeTap = false; return; } poke(true); },
 });
 
 export function initNowPlaying() {
@@ -493,7 +494,12 @@ function wireControls() {
     }
   }, true);
 
-  np.addEventListener('pointerdown', e => { if (!e.target.closest('.np-lyrics')) poke(); });
+  // any touch brings the hidden controls back (in lyrics too); touches on the lyrics also keep them up while you browse
+  np.addEventListener('pointerdown', e => {
+    const onLyrics = !!e.target.closest('.np-lyrics');
+    wakeTap = onLyrics && np.classList.contains('idle');
+    if (!onLyrics || wakeTap) poke();
+  }, true);
 }
 
 async function openContext() {
