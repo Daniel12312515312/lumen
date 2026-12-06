@@ -1,20 +1,34 @@
 // Swipe a song sideways (either way) to add it to the queue — like Spotify's swipe on a song.
+// The song slides inside its glass panel and uncovers a "queue" bubble that stays put behind it.
+// Moves are written once per frame and only touch transform / opacity, so it stays smooth.
 import { icon, haptic } from './util.js';
 import { player } from './player.js';
 
 const ARM = 0.26; // share of the row's width to drag before letting go adds it
 
 export function wireSwipeToQueue() {
-  let g = null, swallowClick = false;
+  let g = null, swallowClick = false, raf = 0;
 
   const canSwipe = row => row && !row.classList.contains('dim') && /^spotify:(track|episode|local):/.test(row.dataset.uri || '')
     && !row.closest('#np, #queue, #sheet-root');
+
+  function paint() {
+    raf = 0;
+    if (!g?.on) return;
+    const { row, hint, dx, lim } = g;
+    row.style.transform = `translate3d(${dx}px,0,0)`;
+    const side = dx < 0 ? 'right' : 'left';
+    if (hint.dataset.side !== side) { hint.dataset.side = side; }
+    const t = Math.min(1, Math.abs(dx) / lim);
+    hint.style.setProperty('--t', t.toFixed(3));
+  }
 
   addEventListener('pointerdown', e => {
     if (e.pointerType === 'mouse' || g) return; // on PC: right-click → Add to queue
     const row = e.target.closest?.('.row.track');
     if (!canSwipe(row) || e.target.closest('.row-more')) return;
     g = { id: e.pointerId, row, x0: e.clientX, y0: e.clientY, dx: 0, on: false, armed: false, w: row.offsetWidth || innerWidth };
+    g.lim = g.w * ARM;
   }, { passive: true });
 
   addEventListener('pointermove', e => {
@@ -24,36 +38,43 @@ export function wireSwipeToQueue() {
       if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { g = null; return; } // it's a scroll
       if (Math.abs(dx) < 12 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
       g.on = true;
+      g.x0 += Math.sign(dx) * 12; // start from where the drag was recognised: no jump
+      const host = g.row.parentElement;
       g.hint = document.createElement('span');
       g.hint.className = 'sw-hint';
-      g.hint.innerHTML = icon('addQueue');
-      g.row.append(g.hint);
+      g.hint.innerHTML = `<i>${icon('addQueue')}</i>`;
+      g.hint.style.top = `${g.row.offsetTop}px`;
+      g.hint.style.height = `${g.row.offsetHeight}px`;
+      host.insertBefore(g.hint, g.row);
+      g.row.getAnimations().forEach(a => a.cancel());
       g.row.classList.add('swiping');
       try { g.row.setPointerCapture(e.pointerId); } catch { /* ignore */ }
     }
     // follows the finger, with resistance past the point where it's armed
-    const lim = g.w * ARM;
-    const mag = Math.abs(dx) <= lim ? Math.abs(dx) : lim + (Math.abs(dx) - lim) * .35;
-    g.dx = Math.sign(dx) * mag;
-    const armed = Math.abs(dx) >= lim;
-    if (armed !== g.armed) { g.armed = armed; if (armed) haptic(8); }
-    g.row.style.transform = `translate3d(${g.dx}px,0,0)`;
-    g.hint.classList.toggle('left', g.dx < 0);
-    g.hint.classList.toggle('armed', armed);
-    g.hint.style.opacity = Math.min(1, mag / (lim * .7)).toFixed(3);
+    const raw = e.clientX - g.x0, lim = g.lim;
+    const mag = Math.abs(raw) <= lim ? Math.abs(raw) : lim + (Math.abs(raw) - lim) * .3;
+    g.dx = Math.sign(raw) * mag;
+    const armed = Math.abs(raw) >= lim;
+    if (armed !== g.armed) { g.armed = armed; g.hint.classList.toggle('armed', armed); if (armed) haptic(8); }
+    if (!raf) raf = requestAnimationFrame(paint);
   }, { passive: true });
 
   const end = e => {
     if (!g || e.pointerId !== g.id) return;
-    const { row, hint, on, armed } = g;
+    const { row, hint, on, armed, dx } = g;
     g = null;
     if (!on) return;
+    cancelAnimationFrame(raf); raf = 0;
     swallowClick = true; // the lift would otherwise count as a tap on the song
     setTimeout(() => { swallowClick = false; }, 60);
-    row.classList.add('swipe-back');
+    const add = armed && e.type === 'pointerup';
+    // spring home; the bubble shrinks away underneath
     row.style.transform = '';
-    setTimeout(() => { row.classList.remove('swiping', 'swipe-back'); hint.remove(); }, 320);
-    if (armed && e.type === 'pointerup') {
+    const back = row.animate([{ transform: `translate3d(${dx}px,0,0)` }, { transform: 'none' }],
+      { duration: add ? 520 : 420, easing: 'cubic-bezier(.3,1.3,.5,1)' });
+    hint.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, delay: add ? 140 : 0, easing: 'ease', fill: 'forwards' });
+    back.onfinish = back.oncancel = () => { row.classList.remove('swiping'); hint.remove(); };
+    if (add) {
       haptic(14);
       player.addToQueue({ uri: row.dataset.uri, name: row.querySelector('.row-title')?.textContent || '' });
     }

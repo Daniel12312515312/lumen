@@ -1,5 +1,5 @@
 // Cache-first service worker: opens instantly, even offline. Updates arrive with each release (see CACHE).
-const CACHE = 'lumen-v24';
+const CACHE = 'lumen-v26';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/main.js', 'js/util.js', 'js/auth.js', 'js/client.js', 'js/spotify.js', 'js/mock.js', 'js/normalize.js',
