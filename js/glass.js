@@ -12,9 +12,10 @@ const NS = 'http://www.w3.org/2000/svg';
 const UA = navigator.userAgent;
 const chromium = /Chrome\/\d|Chromium\/\d/.test(UA) && !/Firefox\//.test(UA);
 
-/** 'full' = bending + rainbow rim, 'lite' = bending only, 'frost' = blur only */
-export const GLASS_MODES = ['full', 'lite', 'frost'];
-let mode = GLASS_MODES.includes(store('lumen.glass')) ? store('lumen.glass') : 'full';
+/** 'liquid' = the Prism engine (liquid-glass.js): a thick lens that really bends what moves behind it,
+ *  'full' = bending + rainbow rim, 'lite' = bending only, 'frost' = blur only */
+export const GLASS_MODES = ['liquid', 'full', 'lite', 'frost'];
+let mode = GLASS_MODES.includes(store('lumen.glass')) ? store('lumen.glass') : 'liquid';
 
 let defs = null;
 const filters = new Map(); // key → id
@@ -136,12 +137,45 @@ function onResize(entries) {
   }
 }
 
-const real = () => chromium && mode !== 'frost';
+const real = () => chromium && (mode === 'full' || mode === 'lite');
+const liquid = () => chromium && mode === 'liquid';
+
+// ── 'liquid': hand the glass to the Prism engine ──
+// Only the few things that float over content get it (cost grows with every glass element):
+// round buttons, small pills, the dock, the mini player / handoff / search (one pass, no rainbow), sheets.
+let lgApi = null, lgLoading = null;
+function kindOf(el) {
+  if (el.classList.contains('tb-btn')) return 'button';
+  if (el.id === 'tabbar') return 'bar';
+  if (el.classList.contains('sheet')) return 'sheet';
+  if (el.id === 'toast' || el.classList.contains('topbar-title') || el.classList.contains('qp-title')) return 'pill';
+  return 'lens';
+}
+function tag(el) {
+  if (el.id === 'tabbar' && matchMedia('(min-width: 1000px)').matches) return; // PC side menu: not floating
+  el.dataset.glass = kindOf(el);
+}
+function untag(el) { delete el.dataset.glass; el.style.backdropFilter = ''; el.style.webkitBackdropFilter = ''; }
+function startLiquid() {
+  els.forEach(el => { el.style.backdropFilter = ''; el.style.webkitBackdropFilter = ''; tag(el); });
+  lgLoading ||= import('./liquid-glass.js').then(({ liquidGlass, LG }) => {
+    // frames first: one displacement pass (no rainbow) on the wide pieces, rainbow only on the dock and bubbles
+    LG.lens = { ...LG.lens, disp: 0, dome: 0.7 };
+    LG.sheet = { ...LG.sheet, blur: 6, bright: 0.5 };
+    return { liquidGlass, LG };
+  });
+  lgLoading.then(({ liquidGlass }) => { if (liquid() && !lgApi) lgApi = liquidGlass(); });
+}
+function stopLiquid() {
+  lgApi?.destroy(); lgApi = null;
+  els.forEach(untag);
+}
 
 function attach(el) {
   if (els.has(el)) return;
   els.add(el);
   if (real()) ro.observe(el, { box: 'border-box' });
+  else if (liquid()) tag(el);
 }
 function detach(el) {
   if (!els.delete(el)) return;
@@ -177,13 +211,17 @@ export const glass = {
       }
     });
     mo.observe(document.body, { childList: true, subtree: true });
+    if (liquid()) startLiquid();
   },
   setMode(m) {
     if (!GLASS_MODES.includes(m) || m === mode) return;
+    const was = liquid();
     mode = m;
     store('lumen.glass', m);
     document.documentElement.classList.toggle('lg-real', real());
+    if (was) stopLiquid();
     els.forEach(el => { ro.unobserve(el); el.style.backdropFilter = ''; el.style.webkitBackdropFilter = ''; });
     if (real()) els.forEach(el => ro.observe(el, { box: 'border-box' }));
+    if (liquid()) startLiquid();
   },
 };

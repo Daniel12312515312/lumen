@@ -1,0 +1,35 @@
+/* liquid-glass.css - the CSS half of liquid-glass.js (from the Prism music app).
+   The glass itself (bend, rainbow edge, rim light) is the SVG backdrop-filter that liquid-glass.js attaches.
+   This file only adds the soft shadow under it, a frosted fallback for browsers without SVG backdrop filters,
+   and the rules every glass element needs. */
+
+/* every glass element: see-through, with a rounded shape (the bend follows border-radius) */
+[data-glass] { background: transparent; border: 0; position: relative; }
+
+/* Chromium: the real thing. Only a soft shadow so it sits above the page. */
+html.lg-on [data-glass] { box-shadow: 0 12px 26px -10px rgba(0,0,0,.75), 0 3px 7px -2px rgba(0,0,0,.55); }
+html.lg-on [data-glass="sheet"] { box-shadow: 0 30px 70px -20px rgba(0,0,0,.85), 0 6px 16px -6px rgba(0,0,0,.55); }
+html.lg-on [data-glass="pill"] { box-shadow: 0 5px 12px -4px rgba(0,0,0,.6); }
+
+/* Safari, Firefox, anything else: frosted glass. Still pretty, just not refractive. */
+html.lg-fallback [data-glass] {
+  background: rgba(255,255,255,.07);
+  -webkit-backdrop-filter: blur(22px) saturate(1.7); backdrop-filter: blur(22px) saturate(1.7);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.16), inset 0 1px 0 rgba(255,255,255,.3), 0 12px 30px -10px rgba(0,0,0,.6);
+}
+/* before liquid-glass.js has run (or with JS off) show the fallback too, so nothing is ever invisible */
+html:not(.lg-on):not(.lg-fallback) [data-glass] {
+  background: rgba(255,255,255,.07);
+  -webkit-backdrop-filter: blur(22px) saturate(1.7); backdrop-filter: blur(22px) saturate(1.7);
+}
+
+/* a button pressed in: a hair smaller, like glass being pushed */
+[data-glass="button"] { transition: transform .25s cubic-bezier(.2,.85,.25,1); }
+[data-glass="button"].pressed { transform: scale(.96); }
+
+/* text and icons on glass stay readable over any backdrop */
+[data-glass] { color: #fff; text-shadow: 0 1px 7px rgba(0,0,0,.55); }
+
+@media (prefers-reduced-transparency: reduce) {
+  html.lg-on [data-glass] { background: rgba(30,30,34,.92); backdrop-filter: none !important; }
+}
