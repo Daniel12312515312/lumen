@@ -317,7 +317,7 @@ export function settingsSheet() {
     + `<button class="sheet-item${sleepTimer.active ? ' on' : ''}" data-a="sleep">${icon('moon')}<span class="si-text">Sleep timer${sleepTimer.active ? `<small>${esc(sleepTimer.label())} left</small>` : ''}</span></button>`
     + offsetItem()
     + (glass.supported ? `<div class="sheet-item glass-pick">${icon('sparkles')}<span class="si-text">Glass<small>Rainbow looks best; Frost is the lightest</small></span></div>`
-      + `<div class="chips gl-chips">${[['full', 'Rainbow'], ['liquid', 'Liquid'], ['lite', 'Bending'], ['frost', 'Frost']].map(([k, t]) => `<button class="chip${glass.mode === k ? ' on' : ''}" data-gmode="${k}">${t}</button>`).join('')}</div>` : '')
+      + `<div class="chips gl-chips">${[['full', 'Rainbow'], ['prism', 'Prism'], ['liquid', 'Liquid'], ['lite', 'Bending'], ['frost', 'Frost']].map(([k, t]) => `<button class="chip${glass.mode === k ? ' on' : ''}" data-gmode="${k}">${t}</button>`).join('')}</div>` : '')
     + `<button class="sheet-item" data-a="devices">${icon('speaker')}<span class="si-text">Devices</span></button>`
     + `<button class="sheet-item" data-a="jam">${icon('users')}<span class="si-text">Join a Jam</span></button>`
     + `<a class="sheet-item" href="spotify:">${icon('open')}<span class="si-text">Open the Spotify app</span></a>`

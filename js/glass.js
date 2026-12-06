@@ -13,8 +13,9 @@ const UA = navigator.userAgent;
 const chromium = /Chrome\/\d|Chromium\/\d/.test(UA) && !/Firefox\//.test(UA);
 
 /** 'liquid' = the Prism engine (liquid-glass.js): a thick lens that really bends what moves behind it,
- *  'full' = bending + rainbow rim, 'lite' = bending only, 'frost' = blur only */
-export const GLASS_MODES = ['liquid', 'full', 'lite', 'frost'];
+ *  'full' = bending + rainbow rim, 'prism' = a thick crystal lens: clear, the whole inside warps toward the rim with
+ *  a loud rainbow split (the "prism warp" look), 'lite' = bending only, 'frost' = blur only */
+export const GLASS_MODES = ['liquid', 'full', 'prism', 'lite', 'frost'];
 // Rainbow is the look (the user prefers it to the Prism engine); one-time move off 'liquid', which was the default for a day
 if (!store('lumen.glass2')) { if (store('lumen.glass') === 'liquid') store('lumen.glass', 'full'); store('lumen.glass2', 1); }
 let mode = GLASS_MODES.includes(store('lumen.glass')) ? store('lumen.glass') : 'full';
@@ -78,18 +79,61 @@ function makeMap(w, h, r, bezel) {
   return c.toDataURL('image/png');
 }
 
+/**
+ * Prism map: a lens all the way in. Every point looks toward the middle by an amount that grows steeply toward
+ * the rim, so what's behind is pulled in and stretched along the edges. Directions come from a rounder outline
+ * (corner radius at least the lens width) so the corners turn smoothly instead of creasing.
+ */
+function makePrismMap(w, h, r, bev) {
+  const c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  const ctx = c.getContext('2d');
+  const img = ctx.createImageData(w, h);
+  const d = img.data;
+  const hx = w / 2, hy = h / 2, rr = Math.min(r, hx, hy), rB = Math.min(Math.max(rr, bev), hx, hy);
+  const ix = hx - rr, iy = hy - rr, jx = hx - rB, jy = hy - rB;
+  for (let y = 0; y < h; y++) {
+    const py = y + .5 - hy, ay = Math.abs(py);
+    for (let x = 0; x < w; x++) {
+      const px = x + .5 - hx, ax = Math.abs(px);
+      // how far in from the real edge
+      const qx = ax - ix, qy = ay - iy;
+      let dist;
+      if (qx > 0 && qy > 0) dist = Math.hypot(qx, qy) - rr; else dist = Math.max(qx, qy) - rr;
+      // direction from the rounder outline
+      const ux = ax - jx, uy = ay - jy;
+      let nx, ny;
+      if (ux > 0 && uy > 0) { const L = Math.hypot(ux, uy) || 1; nx = ux / L; ny = uy / L; } else if (ux > uy) { nx = 1; ny = 0; } else { nx = 0; ny = 1; }
+      const t = Math.min(1, Math.max(0, -dist) / bev);
+      const m = Math.pow(1 - t, 2.1) * (dist > -1.2 ? Math.max(0, -dist) / 1.2 : 1); // eases to 0 right at the rim
+      const i = (y * w + x) * 4;
+      d[i] = 128 - nx * (px < 0 ? -1 : 1) * m * 127;
+      d[i + 1] = 128 - ny * (py < 0 ? -1 : 1) * m * 127;
+      d[i + 2] = 128;
+      d[i + 3] = 255;
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+  return c.toDataURL('image/png');
+}
+
 function filterFor(w, h, r, bezel, depth, blur, sat) {
-  const rainbow = mode === 'full';
-  const key = `${w}x${h}r${r}b${bezel}d${depth}u${blur}s${sat}${rainbow ? 'c' : ''}`;
+  if (mode === 'prism') { // clear crystal: no frost, light colour boost, the whole inside is lens
+    const bev = Math.round(Math.max(8, Math.min(Math.min(w, h) / 2 * .96, 70)));
+    bezel = bev; depth = Math.round(bev * .7); blur = blur >= 6 ? blur * .6 : .35; sat = 1.15; // big panels with text keep some frost
+  }
+  const prism = mode === 'prism';
+  const rainbow = mode === 'full' || prism;
+  const key = `${w}x${h}r${r}b${bezel}d${depth}u${blur}s${sat}${rainbow ? 'c' : ''}${prism ? 'p' : ''}`;
   let id = filters.get(key);
   if (id) return id;
   id = `lg${++seq}`;
-  const href = makeMap(w, h, r, bezel);
+  const href = prism ? makePrismMap(w, h, r, bezel) : makeMap(w, h, r, bezel);
   const S = depth * 2; // feDisplacementMap moves by scale × (value − .5)
   const disp = (scale, out) => `<feDisplacementMap in="soft" in2="map" scale="${scale}" xChannelSelector="R" yChannelSelector="G" result="${out}"/>`;
   const only = (src, row, out) => `<feColorMatrix in="${src}" type="matrix" values="${row}" result="${out}"/>`;
   const bend = rainbow
-    ? disp(S, 'dr') + disp(S * .9, 'dg') + disp(S * .8, 'db')
+    ? (prism ? disp(S * 1.12, 'dr') + disp(S * .86, 'dg') + disp(S * .6, 'db') : disp(S, 'dr') + disp(S * .9, 'dg') + disp(S * .8, 'db'))
       + only('dr', '1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0', 'r')
       + only('dg', '0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0', 'g')
       + only('db', '0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0', 'b')
@@ -139,7 +183,7 @@ function onResize(entries) {
   }
 }
 
-const real = () => chromium && (mode === 'full' || mode === 'lite');
+const real = () => chromium && (mode === 'full' || mode === 'prism' || mode === 'lite');
 const liquid = () => chromium && mode === 'liquid';
 
 // ── 'liquid': hand the glass to the Prism engine ──
@@ -201,6 +245,7 @@ export const glass = {
   get supported() { return chromium; },
   init() {
     document.documentElement.classList.toggle('lg-real', real());
+    document.documentElement.classList.toggle('lg-prism', chromium && mode === 'prism');
     ro = new ResizeObserver(onResize);
     scan(document.body);
     // new pages, rows, sheets and toasts: pick up their glass as they appear.
@@ -221,6 +266,7 @@ export const glass = {
     mode = m;
     store('lumen.glass', m);
     document.documentElement.classList.toggle('lg-real', real());
+    document.documentElement.classList.toggle('lg-prism', chromium && mode === 'prism');
     if (was) stopLiquid();
     els.forEach(el => { ro.unobserve(el); el.style.backdropFilter = ''; el.style.webkitBackdropFilter = ''; });
     if (real()) els.forEach(el => ro.observe(el, { box: 'border-box' }));
