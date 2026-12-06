@@ -1057,8 +1057,12 @@ html.lg-on .lg[data-glass] { background: transparent !important; border-color: t
 html.lg-on .lg[data-glass="sheet"] { box-shadow: 0 30px 70px -20px rgba(0,0,0,.85), 0 6px 16px -6px rgba(0,0,0,.55) !important; }
 html.lg-on .lg[data-glass="pill"] { box-shadow: 0 5px 12px -4px rgba(0,0,0,.6) !important; }
 
-/* shuffle is a switch: lit + a small dot under it while on (like Spotify) */
-.icon-btn[data-a="shuffle"] { position: relative; }
-.icon-btn[data-a="shuffle"]::after { content: ''; position: absolute; left: 50%; bottom: 7px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%;
-  background: var(--accent); opacity: 0; transform: scale(0); transition: opacity .25s, transform .35s var(--spring); }
+/* shuffle is a switch: off = a quiet outline; on = filled with the song's colour, glowing, with a dot (like Spotify) */
+.icon-btn[data-a="shuffle"] { position: relative; transition: transform .45s var(--spring), background .3s, box-shadow .3s; }
+.icon-btn[data-a="shuffle"]:not(.on) .i { opacity: .5; transition: opacity .3s, color .3s; }
+.icon-btn[data-a="shuffle"].on { background: linear-gradient(180deg, rgba(255,255,255,.3), rgba(255,255,255,0) 60%), var(--accent) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent), 0 8px 26px color-mix(in srgb, var(--accent) 55%, transparent) !important; }
+.icon-btn[data-a="shuffle"].on .i { color: var(--on-accent) !important; opacity: 1; }
+.icon-btn[data-a="shuffle"]::after { content: ''; position: absolute; left: 50%; bottom: 6px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%;
+  background: var(--on-accent); opacity: 0; transform: scale(0); transition: opacity .25s, transform .35s var(--spring); }
 .icon-btn[data-a="shuffle"].on::after { opacity: 1; transform: none; }
