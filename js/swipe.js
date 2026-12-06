@@ -47,6 +47,7 @@ export function wireSwipeToQueue() {
       g.hint.style.height = `${g.row.offsetHeight}px`;
       host.insertBefore(g.hint, g.row);
       g.row.getAnimations().forEach(a => a.cancel());
+      g.row.classList.remove('sw-fade', 'sw-added');
       g.row.classList.add('swiping');
       try { g.row.setPointerCapture(e.pointerId); } catch { /* ignore */ }
     }
@@ -70,10 +71,16 @@ export function wireSwipeToQueue() {
     const add = armed && e.type === 'pointerup';
     // spring home; the bubble shrinks away underneath
     row.style.transform = '';
+    if (add) row.classList.add('sw-added'); // lights up while it springs home
     const back = row.animate([{ transform: `translate3d(${dx}px,0,0)` }, { transform: 'none' }],
       { duration: add ? 520 : 420, easing: 'cubic-bezier(.3,1.3,.5,1)' });
-    hint.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, delay: add ? 140 : 0, easing: 'ease', fill: 'forwards' });
-    back.onfinish = back.oncancel = () => { row.classList.remove('swiping'); hint.remove(); };
+    hint.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 420, delay: add ? 160 : 0, easing: 'ease', fill: 'forwards' });
+    back.onfinish = back.oncancel = () => {
+      // the glass under the row fades out instead of snapping away
+      row.classList.remove('swiping');
+      row.classList.add('sw-fade');
+      setTimeout(() => { row.classList.remove('sw-fade', 'sw-added'); hint.remove(); }, add ? 900 : 620);
+    };
     if (add) {
       haptic(14);
       player.addToQueue({ uri: row.dataset.uri, name: row.querySelector('.row-title')?.textContent || '' });

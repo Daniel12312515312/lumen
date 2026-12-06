@@ -1038,8 +1038,16 @@ body.np-open #toast { bottom: calc(var(--safe-b) + 150px); }
 
 /* ───────── Swipe a song to queue it: it slides inside its panel over a bubble that stays put ───────── */
 .list, .tracklist, .lib-list { position: relative; overflow: clip; }
-.row.swiping { content-visibility: visible; z-index: 2; will-change: transform; transition: none;
-  background: linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.07)), rgba(24,24,30,.86); box-shadow: var(--rim-soft), 0 6px 18px rgba(0,0,0,.3); }
+.row.swiping { content-visibility: visible; z-index: 2; will-change: transform; transition: none; }
+.row.sw-fade { content-visibility: visible; z-index: 2; }
+/* the glass slab under a swiped row is its own layer, so it can fade away instead of vanishing */
+.row.swiping::after, .row.sw-fade::after { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.07)), rgba(24,24,30,.86); box-shadow: var(--rim-soft), 0 6px 18px rgba(0,0,0,.3);
+  transition: box-shadow .3s ease; }
+/* added: the slab lights up in the song's colour, then everything fades out softly */
+.row.sw-added::after { box-shadow: var(--rim-soft), 0 0 0 1.5px color-mix(in srgb, var(--accent) 80%, transparent), 0 0 26px color-mix(in srgb, var(--accent) 45%, transparent); }
+.row.sw-fade::after { animation: sw-fade .55s ease .05s forwards; }
+@keyframes sw-fade { to { opacity: 0; } }
 .row.swiping::before, .row.swiping + .row::before { opacity: 0; }
 .sw-hint { --t: 0; position: absolute; left: 6px; right: 6px; z-index: 1; display: flex; align-items: center; padding: 0 22px; pointer-events: none; border-radius: 18px; }
 .sw-hint[data-side="right"] { justify-content: flex-end; }
