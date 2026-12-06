@@ -6,6 +6,8 @@ import { clamp } from './util.js';
 // (compositor only) and the cross-fade is a CSS opacity transition, so the page has no per-frame JS.
 const wrap = document.getElementById('bg');
 const layers = [document.getElementById('bg-a'), document.getElementById('bg-b')];
+// the song screen carries its own copy, so it slides up already wearing the right colours (no black flash)
+const npLayers = [...document.querySelectorAll('#np-bg .bg-layer')];
 const LAYERS = [
   { s: 1.9, x: -.22, y: -.2, r: .6, ph: 0 },
   { s: 1.55, x: .28, y: .2, r: -.9, ph: 1.7 },
@@ -36,6 +38,13 @@ function show(img) {
   paint(next, img);
   next.classList.add('on');
   layers[front].classList.remove('on');
+  const nn = npLayers[1 - front], np0 = npLayers[front];
+  if (nn) {
+    nn.width = next.width; nn.height = next.height;
+    nn.getContext('2d').drawImage(next, 0, 0);
+    nn.classList.add('on');
+    np0.classList.remove('on');
+  }
   front = 1 - front;
 }
 

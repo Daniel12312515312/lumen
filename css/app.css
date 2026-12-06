@@ -1080,7 +1080,10 @@ html.lg-on .lg[data-glass="pill"] { box-shadow: 0 5px 12px -4px rgba(0,0,0,.6) !
    - the background's cover colours drift slowly while the song screen is open (one GPU transform, no repaint)
    - lyrics: whole words fill in, the line glides into place; nothing wobbles */
 .bg-layer { animation: bg-drift 34s ease-in-out infinite alternate; animation-play-state: paused; }
-body.np-open .bg-layer { animation-play-state: running; }
+body.np-open #np-bg .bg-layer { animation-play-state: running; } /* only the song screen's copy drifts */
+#bg .bg-layer { animation: none; }
+#np-bg { position: absolute; inset: 0; z-index: -1; overflow: hidden; background: #000; pointer-events: none; }
+#np::before { display: none; } /* the old black cover during the slide: #np-bg replaces it */
 @keyframes bg-drift {
   0%   { transform: scale(1.12) rotate(0deg) translate3d(0, 0, 0); }
   50%  { transform: scale(1.26) rotate(9deg) translate3d(3%, -2.5%, 0); }
@@ -1154,9 +1157,10 @@ body.np-open .bg-layer { animation-play-state: running; }
   background: linear-gradient(180deg, rgba(255,255,255,.13), rgba(255,255,255,.03)), rgba(12,12,18,.38);
   box-shadow: var(--rim), inset 0 0 24px rgba(255,255,255,.05), 0 18px 44px rgba(0,0,0,.45); }
 .np-top .tb-btn.lg { --lg-bezel: 13; --lg-depth: 9; }
-/* glow: the words already sung on the current line shine softly; fades in once per word */
-.w { transition: text-shadow .6s ease; }
-.ly-line.active .w.sung { text-shadow: 0 0 14px rgba(255,255,255,.55), 0 0 32px color-mix(in srgb, var(--accent) 55%, transparent); }
+/* glow: follows the lit letters exactly (a drop-shadow takes the shape of what is drawn, so it moves with the fill
+   in the same frame: no delay). Only the current line has it. */
+#np-bg::after { content: ''; position: absolute; inset: 0; background: rgba(0,0,0,.14); }
+.ly-line.active .ly-inner { filter: drop-shadow(0 0 9px rgba(255,255,255,.38)); }
 
 /* lyrics: the hidden controls come back with a soft spring; the rows inside follow a beat later */
 .np-controls { transition: opacity .32s ease, transform .62s cubic-bezier(.2, 1.3, .35, 1); }

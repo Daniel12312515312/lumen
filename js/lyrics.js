@@ -474,9 +474,6 @@ export class LyricsView {
     if (key === u.key) return;
     u.key = key;
     u.el.style.setProperty('--p', key);
-    // a finished word starts to glow (a fixed shadow, switched on once: no per-frame glow work)
-    const sung = p >= 1;
-    if (sung !== u.sung) { u.sung = sung; u.el.classList.toggle('sung', sung); }
   }
 
   animDots(it, t) {
