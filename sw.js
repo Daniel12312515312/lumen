@@ -1,5 +1,5 @@
 // Cache-first service worker: opens instantly, even offline. Updates arrive with each release (see CACHE).
-const CACHE = 'lumen-v34';
+const CACHE = 'lumen-v35';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css', 'css/liquid-glass.css',
   'js/main.js', 'js/util.js', 'js/auth.js', 'js/client.js', 'js/spotify.js', 'js/mock.js', 'js/normalize.js',
@@ -11,7 +11,10 @@ const SHELL = [
 self.addEventListener('install', e => {
   e.waitUntil(
     caches.open(CACHE)
-      .then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' }))))
+      // each file is fetched with this release's name in the query, so GitHub's CDN can't hand back an older copy
+      // (it caches for ~10 min); it is stored under its plain address
+      .then(c => Promise.all(SHELL.map(u => fetch(`${u}${u.includes('?') ? '&' : '?'}v=${CACHE}`, { cache: 'reload' })
+        .then(res => { if (!res.ok) throw new Error(`${u}: ${res.status}`); return c.put(u, res); }))))
       .then(() => self.skipWaiting()),
   );
 });
