@@ -459,6 +459,26 @@ function libraryView() {
 }
 
 /* ───────── Playlist / Album / Liked Songs ───────── */
+/** The shuffle button is a switch, like Spotify's: it lights up while shuffle is on, and every song you
+ *  skip to then comes in random order. With nothing playing yet it only remembers the choice for Play. */
+function toggleShuffle() {
+  haptic();
+  const on = !player.pb?.shuffle;
+  if (player.pb?.device) player.shuffle(); else player.local({ shuffle: on });
+  toast(on ? 'Shuffle on' : 'Shuffle off');
+}
+function wireShuffleBtn(v, root) {
+  const paint = () => {
+    const b = $('[data-a="shuffle"]', root);
+    if (!b) return;
+    const on = !!player.pb?.shuffle;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  };
+  player.on(t => { if (v.isConnected && t === 'state') paint(); });
+  return paint;
+}
+
 function collectionView(kind, id, preview) {
   const v = el(`<div class="view coll has-topbar">
     ${topbar(kind !== 'liked')}
@@ -537,6 +557,7 @@ function collectionView(kind, id, preview) {
       + `<button class="ch-play" data-a="play" aria-label="Play">${icon('play')}</button>` + side;
     $('.topbar-title', v).textContent = info.name;
     paintPlay();
+    paintShuffle();
   }
 
   /** Is this playlist / album what Spotify is playing right now (playing or paused)? */
@@ -556,6 +577,7 @@ function collectionView(kind, id, preview) {
     b.setAttribute('aria-label', on ? 'Pause' : 'Play');
   }
   player.on(type => { if (v.isConnected && (type === 'state' || type === 'track' || type === 'context')) paintPlay(); });
+  const paintShuffle = wireShuffleBtn(v, head);
 
   function paintSave() {
     const b = $('[data-a="save"]', head);
@@ -590,8 +612,8 @@ function collectionView(kind, id, preview) {
   head.addEventListener('click', e => {
     if (!info) return;
     const a = e.target.closest('[data-a]')?.dataset.a;
-    if (a === 'play') { if (isCurrent()) { haptic(); player.toggle(); } else play(false); } // pause / resume if it's already on
-    if (a === 'shuffle') play(true);
+    if (a === 'play') { if (isCurrent()) { haptic(); player.toggle(); } else play(!!player.pb?.shuffle); } // pause / resume if it's already on
+    if (a === 'shuffle') toggleShuffle();
     if (a === 'save') toggleSave();
     if (e.target.closest('.ch-by') && kind === 'album' && info.artists?.[0]?.id) go(`artist/${info.artists[0].id}`);
   });
@@ -666,6 +688,7 @@ function artistView(id, preview) {
       + `<button class="icon-btn" data-a="pin" aria-label="Pin to Home">${icon('pin')}</button>`;
     wirePin($('[data-a="pin"]', actions), artist);
     paintPlay();
+    paintShuffle();
     body.innerHTML = (albums.length ? `<div class="sec-h"><h2>Albums</h2></div><div class="hscroll" data-k="albums">${albums.map((x, i) => card(x, i, x.year)).join('')}</div>` : '')
       + (singles.length ? `<div class="sec-h"><h2>Singles & EPs</h2></div><div class="hscroll" data-k="singles">${singles.map((x, i) => card(x, i, x.year)).join('')}</div>` : '')
       + (!albums.length && !singles.length && !popular.length ? '<div class="empty">No releases to show.</div>' : '');
@@ -701,6 +724,7 @@ function artistView(id, preview) {
   }
 
   function isCurrent() { return !!artist && !!player.track && player.pb?.context?.uri === artist.uri; }
+  const paintShuffle = wireShuffleBtn(v, actions);
   function paintPlay() {
     const b = $('.ch-play', actions);
     if (!b) return;
@@ -719,10 +743,11 @@ function artistView(id, preview) {
       else go(`artistliked/${id}`);
       return;
     }
-    if (a !== 'play' && a !== 'shuffle') return;
+    if (a === 'shuffle') { toggleShuffle(); return; }
+    if (a !== 'play') return;
     haptic();
-    if (a === 'play' && isCurrent()) player.toggle(); // the big button pauses / resumes this artist
-    else player.playContext(artist.uri, { shuffle: a === 'shuffle' });
+    if (isCurrent()) player.toggle(); // the big button pauses / resumes this artist
+    else player.playContext(artist.uri, { shuffle: !!player.pb?.shuffle });
   });
 
   body.addEventListener('click', e => {
@@ -779,10 +804,12 @@ function artistLikedView(id) {
     list.innerHTML = tracks.map((t, i) => trackRow(t, i)).join('') || '<div class="empty">No liked songs by them yet.</div>';
     markPlaying(list);
     paintPlay();
+    paintShuffle();
   }
 
   // these play as a plain list of songs, so "current" = one of them is playing without a playlist / album
   const isCurrent = () => !!player.track && !player.pb?.context && tracks.some(t => t.uri === player.track.uri);
+  const paintShuffle = wireShuffleBtn(v, head);
   function paintPlay() {
     const b = $('.ch-play', head);
     if (!b) return;
@@ -794,10 +821,11 @@ function artistLikedView(id) {
 
   head.addEventListener('click', e => {
     const a = e.target.closest('[data-a]')?.dataset.a;
+    if (a === 'shuffle') { toggleShuffle(); return; }
     if (!a || !tracks.length) return;
     haptic();
     if (a === 'play' && isCurrent()) { player.toggle(); return; }
-    if (a === 'play') { player.playUris(tracks, 0); return; }
+    if (a === 'play' && !player.pb?.shuffle) { player.playUris(tracks, 0); return; }
     const mixed = tracks.slice();
     for (let i = mixed.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [mixed[i], mixed[j]] = [mixed[j], mixed[i]]; }
     player.playUris(mixed, 0);

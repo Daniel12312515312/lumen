@@ -1056,3 +1056,9 @@ html.lg-on .lg[data-glass] { background: transparent !important; border-color: t
   box-shadow: 0 12px 26px -10px rgba(0,0,0,.75), 0 3px 7px -2px rgba(0,0,0,.55) !important; }
 html.lg-on .lg[data-glass="sheet"] { box-shadow: 0 30px 70px -20px rgba(0,0,0,.85), 0 6px 16px -6px rgba(0,0,0,.55) !important; }
 html.lg-on .lg[data-glass="pill"] { box-shadow: 0 5px 12px -4px rgba(0,0,0,.6) !important; }
+
+/* shuffle is a switch: lit + a small dot under it while on (like Spotify) */
+.icon-btn[data-a="shuffle"] { position: relative; }
+.icon-btn[data-a="shuffle"]::after { content: ''; position: absolute; left: 50%; bottom: 7px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%;
+  background: var(--accent); opacity: 0; transform: scale(0); transition: opacity .25s, transform .35s var(--spring); }
+.icon-btn[data-a="shuffle"].on::after { opacity: 1; transform: none; }
