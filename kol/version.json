@@ -1,8 +1,8 @@
 {
-    "version":  "1.0.1",
-    "url":  "https://daniel12312515312.github.io/lumen/kol/Kol-1.0.1.zxp",
-    "sha256":  "000ea19db42bfd04deb0729118e8b10046e0c2b57f7a1684db90d92d14356c30",
-    "size":  564187,
+    "version":  "1.0.2",
+    "url":  "https://daniel12312515312.github.io/lumen/kol/Kol-1.0.2.zxp",
+    "sha256":  "25ad1a0b3293d4dee9b5853d723052eddb2d5a63acbfd0dae4960477d7f444d3",
+    "size":  569883,
     "minEngine":  1,
-    "notes":  "עדכון ראשון: Kol מתעדכן לבד מתוך הפאנל."
+    "notes":  "תיקון למחשבים אחרים: הפאנל לא נשאר ריק, כל שגיאה מראה מה קרה, וכפתור \"דוח תקלה\" בהגדרות."
 }
