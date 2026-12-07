@@ -129,7 +129,14 @@ function applyColors(info) {
   root.setProperty('--accent', `rgb(${r}, ${g}, ${b})`);
   root.setProperty('--on-accent', (.2126 * r + .7152 * g + .0722 * b) / 255 > .55 ? '#0b0b0f' : '#ffffff');
   root.setProperty('--shade', (.1 + info.lum * .2).toFixed(3)); // calm: darker, so text stays crisp
-  meta?.setAttribute('content', '#000000'); // the status bar stays pure black: the screen reads as one piece
+  // phone: the status bar stays pure black (the screen reads as one piece). PC: the window's title bar takes the
+  // background's own colour, so it melts into the app instead of sitting on top as a black strip
+  let tc = '#000000';
+  if (matchMedia('(min-width: 1000px)').matches && info.avg) {
+    const k = .82 * Math.max(.3, 1 - (.1 + info.lum * .2) - .1); // the colour layer's opacity × the shade on top
+    tc = '#' + info.avg.map(v => Math.round(Math.min(255, v * k)).toString(16).padStart(2, '0')).join('');
+  }
+  meta?.setAttribute('content', tc);
 }
 
 function defaultArt() {

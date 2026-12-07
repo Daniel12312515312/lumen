@@ -1183,3 +1183,46 @@ html.lg-prism .np-card.lg, html.lg-prism .sheet.lg { background: linear-gradient
 #toast.show { visibility: visible; transition: opacity .3s, transform .4s var(--spring), visibility 0s; }
 #np.idle[data-mode="lyrics"] .np-controls { visibility: hidden;
   transition: opacity .3s ease, transform .4s cubic-bezier(.5, 0, .75, .2), visibility 0s linear .4s; }
+
+/* ───────── PC: the new look on the desktop layout too ───────── */
+@media (min-width: 1000px) {
+  /* player bar: a floating slab of Rainbow glass; the page scrolls on underneath it */
+  #dbar.lg { --lg-bezel: 20; --lg-depth: 12; --lg-blur: 7; left: calc(var(--side-w) + 16px); right: 16px; bottom: 14px; height: 80px; border-radius: 28px; padding: 0 18px;
+    background: linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.03)), rgba(12,12,18,.42);
+    box-shadow: var(--rim), inset 0 0 22px rgba(255,255,255,.05), 0 18px 44px rgba(0,0,0,.45); }
+  html.lg-prism #dbar.lg { background: linear-gradient(160deg, rgba(255,255,255,.16), rgba(255,255,255,0) 38%), rgba(10,10,16,.42); }
+  body.has-player #views { bottom: 0; }
+  body.has-player .view { padding-bottom: calc(var(--bar-h) + 48px); }
+  body.has-player #tabbar { padding-bottom: 20px; }
+  .db-art { width: 54px; height: 54px; border-radius: 12px; }
+  .db-bar { background: rgba(255,255,255,.18); }
+  .db-bar .np-fill, #dbar .np-fill { background: #fff; }
+  /* shuffle / repeat: filled with the song's colour when on (same as the phone) */
+  .db-buttons .ctl.small.on { background: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 28%, transparent), 0 6px 18px color-mix(in srgb, var(--accent) 50%, transparent); }
+  .db-buttons .ctl.small.on .i { color: var(--on-accent); }
+  .db-buttons .ctl.small.on::after { display: none; }
+
+  /* song screen: big cover on the left with the glass control card under it, lyrics on the right */
+  .np-top { padding: 0 20px; }
+  #np .np-head, #np:not([data-mode="cover"]) .np-head { padding: 0; --art: min(calc((100vw - 112px) * .38 - 10px), calc(100vh - 470px), 500px); }
+  #np .np-art, #np:not([data-mode="cover"]) .np-art { border-radius: 22px; }
+  #np:not([data-mode="cover"]) .np-title { font-size: 25px; font-weight: 800; }
+  #np:not([data-mode="cover"]) .np-artist { font-size: 17px; }
+  #np .np-controls, #np:not([data-mode="cover"]) .np-controls { padding: 18px 0 0; }
+  /* the controls never hide on PC */
+  #np.idle[data-mode="lyrics"] .np-controls { opacity: 1; transform: none; visibility: visible; pointer-events: auto; transition: none; }
+  #np.idle[data-mode="lyrics"] .np-card > * { opacity: 1; transform: none; }
+  #np[data-mode="lyrics"] .lyrics, #np[data-mode="lyrics"]:not(.idle) .lyrics { --fadeb: 0px; }
+  .ly-track { padding: 0 32px 0 8px; }
+  .ly-line:hover .ly-inner { --sa: .6; --ua: .6; }
+  .ly-line.active:hover .ly-inner { --sa: 1; --ua: .42; }
+}
+
+/* PC: the side menu's shade fades far into the page with an eased curve, so menu and page read as one surface
+   (it used to drop to nothing right at the menu's edge, which looked like a cut). Static: costs nothing per frame. */
+@media (min-width: 1000px) {
+  #tabbar { background: none; }
+  #app::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--side-w) + 300px); pointer-events: none;
+    background: linear-gradient(90deg, rgba(0,0,0,.58) 0%, rgba(0,0,0,.54) 28%, rgba(0,0,0,.45) 40%, rgba(0,0,0,.33) 52%,
+      rgba(0,0,0,.21) 64%, rgba(0,0,0,.11) 76%, rgba(0,0,0,.04) 88%, rgba(0,0,0,0) 100%); }
+}
