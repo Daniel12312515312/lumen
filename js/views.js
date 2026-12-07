@@ -101,13 +101,22 @@ function paintGlow(box, url) {
     x.filter = 'blur(4px) saturate(1.6)';
     x.drawImage(img, -8, -10, 64, 64);
     x.filter = 'none';
-    // fade out towards the edges, baked into the pixels (no CSS mask to re-apply while scrolling)
-    const g = x.createRadialGradient(24, 15, 4, 24, 18, 28);
-    g.addColorStop(0, 'rgba(0,0,0,1)');
-    g.addColorStop(1, 'rgba(0,0,0,0)');
+    // fade out towards the edges, baked into the pixels (no CSS mask to re-apply while scrolling).
+    // An ellipse that reaches fully transparent well inside the page's visible width (the box overhangs the page by
+    // 15% each side and the page clips it): so the glow never ends in a hard edge at the side menu or the right side.
     x.globalCompositeOperation = 'destination-in';
+    x.save();
+    x.translate(24, 13);
+    x.scale(14.5, 26);
+    const g = x.createRadialGradient(0, 0, 0, 0, 0, 1);
+    g.addColorStop(0, 'rgba(0,0,0,1)');
+    g.addColorStop(.35, 'rgba(0,0,0,.9)');
+    g.addColorStop(.6, 'rgba(0,0,0,.55)');
+    g.addColorStop(.8, 'rgba(0,0,0,.2)');
+    g.addColorStop(1, 'rgba(0,0,0,0)');
     x.fillStyle = g;
-    x.fillRect(0, 0, 48, 40);
+    x.fillRect(-2, -2, 4, 4);
+    x.restore();
     box.replaceChildren(c);
     requestAnimationFrame(() => c.classList.add('on'));
   };
