@@ -192,11 +192,11 @@ export function createMock() {
     async recent() {
       await lag();
       const order = [['t0_0', 'p1'], ['t4_0', 'p3'], ['t1_1', null], ['t3_1', 'p4'], ['t2_0', null], ['t5_0', null], ['t0_3', 'p1'], ['t4_1', null]];
-      // 40 demo plays spread over the last few days, mostly in the evening
+      // 40 demo plays spread over the last ~5 weeks (so last month has a recap too), mostly in the evening
       const hours = [21, 22, 20, 23, 9, 18, 21, 8, 13, 22, 21, 19, 17, 0, 22, 20];
       return Array.from({ length: 40 }, (_, k) => {
         const [id, p] = order[(k * 3 + (k >> 2)) % order.length];
-        const d = new Date(Date.now() - Math.floor(k / 6) * 86400000);
+        const d = new Date(Date.now() - Math.floor(k * .9) * 86400000);
         d.setHours(hours[k % hours.length], (k * 7) % 60, 0, 0);
         return {
           track: D.tracks[id],

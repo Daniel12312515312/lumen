@@ -1,10 +1,10 @@
 // Cache-first service worker: opens instantly, even offline. Updates arrive with each release (see CACHE).
-const CACHE = 'lumen-v40';
+const CACHE = 'lumen-v41';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css', 'css/liquid-glass.css',
   'js/main.js', 'js/util.js', 'js/auth.js', 'js/client.js', 'js/spotify.js', 'js/mock.js', 'js/normalize.js',
   'js/player.js', 'js/background.js', 'js/lyrics.js', 'js/nowplaying.js', 'js/views.js', 'js/rows.js',
-  'js/sheets.js', 'js/ui.js', 'js/nav.js', 'js/lib.js', 'js/install.js', 'js/pins.js', 'js/stats.js', 'js/sleeptimer.js', 'js/history.js', 'js/queue.js', 'js/swipe.js', 'js/handoff.js',
+  'js/sheets.js', 'js/ui.js', 'js/nav.js', 'js/lib.js', 'js/install.js', 'js/pins.js', 'js/stats.js', 'js/sleeptimer.js', 'js/history.js', 'js/queue.js', 'js/swipe.js', 'js/handoff.js', 'js/recap.js',
   'js/version.js', 'js/glass.js', 'js/liquid-glass.js', 'icons/icon-192.png', 'icons/icon-512.png',
 ];
 

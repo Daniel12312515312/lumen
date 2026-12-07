@@ -290,7 +290,7 @@ function searchView() {
 
   function remember(x) {
     const slim = x.type === 'track' ? x : { type: x.type, id: x.id, uri: x.uri, name: x.name, image: x.image, owner: x.owner, artists: x.artists };
-    recents = [slim, ...recents.filter(r => r.uri !== x.uri)].slice(0, 12);
+    recents = [slim, ...recents.filter(r => r.uri !== x.uri)].slice(0, 20);
     store(RKEY, recents);
   }
 
@@ -299,8 +299,8 @@ function searchView() {
       body.innerHTML = `<div class="empty"><b>Find your music</b>Search for songs, artists, albums and playlists.</div>`;
       return;
     }
-    body.innerHTML = `<div class="recent-h"><h2>Recent</h2><button data-k="clear">Clear</button></div><div class="list" data-k="recent">`
-      + recents.map((x, i) => (x.type === 'track' ? trackRow(x, i) : itemRow(x, i))).join('') + '</div>';
+    body.innerHTML = `<div class="recent-h"><div><h2>Things you opened</h2><small>Songs, artists, albums and playlists you found here</small></div><button data-k="clear">Clear all</button></div><div class="list" data-k="recent">`
+      + recents.map((x, i) => `<div class="recent-item">${x.type === 'track' ? trackRow(x, i) : itemRow(x, i)}<button class="recent-x" data-rm="${i}" aria-label="Remove ${esc(x.name || '')} from recents">${icon('x')}</button></div>`).join('') + '</div>';
     markPlaying(body);
   }
 
@@ -364,6 +364,17 @@ function searchView() {
 
   body.addEventListener('click', async e => {
     const k = e.target.closest('[data-k]')?.dataset.k;
+    const rm = e.target.closest('[data-rm]');
+    if (rm) {
+      e.stopImmediatePropagation();
+      haptic(4);
+      const it = rm.parentElement, i = Number(rm.dataset.rm);
+      recents = recents.filter((_, k2) => k2 !== i);
+      store(RKEY, recents);
+      it.classList.add('gone');
+      setTimeout(renderRecent, 260);
+      return;
+    }
     if (k === 'clear') { recents = []; store(RKEY, recents); renderRecent(); return; }
     if (k === 'more') {
       const btn = e.target.closest('[data-k="more"]');
@@ -393,7 +404,7 @@ function searchView() {
       return;
     }
     const item = e.target.closest('.row.item');
-    if (item && item.parentElement.dataset.k === 'recent') { haptic(); openItem(recents[Number(item.dataset.i)]); }
+    if (item && item.closest('.list')?.dataset.k === 'recent') { haptic(); openItem(recents[Number(item.dataset.i)]); }
   });
   body.addEventListener('contextmenu', e => {
     const c = e.target.closest('.card');
@@ -401,13 +412,13 @@ function searchView() {
     const top = e.target.closest('[data-k="top"]');
     let x = null;
     if (c) x = res?.[c.parentElement.dataset.k]?.[Number(c.dataset.i)];
-    else if (item && item.parentElement.dataset.k === 'recent') x = recents[Number(item.dataset.i)];
+    else if (item && item.closest('.list')?.dataset.k === 'recent') x = recents[Number(item.dataset.i)];
     else if (top && res?.top && res.top.type !== 'track') x = res.top;
     if (!x) return;
     e.preventDefault();
     itemActions(x);
   });
-  wireTracks(body, row => (row.parentElement.dataset.k === 'recent' ? recents : res?.tracks || []), (i, t) => {
+  wireTracks(body, row => (row.closest('.list')?.dataset.k === 'recent' ? recents : res?.tracks || []), (i, t) => {
     remember(t);
     playTrackInContext(t);
   });

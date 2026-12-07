@@ -6,7 +6,7 @@ import { createMock } from './mock.js';
 import { setClient } from './client.js';
 import { player } from './player.js';
 import { background } from './background.js';
-import { initNowPlaying, toggleLyrics } from './nowplaying.js';
+import { initNowPlaying, toggleLyrics, toggleFull, isFull } from './nowplaying.js';
 import { createView } from './views.js';
 import { parseRoute, navStack, TABS, goTab, go, setPreview } from './nav.js';
 import { glass } from './glass.js';
@@ -21,6 +21,7 @@ import { listening } from './history.js';
 import { initQueue } from './queue.js';
 import { wireSwipeToQueue } from './swipe.js';
 import { initHandoff } from './handoff.js';
+import { maybeAutoRecap } from './recap.js';
 
 const LOGO = '<svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="9" y="12" width="22" height="5" rx="2.5" fill="#1DB954" opacity=".7"/><rect x="9" y="21.5" width="30" height="5" rx="2.5" fill="#1ED760"/><rect x="9" y="31" width="17" height="5" rx="2.5" fill="#1DB954" opacity=".7"/></svg>';
 
@@ -239,6 +240,7 @@ function wireKeys() {
   addEventListener('keydown', e => {
     if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.('input, textarea, [contenteditable]')) return;
     const k = e.key;
+    if (document.body.classList.contains('rc-open') && k !== 'Escape') return; // the recap has its own keys
     if (k === ' ' || k === 'k') { e.preventDefault(); player.toggle(); }
     else if (k === 'ArrowRight' && e.shiftKey) player.seek(player.position() + 10_000);
     else if (k === 'ArrowLeft' && e.shiftKey) player.seek(player.position() - 10_000);
@@ -247,6 +249,8 @@ function wireKeys() {
     else if (k === 'l' || k === 'L') toggleLyrics();
     else if (k === 's' || k === 'S') player.shuffle();
     else if (k === '/') { e.preventDefault(); goTab('search'); setTimeout(() => $('.view.search input')?.focus(), 80); }
+    else if (k === 'f' || k === 'F') toggleFull();
+    else if (k === 'Escape' && isFull()) toggleFull();
     else if (k === 'Escape' && overlayCount()) history.back();
     else return;
   });
@@ -341,7 +345,7 @@ function start() {
   player.start();
   // keep the on-device listening history growing: Spotify only remembers the last 50 plays
   const later = fn => (window.requestIdleCallback ? requestIdleCallback(fn, { timeout: 6000 }) : setTimeout(fn, 4000));
-  later(() => listening.syncRecent());
+  later(() => listening.syncRecent().catch(() => {}).finally(() => setTimeout(maybeAutoRecap, 1500)));
   document.addEventListener('visibilitychange', () => { if (!document.hidden) later(() => listening.syncRecent()); });
   setInterval(() => { if (!document.hidden) listening.syncRecent(); }, 15 * 60_000);
 }

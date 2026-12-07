@@ -11,6 +11,7 @@ import { card, trackRow, markPlaying } from './rows.js';
 import { trackActions, itemActions } from './sheets.js';
 import { openSheet, closeSheet, toast } from './ui.js';
 import { listening } from './history.js';
+import { openRecap, monthName } from './recap.js';
 
 // Spotify's three windows: ≈4 weeks, ≈6 months, ≈12 months (its "long term" — there is no all-time option)
 const RANGES = [['short_term', '4 weeks'], ['medium_term', '6 months'], ['long_term', '12 months']];
@@ -269,6 +270,7 @@ export function statsView() {
       + (m.importCount
         ? `<button class="st-import-line" data-k="import">${icon('check')}Includes your Spotify history until ${esc(fmtDate(m.importTo))} · Manage</button>`
         : `<button class="st-import glass-card" data-k="import"><b>See your real minutes for the whole year</b><span>Import your history from Spotify — it stays on this device</span>${icon('chevRight')}</button>`)
+      + '<div class="st-months"></div>'
       + (s.topArtists.length ? `<div class="sec-h"><h2>Most listened artists</h2></div><div class="st-genres st-mins glass-card">${s.topArtists.map(a => '<div class="st-g">'
         + `<div class="st-g-label"><span>${esc(a.name)}</span><span>${a.minutes.toLocaleString()} min</span></div>`
         + `<div class="st-g-track" role="img" aria-label="${esc(a.name)} ${a.minutes} minutes"><i style="width:${(a.minutes / maxMin * 100).toFixed(1)}%"></i></div></div>`).join('')}</div>` : '')
@@ -279,6 +281,16 @@ export function statsView() {
         + '<div class="st-axis"><span>12 AM</span><span>6 AM</span><span>12 PM</span><span>6 PM</span></div>'
         + '<div class="st-tip hidden"></div></div>' : '');
     markPlaying(recentEl);
+    paintMonths();
+  }
+  // a replayable recap card for every month with enough listening
+  async function paintMonths() {
+    const box = recentEl.querySelector('.st-months');
+    if (!box) return;
+    const list = await listening.months().catch(() => []);
+    if (!list.length || !box.isConnected) return;
+    box.innerHTML = '<div class="sec-h"><h2>Your months</h2></div><div class="st-recaps">' + list.map(x =>
+      `<button class="st-recap" data-recap="${x.y}-${x.m}">${icon('play')}<small>Recap</small><b>${esc(monthName(x.y, x.m))}${x.y !== new Date().getFullYear() ? ` ${x.y}` : ''}</b><span>${x.minutes.toLocaleString()} min</span></button>`).join('') + '</div>';
   }
   const unsub = listening.on(() => {
     if (!v.isConnected) unsub();
@@ -343,6 +355,8 @@ export function statsView() {
       return;
     }
     if (e.target.closest('[data-k="import"]')) { haptic(); importSheet(); return; }
+    const rc = e.target.closest('[data-recap]');
+    if (rc) { haptic(); const [y, m] = rc.dataset.recap.split('-').map(Number); openRecap(y, m); return; }
     const row = e.target.closest('.row.track');
     if (row && recent?.most) {
       const x = recent.most[Number(row.dataset.i)];

@@ -51,6 +51,9 @@ export function initNowPlaying() {
   setTimeout(measureBars, 600);
   $('#np-close').innerHTML = icon('chevDown');
   $('#np-more').innerHTML = icon('more');
+  $('#np-full').innerHTML = icon('expand');
+  $('.db-full', dbar).innerHTML = icon('expand');
+  wireFull();
   $('[data-act="prev"]', np).innerHTML = icon('prev');
   $('[data-act="next"]', np).innerHTML = icon('next');
   E.shuffle.innerHTML = icon('shuffle');
@@ -158,6 +161,7 @@ function wireDbar() {
       case 'queue': if (queueOpen()) history.back(); else openQueue(); break;
       case 'devices': devicesSheet(); break;
       case 'sleep': sleepSheet(); break;
+      case 'full': toggleFull(); break;
     }
   });
 }
@@ -179,6 +183,41 @@ async function syncWakeLock() {
     wakeLock = null;
     w.release().catch(() => {});
   }
+}
+
+/* ───────── PC full screen: big cover + big lyrics, controls fade away until the mouse moves ───────── */
+let full = false, moveAt = 0;
+function setFull(on) {
+  if (on === full) return;
+  full = on;
+  np.classList.toggle('full', on);
+  document.body.classList.toggle('np-full', on);
+  const ic = icon(on ? 'shrink' : 'expand'), label = on ? 'Exit full screen (Esc)' : 'Full screen (F)';
+  for (const b of [$('#np-full'), $('.db-full', dbar)]) { b.innerHTML = ic; b.setAttribute('aria-label', label); b.title = label; }
+  const fs = document.fullscreenElement;
+  if (on && !fs) document.documentElement.requestFullscreen?.({ navigationUI: 'hide' }).catch(() => {});
+  if (!on && fs) document.exitFullscreen?.().catch(() => {});
+  if (on) { if (mode !== 'lyrics') setMode('lyrics', false); poke(); }
+  else { np.classList.remove('idle'); clearTimeout(idleTimer); }
+  // the lyrics and bars measure themselves again for the new size
+  requestAnimationFrame(() => dispatchEvent(new Event('resize')));
+}
+/** "F" / the full-screen buttons: open the song screen (if needed) and go full screen, or come back. */
+export function toggleFull() {
+  if (!player.track) return;
+  if (full) { setFull(false); return; }
+  if (!open) openNP('lyrics');
+  setFull(true);
+}
+export const isFull = () => full;
+function wireFull() {
+  // Esc (or the browser's own exit) leaves full screen but keeps the song screen open
+  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && full) setFull(false); });
+  np.addEventListener('pointermove', e => {
+    if (!full || e.pointerType === 'touch' || e.timeStamp - moveAt < 150) return;
+    moveAt = e.timeStamp;
+    poke();
+  }, { passive: true });
 }
 
 /** Keyboard "L": open the lyrics, or close the song screen if it's open. */
@@ -424,6 +463,7 @@ function settle() {
 
 function closeNow() {
   open = false;
+  if (full) setFull(false);
   const dragged = !!np.style.transform;
   clearTimeout(settleTimer);
   np.classList.remove('settled', 'idle', 'dragging');
@@ -474,19 +514,21 @@ function poke(toggle = false) {
   np.classList.remove('idle');
   clearTimeout(idleTimer);
   // on PC the controls live beside the lyrics, so they never need to hide
-  if (mode === 'lyrics' && player.playing && open && !isDesktop()) idleTimer = setTimeout(() => np.classList.add('idle'), 3800);
+  if (full && open && player.playing) idleTimer = setTimeout(() => np.classList.add('idle'), 2800);
+  else if (mode === 'lyrics' && player.playing && open && !isDesktop()) idleTimer = setTimeout(() => np.classList.add('idle'), 3800);
 }
 
 /* ───────── Wiring ───────── */
 function wireControls() {
   np.addEventListener('click', async e => {
     if (suppressClick) { e.stopPropagation(); e.preventDefault(); return; }
-    const b = e.target.closest('[data-act], #np-close, #np-more, .np-artist, .np-like, .np-context, .np-sleep');
+    const b = e.target.closest('[data-act], #np-close, #np-more, #np-full, .np-artist, .np-like, .np-context, .np-sleep');
     if (!b) return;
     haptic();
     if (b.id === 'np-close') { history.back(); return; }
     if (b.classList.contains('np-sleep')) { sleepSheet(); return; }
     if (b.id === 'np-more') { npMenu(); return; }
+    if (b.id === 'np-full') { toggleFull(); return; }
     if (b.classList.contains('np-like')) { player.setLiked(player.track, !player.liked); return; }
     if (b.classList.contains('np-artist')) {
       const a = player.track?.artists?.find(x => x.id);

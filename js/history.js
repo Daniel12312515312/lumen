@@ -110,6 +110,52 @@ function parseHistory(text, out) {
   }
 }
 
+/* ───────── Summaries ───────── */
+export const RECAP_MIN_PLAYS = 15; // fewer than this and a month has nothing to tell
+
+/** Saved plays in [from, to): imported files are the full record for the time they cover; live data fills in after. */
+async function rows(from, to) {
+  const m = meta();
+  let r = await since(from);
+  if (to !== Infinity) r = r.filter(x => x.ts < to);
+  if (m.importTo) r = r.filter(x => x.src === 'import' || x.ts > m.importTo);
+  return r;
+}
+
+function summarize(rows, from) {
+  const plays = rows.filter(r => r.ms >= MIN_PLAY_MS);
+  const ms = rows.reduce((s, r) => s + r.ms, 0);
+  const songs = new Map(), artists = new Map(), hours = Array(24).fill(0);
+  for (const r of plays) {
+    const k = `${r.track}|${r.artist}`;
+    const s = songs.get(k) || { name: r.track, artist: r.artist, uri: r.uri || null, image: r.image || null, n: 0 };
+    s.n += 1;
+    s.uri = s.uri || r.uri || null;
+    s.image = s.image || r.image || null;
+    songs.set(k, s);
+    hours[new Date(r.ts).getHours()] += 1;
+  }
+  for (const r of rows) {
+    if (!r.artist) continue;
+    const a = artists.get(r.artist) || { name: r.artist, id: r.artistId || null, image: null, ms: 0 };
+    a.ms += r.ms; a.id = a.id || r.artistId || null; a.image = a.image || r.image || null;
+    artists.set(r.artist, a);
+  }
+  let earliest = Infinity;
+  for (const r of rows) if (r.ts < earliest) earliest = r.ts;
+  return {
+    minutes: Math.round(ms / 60000),
+    plays: plays.length,
+    songs: songs.size,
+    artists: artists.size,
+    topSongs: [...songs.values()].sort((a, b) => b.n - a.n).slice(0, 5),
+    topArtists: [...artists.values()].sort((a, b) => b.ms - a.ms).slice(0, 6).map(a => ({ name: a.name, id: a.id, image: a.image, minutes: Math.round(a.ms / 60000) })),
+    hours,
+    from: Number.isFinite(earliest) ? earliest : null,
+    covered: Number.isFinite(earliest) && earliest <= from + 7 * 864e5, // history reaches back to the range start
+  };
+}
+
 /* ───────── Public API ───────── (named `listening` so it never shadows window.history) */
 export const listening = {
   get meta() { return meta(); },
@@ -167,35 +213,28 @@ export const listening = {
   /** Listening summary for the last `days` days. */
   async summary(days) {
     const from = Date.now() - days * 864e5;
-    const m = meta();
-    let rows = await since(from);
-    // imported files are the full record for the time they cover; live data fills in after
-    if (m.importTo) rows = rows.filter(r => r.src === 'import' || r.ts > m.importTo);
-    const plays = rows.filter(r => r.ms >= MIN_PLAY_MS);
-    const ms = rows.reduce((s, r) => s + r.ms, 0);
-    const songs = new Map(), artists = new Map(), hours = Array(24).fill(0);
-    for (const r of plays) {
-      const k = `${r.track}|${r.artist}`;
-      const s = songs.get(k) || { name: r.track, artist: r.artist, uri: r.uri || null, image: r.image || null, n: 0 };
-      s.n += 1;
-      s.uri = s.uri || r.uri || null;
-      s.image = s.image || r.image || null;
-      songs.set(k, s);
-      hours[new Date(r.ts).getHours()] += 1;
+    const s = summarize(await rows(from, Infinity), from);
+    return s;
+  },
+
+  /** One calendar month (m: 0-11), for the monthly recap. */
+  async month(y, m) {
+    const from = new Date(y, m, 1).getTime(), to = new Date(y, m + 1, 1).getTime();
+    return { ...summarize(await rows(from, to), from), y, m, from, to };
+  },
+
+  /** The months of the past year that have enough plays for a recap, newest first: [{ y, m, minutes }]. */
+  async months() {
+    const now = new Date(), start = new Date(now.getFullYear() - 1, now.getMonth(), 1).getTime();
+    const all = await rows(start, Infinity);
+    const by = new Map();
+    for (const r of all) {
+      const d = new Date(r.ts), k = d.getFullYear() * 12 + d.getMonth();
+      const e = by.get(k) || { y: d.getFullYear(), m: d.getMonth(), ms: 0, plays: 0 };
+      e.ms += r.ms; if (r.ms >= MIN_PLAY_MS) e.plays += 1;
+      by.set(k, e);
     }
-    for (const r of rows) artists.set(r.artist, (artists.get(r.artist) || 0) + r.ms);
-    let earliest = Infinity;
-    for (const r of rows) if (r.ts < earliest) earliest = r.ts;
-    return {
-      minutes: Math.round(ms / 60000),
-      plays: plays.length,
-      songs: songs.size,
-      artists: [...artists.keys()].filter(Boolean).length,
-      topSongs: [...songs.values()].sort((a, b) => b.n - a.n).slice(0, 5),
-      topArtists: [...artists.entries()].filter(([a]) => a).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([name, t]) => ({ name, minutes: Math.round(t / 60000) })),
-      hours,
-      from: Number.isFinite(earliest) ? earliest : null,
-      covered: Number.isFinite(earliest) && earliest <= from + 7 * 864e5, // history reaches back to the range start
-    };
+    return [...by.entries()].sort((a, b) => b[0] - a[0]).map(([, e]) => ({ y: e.y, m: e.m, minutes: Math.round(e.ms / 60000), plays: e.plays }))
+      .filter(e => e.plays >= RECAP_MIN_PLAYS);
   },
 };
