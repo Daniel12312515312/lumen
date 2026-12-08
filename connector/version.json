@@ -1,8 +1,8 @@
 {
-    "versionCode":  6,
-    "versionName":  "0.3.0",
-    "url":  "https://daniel12312515312.github.io/lumen/connector/connector-0.3.0.apk",
-    "sha256":  "74caed522d9806193fd81f664e7875001f5e888c992a7f5359b8d87854b46f08",
-    "size":  9467387,
-    "notes":  "Power, clipboard, notifications, audio, camera, shared folders"
+    "versionCode":  7,
+    "versionName":  "0.3.1",
+    "url":  "https://daniel12312515312.github.io/lumen/connector/connector-0.3.1.apk",
+    "sha256":  "332ba7c6ad41c131a5c14e712f9cc0818c3b74aa3b83cfa63548884860d960a8",
+    "size":  9468279,
+    "notes":  "Remote access works for phones paired before relay support"
 }
