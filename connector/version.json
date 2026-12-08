@@ -1,8 +1,8 @@
 {
-    "versionCode":  5,
-    "versionName":  "0.2.3",
-    "url":  "https://daniel12312515312.github.io/lumen/connector/connector-0.2.3.apk",
-    "sha256":  "2294c192811da356f6fe82e3503fc724fa58785736fe8940559ee9f7ac894002",
-    "size":  9217767,
-    "notes":  "Nav, files, remote, relay"
+    "versionCode":  6,
+    "versionName":  "0.3.0",
+    "url":  "https://daniel12312515312.github.io/lumen/connector/connector-0.3.0.apk",
+    "sha256":  "74caed522d9806193fd81f664e7875001f5e888c992a7f5359b8d87854b46f08",
+    "size":  9467387,
+    "notes":  "Power, clipboard, notifications, audio, camera, shared folders"
 }
