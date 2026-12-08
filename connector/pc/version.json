@@ -1,7 +1,7 @@
 {
-    "version":  "0.2.2",
-    "url":  "https://daniel12312515312.github.io/lumen/connector/pc/Connector-0.2.2.exe",
-    "sha256":  "65f4ec94bc7f4ee97d788712936b9b90cecc0df253aac68878168b86abef85b6",
-    "size":  27981654,
-    "notes":  "Remote access via relay"
+    "version":  "0.3.0",
+    "url":  "https://daniel12312515312.github.io/lumen/connector/pc/Connector-0.3.0.exe",
+    "sha256":  "f6f48ca00b22ab6a6c636febfa1c3105d4380510a5ed931761a6c64653256f10",
+    "size":  28186454,
+    "notes":  "Power, clipboard, notifications, audio, camera, shared folders"
 }
