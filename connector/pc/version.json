@@ -1,7 +1,7 @@
 {
-    "version":  "0.3.1",
-    "url":  "https://daniel12312515312.github.io/lumen/connector/pc/Connector-0.3.1.exe",
-    "sha256":  "1a59c80ccb5863147e238060890f6b0d2a664b96f3871f4e7e893cad188aed51",
+    "version":  "0.3.2",
+    "url":  "https://daniel12312515312.github.io/lumen/connector/pc/Connector-0.3.2.exe",
+    "sha256":  "5f50fff930322ee063816b9cfc2c6d95f0274a78f9f719d8a7f6eaa0df468b4d",
     "size":  28186454,
-    "notes":  "Phones paired earlier now get their remote-access key on the next home connection"
+    "notes":  "Remote access for phones paired before relay support"
 }
