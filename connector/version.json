@@ -1,8 +1,8 @@
 {
-    "versionCode":  3,
-    "versionName":  "0.2.1",
-    "url":  "https://daniel12312515312.github.io/lumen/connector/connector-0.2.1.apk",
-    "sha256":  "232aaf1133446bb94daa8dd5567ce3e63beaef452ee798d0557748f7b26c3872",
-    "size":  9333111,
-    "notes":  "Fix QR scanning"
+    "versionCode":  4,
+    "versionName":  "0.2.2",
+    "url":  "https://daniel12312515312.github.io/lumen/connector/connector-0.2.2.apk",
+    "sha256":  "c41cca8a3a499c95e7c2d4b78dee6c36b124939d0c8c07ce4e0d42a66e9cca83",
+    "size":  9333143,
+    "notes":  "Updater fixes"
 }
