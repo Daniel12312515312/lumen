@@ -1,8 +1,8 @@
 {
-    "versionCode":  4,
-    "versionName":  "0.2.2",
-    "url":  "https://daniel12312515312.github.io/lumen/connector/connector-0.2.2.apk",
-    "sha256":  "c41cca8a3a499c95e7c2d4b78dee6c36b124939d0c8c07ce4e0d42a66e9cca83",
-    "size":  9333143,
-    "notes":  "Updater fixes"
+    "versionCode":  5,
+    "versionName":  "0.2.3",
+    "url":  "https://daniel12312515312.github.io/lumen/connector/connector-0.2.3.apk",
+    "sha256":  "2294c192811da356f6fe82e3503fc724fa58785736fe8940559ee9f7ac894002",
+    "size":  9217767,
+    "notes":  "Nav, files, remote, relay"
 }
