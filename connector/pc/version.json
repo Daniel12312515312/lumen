@@ -1,8 +1,8 @@
 {
-    "version":  "0.4.5",
-    "url":  "https://daniel12312515312.github.io/lumen/connector/pc/Connector-0.4.5.exe",
-    "sha256":  "f46d293f476a8a025fbdeb9e1a56612fe485349fadb0d3cf41103c78c1ca3ba0",
-    "size":  28227414,
-    "notes":  "Rings the phone after an update.",
-    "sig":  "psZLdxSVQvcZ4d5Xr8kN1520ZHDuh53CwAWufaswC4VDakA7hgj55i/qUHsw++CksjXppwhmi9V9Ch/pSXogwg=="
+    "version":  "0.5.0",
+    "url":  "https://daniel12312515312.github.io/lumen/connector/pc/Connector-0.5.0.exe",
+    "sha256":  "4cfbe8f64090219019533871c0afc6cf8b32c3e79f341d751cbb9552df698f80",
+    "size":  28231510,
+    "notes":  "P.D.A. big update: WhatsApp, contacts, calendar, notifications",
+    "sig":  "UwxeDIL+xmgsLCD8V/J1+q66rF2P/1l+VtpdTtIc+WfmBQQBt9ab3jXrxbOS4N/bq1FZON84xerI2S7JmNz0ig=="
 }
