@@ -1,8 +1,8 @@
 {
-    "versionCode":  15,
-    "versionName":  "0.4.2",
-    "url":  "https://daniel12312515312.github.io/lumen/connector/connector-0.4.2.apk",
-    "sha256":  "97ac7a6d630d8f172ae78594793f4f6518550c8d49fdd09b214026b93f1eaf4a",
-    "size":  9558647,
-    "notes":  "P.D.A. talk button: instant response, reliable tap and hold, stop button."
+    "versionCode":  16,
+    "versionName":  "0.4.3",
+    "url":  "https://daniel12312515312.github.io/lumen/connector/connector-0.4.3.apk",
+    "sha256":  "772209e82098fc1068286d8b9b8ed637575ca4b6b2cfa8e1a123d2b187585840",
+    "size":  9559551,
+    "notes":  "P.D.A. real chat screen."
 }
