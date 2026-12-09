@@ -1,8 +1,8 @@
 {
-    "versionCode":  25,
-    "versionName":  "0.8.0",
-    "url":  "https://daniel12312515312.github.io/lumen/connector/connector-0.8.0.apk",
-    "sha256":  "7a2d9621901bfeaacd0be47b9f46a743a9fffa31c304cb204e636dc235ed13c2",
-    "size":  9604591,
-    "notes":  "P.D.A.: shortcuts, quick tile, birthdays, free time"
+    "versionCode":  26,
+    "versionName":  "0.8.1",
+    "url":  "https://daniel12312515312.github.io/lumen/connector/connector-0.8.1.apk",
+    "sha256":  "53230d89125598729bf5086ee9d91cf858c5a8e8084142b6c5d0bd2f2b2a70a0",
+    "size":  9611147,
+    "notes":  "P.D.A.: home-screen widget"
 }
