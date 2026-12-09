@@ -1,8 +1,8 @@
 {
-    "version":  "0.3.4",
-    "url":  "https://daniel12312515312.github.io/lumen/connector/pc/Connector-0.3.4.exe",
-    "sha256":  "89cc71ed53db6cc2aa8afb75f1a0cd790636f4bdf460c019d75870872a524e7b",
-    "size":  28194646,
-    "notes":  "Security hardening: signed updates, connection limits, safer received files",
-    "sig":  "y2AXGdgPA8Wez/lLFPQdB+stBIKjnuTLouVn7RUidsxSrFWd0OSgdiHfmxMP7j6kl9gUPr8myBziy7UNunVwdw=="
+    "version":  "0.3.5",
+    "url":  "https://daniel12312515312.github.io/lumen/connector/pc/Connector-0.3.5.exe",
+    "sha256":  "ddf8a9344c55527ea2c72d22e375d1161eaf5f702d40cb67bc42feaea5ca3f74",
+    "size":  28206934,
+    "notes":  "Phone mirror on PC, camera button, security hardening",
+    "sig":  "i6ZlhEa9o0Gg8zIAlEBqLgVdYp9RQTu4b7V+6V7WgqellTkcX3tF66QjAFbjzIFTaq4sl72JwnPEDYRtdAx6ww=="
 }
