@@ -1,8 +1,8 @@
 {
-    "version":  "0.4.1",
-    "url":  "https://daniel12312515312.github.io/lumen/connector/pc/Connector-0.4.1.exe",
-    "sha256":  "2df8e4118e6ffc12f1f703be610e319022706481062ae94ecb95cfb041150958",
+    "version":  "0.4.2",
+    "url":  "https://daniel12312515312.github.io/lumen/connector/pc/Connector-0.4.2.exe",
+    "sha256":  "fb3fb8c3442816f90d0f1bc876ac2cebf885e63e8d6e0ae0e9ebe982a959f718",
     "size":  28223318,
-    "notes":  "P.D.A. can ring the phone (jobs, reminders, Claude finished). Needs phone app 0.4.1.",
-    "sig":  "M3xN3w3rho6egyjrVlpcNxRj3ElHV26kfp5oIlZi7tnWyDNcvxmT/ZEgcX7SNe0EHd0F+cowJWsSLttxk+7xdg=="
+    "notes":  "P.D.A. chat messages from the phone; update check every 5 minutes.",
+    "sig":  "5qHWBGqUEZeqT7fsfaIL6b1bbI2qtJQsZt8YF+akBiFgpWz05gOppx9lD8oU0lnl6csYgCnRZOBzwQchDmyfIQ=="
 }
