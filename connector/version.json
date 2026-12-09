@@ -1,8 +1,8 @@
 {
-    "versionCode":  27,
-    "versionName":  "0.9.0",
-    "url":  "https://daniel12312515312.github.io/lumen/connector/connector-0.9.0.apk",
-    "sha256":  "9749eab451a6171ca87ecaa011bd8c7896a1f18b4cf4f9386c142170cc2d0b51",
-    "size":  9612071,
-    "notes":  "P.D.A.: reply from notification"
+    "versionCode":  28,
+    "versionName":  "0.9.1",
+    "url":  "https://daniel12312515312.github.io/lumen/connector/connector-0.9.1.apk",
+    "sha256":  "86464a72d3e02ab4d8edcda40b0c6d29c7fbe5d0329d4c0cbead82f234d99fcb",
+    "size":  9612911,
+    "notes":  "P.D.A.: calendar edit and delete"
 }
