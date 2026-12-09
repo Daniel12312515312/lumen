@@ -1,8 +1,8 @@
 {
-    "version":  "0.5.0",
-    "url":  "https://daniel12312515312.github.io/lumen/connector/pc/Connector-0.5.0.exe",
-    "sha256":  "4cfbe8f64090219019533871c0afc6cf8b32c3e79f341d751cbb9552df698f80",
+    "version":  "0.6.0",
+    "url":  "https://daniel12312515312.github.io/lumen/connector/pc/Connector-0.6.0.exe",
+    "sha256":  "6cf98d99796303916f70afe9b9c654fdea8498df238b00d6967107ba217d9107",
     "size":  28231510,
-    "notes":  "P.D.A. big update: WhatsApp, contacts, calendar, notifications",
-    "sig":  "UwxeDIL+xmgsLCD8V/J1+q66rF2P/1l+VtpdTtIc+WfmBQQBt9ab3jXrxbOS4N/bq1FZON84xerI2S7JmNz0ig=="
+    "notes":  "P.D.A. 0.6: calls, SMS, navigation, photos, find phone, modes",
+    "sig":  "7tsdgYnp+0+jiycE3HQx/ptSIsjXhfwu45+DVj7pSn4RUgywlsuVbk3IXxdyVliTWPaqBc3h5fG7ESgHJ9xfrw=="
 }
