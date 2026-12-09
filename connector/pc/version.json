@@ -1,8 +1,8 @@
 {
-    "version":  "0.7.0",
-    "url":  "https://daniel12312515312.github.io/lumen/connector/pc/Connector-0.7.0.exe",
-    "sha256":  "dfd4341e554f6b9cafd91acb3c53f850b1747879ed80399a1d5ca2efd9d02b68",
+    "version":  "0.8.0",
+    "url":  "https://daniel12312515312.github.io/lumen/connector/pc/Connector-0.8.0.exe",
+    "sha256":  "6801764ac62588833cef969845c4f4234760ce4c9a5546f16b8e35ebb396d2b6",
     "size":  28231510,
-    "notes":  "P.D.A. 0.7: lists, weather, news, alarms, phone control, agenda",
-    "sig":  "NkQsdPaZKSFib39Zhk0PU1hn5BjtN9QzljgXn52DhLpIXzUEOFgDZUCCmHyxJu4/g82R9eV4XM5lACUuxgHtEw=="
+    "notes":  "P.D.A. 0.8: agenda reaches the widget",
+    "sig":  "mS3r03eVgnoG81xa6zLLT52oJ39apab7O15Fu0g3notS0RRnLxzCVegmYZR+d4tLiSZSa7rEzHeLI/ByYDtXNg=="
 }
