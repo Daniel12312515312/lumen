@@ -1,8 +1,8 @@
 {
-    "versionCode":  9,
-    "versionName":  "0.3.3",
-    "url":  "https://daniel12312515312.github.io/lumen/connector/connector-0.3.3.apk",
-    "sha256":  "55dcfcc88627ebb7fffa91929bff9bfa7cb6c9a135bfc22a9a1c783642f66c13",
-    "size":  9467563,
-    "notes":  "Security hardening"
+    "versionCode":  10,
+    "versionName":  "0.3.4",
+    "url":  "https://daniel12312515312.github.io/lumen/connector/connector-0.3.4.apk",
+    "sha256":  "8a8f7804345c3f738c47f688c7551f7f606676efd49b135e44c76feec4647ec6",
+    "size":  9499731,
+    "notes":  "Screen recording of the PC, phone mirror, access hint"
 }
