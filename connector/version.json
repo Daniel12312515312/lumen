@@ -1,8 +1,8 @@
 {
-    "versionCode":  7,
-    "versionName":  "0.3.1",
-    "url":  "https://daniel12312515312.github.io/lumen/connector/connector-0.3.1.apk",
-    "sha256":  "332ba7c6ad41c131a5c14e712f9cc0818c3b74aa3b83cfa63548884860d960a8",
-    "size":  9468279,
-    "notes":  "Remote access works for phones paired before relay support"
+    "versionCode":  8,
+    "versionName":  "0.3.2",
+    "url":  "https://daniel12312515312.github.io/lumen/connector/connector-0.3.2.apk",
+    "sha256":  "703f2a1c4f353a9840ff419fb0f65ec26cbef85a9e2b23a316d5e34195566863",
+    "size":  9468307,
+    "notes":  "Security: app data is no longer included in backups"
 }
