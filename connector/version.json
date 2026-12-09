@@ -1,8 +1,8 @@
 {
-    "versionCode":  18,
-    "versionName":  "0.4.5",
-    "url":  "https://daniel12312515312.github.io/lumen/connector/connector-0.4.5.apk",
-    "sha256":  "8312c38061d0a2d310ec43061a9cf9a64951b5ed214b72bab98f076cc1357af3",
-    "size":  9561575,
-    "notes":  "P.D.A. HUD telemetry columns and voice spectrum."
+    "versionCode":  19,
+    "versionName":  "0.4.6",
+    "url":  "https://daniel12312515312.github.io/lumen/connector/connector-0.4.6.apk",
+    "sha256":  "43d481da7cd9d30c3f3d1ee3b6f41f0c19b1db81dfd44338835a29a0a7fb0047",
+    "size":  9563031,
+    "notes":  "New P.D.A. incoming call screen with slide to answer."
 }
