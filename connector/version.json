@@ -1,8 +1,8 @@
 {
-    "versionCode":  19,
-    "versionName":  "0.4.6",
-    "url":  "https://daniel12312515312.github.io/lumen/connector/connector-0.4.6.apk",
-    "sha256":  "43d481da7cd9d30c3f3d1ee3b6f41f0c19b1db81dfd44338835a29a0a7fb0047",
-    "size":  9563031,
-    "notes":  "New P.D.A. incoming call screen with slide to answer."
+    "versionCode":  20,
+    "versionName":  "0.4.7",
+    "url":  "https://daniel12312515312.github.io/lumen/connector/connector-0.4.7.apk",
+    "sha256":  "1283933f1a86db15b71a82621bf09cefda4a59b256e7de65723e6e193fe9436b",
+    "size":  9562931,
+    "notes":  "Fix: false \u0027update the PC app\u0027 message after the PC re-sent its capabilities."
 }
