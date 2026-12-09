@@ -1,8 +1,8 @@
 {
-    "versionCode":  29,
-    "versionName":  "0.9.2",
-    "url":  "https://daniel12312515312.github.io/lumen/connector/connector-0.9.2.apk",
-    "sha256":  "0b9ca0d1337abcdb250f379e4e6eeadbc9b1bc385df5a6240b54e28caaa32701",
-    "size":  9613591,
-    "notes":  "P.D.A.: add contact"
+    "versionCode":  30,
+    "versionName":  "0.9.3",
+    "url":  "https://daniel12312515312.github.io/lumen/connector/connector-0.9.3.apk",
+    "sha256":  "3650fd38a4928ecac7ddc1159be6112a57b1bc55a306e53c553db23d65b0adee",
+    "size":  9614047,
+    "notes":  "P.D.A.: quick command chips, agenda title fix"
 }
