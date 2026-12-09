@@ -1,8 +1,8 @@
 {
-    "versionCode":  21,
-    "versionName":  "0.5.0",
-    "url":  "https://daniel12312515312.github.io/lumen/connector/connector-0.5.0.apk",
-    "sha256":  "3e771e73401c722301b9d7368247494f7b8f8905c073acb2aa0efdd7dc3e3ad5",
-    "size":  9587739,
-    "notes":  "P.D.A.: WhatsApp, contacts, calendar"
+    "versionCode":  22,
+    "versionName":  "0.6.0",
+    "url":  "https://daniel12312515312.github.io/lumen/connector/connector-0.6.0.apk",
+    "sha256":  "4e68686e30c9643c3e34c1adb7c8c4035d38052c5b41b07516c8eddc9b995ed2",
+    "size":  9593115,
+    "notes":  "P.D.A.: calls, SMS, navigation, photos, find phone"
 }
