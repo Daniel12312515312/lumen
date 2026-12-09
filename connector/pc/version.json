@@ -1,8 +1,8 @@
 {
-    "version":  "0.4.2",
-    "url":  "https://daniel12312515312.github.io/lumen/connector/pc/Connector-0.4.2.exe",
-    "sha256":  "fb3fb8c3442816f90d0f1bc876ac2cebf885e63e8d6e0ae0e9ebe982a959f718",
+    "version":  "0.4.3",
+    "url":  "https://daniel12312515312.github.io/lumen/connector/pc/Connector-0.4.3.exe",
+    "sha256":  "857cca8c155fa9a2d7d5b31ed03f3e352258318a3e172d9b6333069cceefc859",
     "size":  28223318,
-    "notes":  "P.D.A. chat messages from the phone; update check every 5 minutes.",
-    "sig":  "5qHWBGqUEZeqT7fsfaIL6b1bbI2qtJQsZt8YF+akBiFgpWz05gOppx9lD8oU0lnl6csYgCnRZOBzwQchDmyfIQ=="
+    "notes":  "Logs why a phone session ends.",
+    "sig":  "RTSs/JVhC9rlHFAldq6otxFVQ+WfHJmoY2v0U5pTZP44Rh1pby4S1UjSaDLa6s1XnouyV5SDCcosM/hq7JOJwA=="
 }
