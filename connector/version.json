@@ -1,8 +1,8 @@
 {
-    "versionCode":  16,
-    "versionName":  "0.4.3",
-    "url":  "https://daniel12312515312.github.io/lumen/connector/connector-0.4.3.apk",
-    "sha256":  "772209e82098fc1068286d8b9b8ed637575ca4b6b2cfa8e1a123d2b187585840",
-    "size":  9559551,
-    "notes":  "P.D.A. real chat screen."
+    "versionCode":  17,
+    "versionName":  "0.4.4",
+    "url":  "https://daniel12312515312.github.io/lumen/connector/connector-0.4.4.apk",
+    "sha256":  "793889bd9d87ade96b3ec4f558d9cf49875964d72837c5b6d39817b98f5834c1",
+    "size":  9560207,
+    "notes":  "Always-on connection in the background (survives reboot), battery exemption."
 }
