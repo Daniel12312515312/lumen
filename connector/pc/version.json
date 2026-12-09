@@ -1,8 +1,8 @@
 {
-    "version":  "0.3.6",
-    "url":  "https://daniel12312515312.github.io/lumen/connector/pc/Connector-0.3.6.exe",
-    "sha256":  "c0414d37d64a20c7e9e2ea7b3901301eb7fa6e349cc49226e3e91643a6799b2f",
-    "size":  28215126,
-    "notes":  "מצא את הטלפון (צלצול מהמחשב), התראה כשסוללת הטלפון חלשה",
-    "sig":  "0VfwQX2fG7o9CqNbiJubSVobLC72ufnoCExlzFEjRFxjWv5q91O2GScdoBONgxssulTreykQLonBepdtNP105g=="
+    "version":  "0.4.0",
+    "url":  "https://daniel12312515312.github.io/lumen/connector/pc/Connector-0.4.0.exe",
+    "sha256":  "a375ca0ed909c1a38f1183b112fd1fc3698f898af1d0b87d4558ebe9d592b64c",
+    "size":  28223318,
+    "notes":  "P.D.A. - talk to the assistant on the PC from the phone (new P.D.A. app icon). Needs phone app 0.4.0.",
+    "sig":  "5aWipO9pyc4KCQ/0s5ib8f3R01iqZZTjpEKiiJhIl58e2j0Ply5iytnnOmdilxZCfvdepODdspZZxCXPKNxxTA=="
 }
