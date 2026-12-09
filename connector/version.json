@@ -1,8 +1,8 @@
 {
-    "versionCode":  22,
-    "versionName":  "0.6.0",
-    "url":  "https://daniel12312515312.github.io/lumen/connector/connector-0.6.0.apk",
-    "sha256":  "4e68686e30c9643c3e34c1adb7c8c4035d38052c5b41b07516c8eddc9b995ed2",
-    "size":  9593115,
-    "notes":  "P.D.A.: calls, SMS, navigation, photos, find phone"
+    "versionCode":  23,
+    "versionName":  "0.7.0",
+    "url":  "https://daniel12312515312.github.io/lumen/connector/connector-0.7.0.apk",
+    "sha256":  "2a2871547f08ca98993cf7c4ba17a56aa242591c0d42ab24b9e5cd417771ffe6",
+    "size":  9597599,
+    "notes":  "P.D.A.: lists, alarms, phone control, agenda"
 }
