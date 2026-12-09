@@ -1,8 +1,8 @@
 {
-    "versionCode":  13,
-    "versionName":  "0.4.0",
-    "url":  "https://daniel12312515312.github.io/lumen/connector/connector-0.4.0.apk",
-    "sha256":  "f4f5408c10d713aceab07766930d2400c8799b438755f5926e95587fb8277b94",
-    "size":  9549907,
-    "notes":  "P.D.A. app icon: talk to the assistant on your PC (voice, hologram, approvals)."
+    "versionCode":  14,
+    "versionName":  "0.4.1",
+    "url":  "https://daniel12312515312.github.io/lumen/connector/connector-0.4.1.apk",
+    "sha256":  "f1f019aac26713a78ce3032105e4c7bb5b5e0be2ba9bb4ee1b4a8ab592d781f6",
+    "size":  9557251,
+    "notes":  "P.D.A. rings your phone like an incoming call."
 }
