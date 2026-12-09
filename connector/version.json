@@ -1,8 +1,8 @@
 {
-    "versionCode":  23,
-    "versionName":  "0.7.0",
-    "url":  "https://daniel12312515312.github.io/lumen/connector/connector-0.7.0.apk",
-    "sha256":  "2a2871547f08ca98993cf7c4ba17a56aa242591c0d42ab24b9e5cd417771ffe6",
-    "size":  9597599,
-    "notes":  "P.D.A.: lists, alarms, phone control, agenda"
+    "versionCode":  24,
+    "versionName":  "0.7.1",
+    "url":  "https://daniel12312515312.github.io/lumen/connector/connector-0.7.1.apk",
+    "sha256":  "8a94bb842d47a67c6f47e889dc798e9c935befaee9d833f917d2bd72cdde58ef",
+    "size":  9597667,
+    "notes":  "P.D.A.: honest background launches, urgent-message alerts, window control"
 }
