@@ -1,7 +1,7 @@
 {
-    "version":  "0.3.2",
-    "url":  "https://daniel12312515312.github.io/lumen/connector/pc/Connector-0.3.2.exe",
-    "sha256":  "5f50fff930322ee063816b9cfc2c6d95f0274a78f9f719d8a7f6eaa0df468b4d",
+    "version":  "0.3.3",
+    "url":  "https://daniel12312515312.github.io/lumen/connector/pc/Connector-0.3.3.exe",
+    "sha256":  "00ebba9063d634d74b15ccdfd7fa62614eb87dff1894e3560447f14dbfeda0e4",
     "size":  28186454,
-    "notes":  "Remote access for phones paired before relay support"
+    "notes":  "Security: the temporary remote key is replaced on first use"
 }
