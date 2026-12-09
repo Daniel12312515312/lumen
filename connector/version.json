@@ -1,8 +1,8 @@
 {
-    "versionCode":  8,
-    "versionName":  "0.3.2",
-    "url":  "https://daniel12312515312.github.io/lumen/connector/connector-0.3.2.apk",
-    "sha256":  "703f2a1c4f353a9840ff419fb0f65ec26cbef85a9e2b23a316d5e34195566863",
-    "size":  9468307,
-    "notes":  "Security: app data is no longer included in backups"
+    "versionCode":  9,
+    "versionName":  "0.3.3",
+    "url":  "https://daniel12312515312.github.io/lumen/connector/connector-0.3.3.apk",
+    "sha256":  "55dcfcc88627ebb7fffa91929bff9bfa7cb6c9a135bfc22a9a1c783642f66c13",
+    "size":  9467563,
+    "notes":  "Security hardening"
 }
