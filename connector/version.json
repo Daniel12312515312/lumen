@@ -1,8 +1,8 @@
 {
-    "versionCode":  11,
-    "versionName":  "0.3.5",
-    "url":  "https://daniel12312515312.github.io/lumen/connector/connector-0.3.5.apk",
-    "sha256":  "3fe3a493c4b98d062edc9bc2cf7a02e1fc8035ea146edfd0c652a16363002adf",
-    "size":  9511871,
-    "notes":  "מצא את הטלפון, העתקת קודי אימות למחשב, התראה כשסוללת המחשב חלשה"
+    "versionCode":  12,
+    "versionName":  "0.3.6",
+    "url":  "https://daniel12312515312.github.io/lumen/connector/connector-0.3.6.apk",
+    "sha256":  "ce7ab89e08985c16cfb16b4641b476fba3c36e51b0e31d231400e4fe6e0b9e02",
+    "size":  9512811,
+    "notes":  "תיקון שיקוף מסך שחור: מדליק את המסך ומשאיר אותו דלוק בזמן השיקוף, שולח שוב את התמונה האחרונה כשהמסך עומד במקום, ולא מאבד את התמונה האחרונה אחרי תנועה"
 }
