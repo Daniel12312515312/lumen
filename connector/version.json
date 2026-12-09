@@ -1,8 +1,8 @@
 {
-    "versionCode":  17,
-    "versionName":  "0.4.4",
-    "url":  "https://daniel12312515312.github.io/lumen/connector/connector-0.4.4.apk",
-    "sha256":  "793889bd9d87ade96b3ec4f558d9cf49875964d72837c5b6d39817b98f5834c1",
-    "size":  9560207,
-    "notes":  "Always-on connection in the background (survives reboot), battery exemption."
+    "versionCode":  18,
+    "versionName":  "0.4.5",
+    "url":  "https://daniel12312515312.github.io/lumen/connector/connector-0.4.5.apk",
+    "sha256":  "8312c38061d0a2d310ec43061a9cf9a64951b5ed214b72bab98f076cc1357af3",
+    "size":  9561575,
+    "notes":  "P.D.A. HUD telemetry columns and voice spectrum."
 }
