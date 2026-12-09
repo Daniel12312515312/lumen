@@ -1,7 +1,8 @@
 {
-    "version":  "0.3.3",
-    "url":  "https://daniel12312515312.github.io/lumen/connector/pc/Connector-0.3.3.exe",
-    "sha256":  "00ebba9063d634d74b15ccdfd7fa62614eb87dff1894e3560447f14dbfeda0e4",
-    "size":  28186454,
-    "notes":  "Security: the temporary remote key is replaced on first use"
+    "version":  "0.3.4",
+    "url":  "https://daniel12312515312.github.io/lumen/connector/pc/Connector-0.3.4.exe",
+    "sha256":  "89cc71ed53db6cc2aa8afb75f1a0cd790636f4bdf460c019d75870872a524e7b",
+    "size":  28194646,
+    "notes":  "Security hardening: signed updates, connection limits, safer received files",
+    "sig":  "y2AXGdgPA8Wez/lLFPQdB+stBIKjnuTLouVn7RUidsxSrFWd0OSgdiHfmxMP7j6kl9gUPr8myBziy7UNunVwdw=="
 }
