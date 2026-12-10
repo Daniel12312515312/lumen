@@ -1,8 +1,8 @@
 {
-    "versionCode":  33,
-    "versionName":  "0.9.6",
-    "url":  "https://daniel12312515312.github.io/lumen/connector/connector-0.9.6.apk",
-    "sha256":  "d454f23cf3a7822fcd24e2944d872870b5349ee7c015d81943d53a23c7c47515",
-    "size":  9619219,
-    "notes":  "P.D.A.: send a picture and text to a WhatsApp group by name (needs the WhatsApp accessibility switch)."
+    "versionCode":  34,
+    "versionName":  "0.9.7",
+    "url":  "https://daniel12312515312.github.io/lumen/connector/connector-0.9.7.apk",
+    "sha256":  "8c84edef914fa07e7b082519edc9373fdf6bd3e22f8fbe3aa0655b0d03122d36",
+    "size":  9621687,
+    "notes":  "P.D.A.: מתג \"HEY PDA\" בלי ידיים בלוח SYSTEMS. כשמסך P.D.A. פתוח אפשר להגיד \"Hey PDA, ...\" בלי ללחוץ."
 }
