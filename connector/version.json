@@ -1,8 +1,8 @@
 {
-    "versionCode":  31,
-    "versionName":  "0.9.4",
-    "url":  "https://daniel12312515312.github.io/lumen/connector/connector-0.9.4.apk",
-    "sha256":  "e16537eed606f5b55ed9a7bd643809f7eadf1ab53b84443189ea4c236c3d9251",
-    "size":  9616059,
-    "notes":  "P.D.A.: chat keyboard fix, gallery + picture sending both ways"
+    "versionCode":  32,
+    "versionName":  "0.9.5",
+    "url":  "https://daniel12312515312.github.io/lumen/connector/connector-0.9.5.apk",
+    "sha256":  "6e860f4b20ca2ee7eb677da7e07102a1cf9d7509a53c80ef1b3d09fb0592afe6",
+    "size":  9616483,
+    "notes":  "P.D.A.: clipboard PC\u003c-\u003ephone"
 }
