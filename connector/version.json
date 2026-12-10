@@ -1,8 +1,8 @@
 {
-    "versionCode":  32,
-    "versionName":  "0.9.5",
-    "url":  "https://daniel12312515312.github.io/lumen/connector/connector-0.9.5.apk",
-    "sha256":  "6e860f4b20ca2ee7eb677da7e07102a1cf9d7509a53c80ef1b3d09fb0592afe6",
-    "size":  9616483,
-    "notes":  "P.D.A.: clipboard PC\u003c-\u003ephone"
+    "versionCode":  33,
+    "versionName":  "0.9.6",
+    "url":  "https://daniel12312515312.github.io/lumen/connector/connector-0.9.6.apk",
+    "sha256":  "d454f23cf3a7822fcd24e2944d872870b5349ee7c015d81943d53a23c7c47515",
+    "size":  9619219,
+    "notes":  "P.D.A.: send a picture and text to a WhatsApp group by name (needs the WhatsApp accessibility switch)."
 }
