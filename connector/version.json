@@ -1,8 +1,8 @@
 {
-    "versionCode":  34,
-    "versionName":  "0.9.7",
-    "url":  "https://daniel12312515312.github.io/lumen/connector/connector-0.9.7.apk",
-    "sha256":  "8c84edef914fa07e7b082519edc9373fdf6bd3e22f8fbe3aa0655b0d03122d36",
-    "size":  9621687,
-    "notes":  "P.D.A.: מתג \"HEY PDA\" בלי ידיים בלוח SYSTEMS. כשמסך P.D.A. פתוח אפשר להגיד \"Hey PDA, ...\" בלי ללחוץ."
+    "versionCode":  35,
+    "versionName":  "0.9.8",
+    "url":  "https://daniel12312515312.github.io/lumen/connector/connector-0.9.8.apk",
+    "sha256":  "7329e84ae101932df7cdb393016218057f93db1ed9fb803c29fe5d4012af6be3",
+    "size":  9624311,
+    "notes":  "P.D.A.: מודלים תלת־ממדיים נשלחים לטלפון ונפתחים במציאות רבודה (Scene Viewer) בגודל אמיתי, עם כרטיס בצ׳אט לפתיחה חוזרת."
 }
