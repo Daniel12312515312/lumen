@@ -1,8 +1,8 @@
 {
-    "versionCode":  35,
-    "versionName":  "0.9.8",
-    "url":  "https://daniel12312515312.github.io/lumen/connector/connector-0.9.8.apk",
-    "sha256":  "7329e84ae101932df7cdb393016218057f93db1ed9fb803c29fe5d4012af6be3",
-    "size":  9624311,
-    "notes":  "P.D.A.: מודלים תלת־ממדיים נשלחים לטלפון ונפתחים במציאות רבודה (Scene Viewer) בגודל אמיתי, עם כרטיס בצ׳אט לפתיחה חוזרת."
+    "versionCode":  36,
+    "versionName":  "0.9.9",
+    "url":  "https://daniel12312515312.github.io/lumen/connector/connector-0.9.9.apk",
+    "sha256":  "748c52984b4249c735ae5ea654337bf6bca6fde9d9bd2b2450248630170c727d",
+    "size":  9625567,
+    "notes":  "P.D.A. appears in the share menu: share a link, text or picture -\u003e P.D.A. explains it in the chat\nP.D.A. replies on the phone start speaking from the first sentence"
 }
