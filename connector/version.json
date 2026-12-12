@@ -1,8 +1,8 @@
 {
-    "versionCode":  36,
-    "versionName":  "0.9.9",
-    "url":  "https://daniel12312515312.github.io/lumen/connector/connector-0.9.9.apk",
-    "sha256":  "748c52984b4249c735ae5ea654337bf6bca6fde9d9bd2b2450248630170c727d",
-    "size":  9625567,
-    "notes":  "P.D.A. appears in the share menu: share a link, text or picture -\u003e P.D.A. explains it in the chat\nP.D.A. replies on the phone start speaking from the first sentence"
+    "versionCode":  37,
+    "versionName":  "0.9.10",
+    "url":  "https://daniel12312515312.github.io/lumen/connector/connector-0.9.10.apk",
+    "sha256":  "ef20f3fd880ee2de4e1fa2f9cd468cd91d1987639faf58fd620593770eb6489a",
+    "size":  9634799,
+    "notes":  "A spare phone can be P.D.A.\u0027s second camera over a USB cable (P.D.A. starts it by itself)"
 }
