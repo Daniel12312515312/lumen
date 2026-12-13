@@ -1,8 +1,8 @@
 {
-    "versionCode":  37,
-    "versionName":  "0.9.10",
-    "url":  "https://daniel12312515312.github.io/lumen/connector/connector-0.9.10.apk",
-    "sha256":  "ef20f3fd880ee2de4e1fa2f9cd468cd91d1987639faf58fd620593770eb6489a",
-    "size":  9634799,
-    "notes":  "A spare phone can be P.D.A.\u0027s second camera over a USB cable (P.D.A. starts it by itself)"
+    "versionCode":  45,
+    "versionName":  "0.9.18",
+    "url":  "https://daniel12312515312.github.io/lumen/connector/connector-0.9.18.apk",
+    "sha256":  "f5b4a3f826becf5e7649264d1c44dafc6e4dcd510c2f6345ee97914bcb87df79",
+    "size":  9646039,
+    "notes":  "PDA camera: 60 fps second camera (high-speed mode), faster encoding"
 }
