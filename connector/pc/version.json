@@ -1,8 +1,8 @@
 {
-    "version":  "0.8.0",
-    "url":  "https://daniel12312515312.github.io/lumen/connector/pc/Connector-0.8.0.exe",
-    "sha256":  "6801764ac62588833cef969845c4f4234760ce4c9a5546f16b8e35ebb396d2b6",
-    "size":  28231510,
-    "notes":  "P.D.A. 0.8: agenda reaches the widget",
-    "sig":  "mS3r03eVgnoG81xa6zLLT52oJ39apab7O15Fu0g3notS0RRnLxzCVegmYZR+d4tLiSZSa7rEzHeLI/ByYDtXNg=="
+    "version":  "0.8.1",
+    "url":  "https://daniel12312515312.github.io/lumen/connector/pc/Connector-0.8.1.exe",
+    "sha256":  "7c46fb8f566d94f28ecf0c663cdc9a2510dd2a171abf976dfdb904e0fa790e3c",
+    "size":  28637618,
+    "notes":  "סאונד נקי בשיקוף שמע מהמחשב: בלי קרקושים וקטיעות (Opus דרך השרת, באפר חכם, החלקת קליקים)",
+    "sig":  "93/0TNbMzxK3W+aH4BsgX+PuNpaRh0MAkD42ExHRfL6+ElUPfbvF8KPegOft1Bw3zFDhEuKV8/Tl/xHbrU4jEQ=="
 }
