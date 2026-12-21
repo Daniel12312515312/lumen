@@ -1,8 +1,8 @@
 {
-    "versionCode":  46,
-    "versionName":  "0.9.19",
-    "url":  "https://daniel12312515312.github.io/lumen/connector/connector-0.9.19.apk",
-    "sha256":  "764138b83cee50f85a6ad35b03e0e8ed5986f67bbf3734437d486c0fa07b4408",
-    "size":  9646163,
-    "notes":  "P.D.A.: האפליקציה כבר לא נסגרת כשהשמע של הטלפון נכשל באמצע תשובה של P.D.A. (למשל בזמן שיחה). מצלמת P.D.A.: תיקון קטן לחיבור."
+    "versionCode":  47,
+    "versionName":  "0.9.20",
+    "url":  "https://daniel12312515312.github.io/lumen/connector/connector-0.9.20.apk",
+    "sha256":  "5a090b27ae4040d9d5ab6e26a7b00ba8eac6202f6ae75d46dc57a2029a92bf75",
+    "size":  9650479,
+    "notes":  "סאונד נקי בשיקוף שמע מהמחשב: בלי קרקושים וקטיעות (Opus דרך השרת, באפר חכם, החלקת קליקים)"
 }
