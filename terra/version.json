@@ -1,8 +1,8 @@
 {
-    "versionCode":  25,
-    "versionName":  "0.20.0",
-    "url":  "https://daniel12312515312.github.io/lumen/terra/terra-0.20.0.apk",
-    "sha256":  "49fbcfbcd64a84271e1cbca30b4e98ce24d25541ff3484d4a235e5eeeeac1723",
-    "size":  21009416,
-    "notes":  "3 סגנונות כרטיס חדשים בסגנון מצלמה מקצועית: מצלמה, גיליון ונתונים (היסטוגרמה, waveform, vectorscope, אזורי חשיפה, פלטה וטקסונומיה – הכול מהתמונה האמיתית)."
+    "versionCode":  26,
+    "versionName":  "0.21.0",
+    "url":  "https://daniel12312515312.github.io/lumen/terra/terra-0.21.0.apk",
+    "sha256":  "640357503ae92695dc94aac3a79693f2ef63ef0192b66f9b602b1f8923957866",
+    "size":  21040484,
+    "notes":  "בדיקה לקראת מצב MACRO: בהגדרות, בכרטיס \"מצלמה\", יש כפתור \"התחל בדיקה\". Terra תבדוק בערך דקה אילו כפתורים במצלמה של סמסונג היא יכולה להפעיל, ותכין דוח שאפשר לשתף."
 }
