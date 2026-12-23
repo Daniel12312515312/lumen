@@ -1,8 +1,8 @@
 {
-    "versionCode":  5,
-    "versionName":  "0.3.1",
-    "url":  "https://daniel12312515312.github.io/lumen/macro/macro-0.3.1.apk",
-    "sha256":  "5dda018d3593a6fa2ab680dd3a81f9ef11f6a379296907bb2d9987a45805c69b",
-    "size":  18641439,
-    "notes":  "Auto settings: speed, ISO and brightness fit the bug in front of you. Automatic updates on Wi-Fi."
+    "versionCode":  6,
+    "versionName":  "0.4.0",
+    "url":  "https://daniel12312515312.github.io/lumen/macro/macro-0.4.0.apk",
+    "sha256":  "e9bf3b2e9fc9427806a8f08343d93f7969c0124fa39407c21980a7df0932f4d7",
+    "size":  18649207,
+    "notes":  "• Auto settings rebuilt: photos no longer come out too dark. Macro now only turns ISO, and the camera picks the speed itself.\n• Faster for running bugs: Pro is ready in about 3 seconds.\n• New: Auto shot. Tap the SHARPNESS box and Macro takes the pictures by itself when the bug is sharp.\n• New: \"Move back a little\" when you\u0027re too close to focus.\n• The labels follow when you change the picture format."
 }
