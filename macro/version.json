@@ -1,8 +1,8 @@
 {
-    "versionCode":  9,
-    "versionName":  "0.6.0",
-    "url":  "https://daniel12312515312.github.io/lumen/macro/macro-0.6.0.apk",
-    "sha256":  "3f4bf46a976fa183d50891c2eda94d782bded4265f1937c45a436a9083cb0ec4",
-    "size":  18890135,
-    "notes":  "• New: hold the phone sideways. The bug\u0027s name, sharpness and hints turn with it, and Auto shot works there too.\n• All five looks are new, based on measurements of 180 featured macro photos: calmer greens, a brighter bug, softer lights, and no artificial blur.\n• Bug names are also found with the phone on its side."
+    "versionCode":  10,
+    "versionName":  "0.7.0",
+    "url":  "https://daniel12312515312.github.io/lumen/macro/macro-0.7.0.apk",
+    "sha256":  "aae7070c03744565e28021a2e6108591780c74b61ec61d005d4cc04ab494109b",
+    "size":  18897987,
+    "notes":  "• New: see and change the look without leaving the camera. The chip under SHARPNESS shows which look is on.\n• Tap it to see what\u0027s in front of the camera in every look, live. Tap one to use it for the next photos.\n• The chip also says when a photo has been saved with its look."
 }
