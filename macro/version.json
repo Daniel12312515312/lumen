@@ -1,8 +1,8 @@
 {
-    "versionCode":  6,
-    "versionName":  "0.4.0",
-    "url":  "https://daniel12312515312.github.io/lumen/macro/macro-0.4.0.apk",
-    "sha256":  "e9bf3b2e9fc9427806a8f08343d93f7969c0124fa39407c21980a7df0932f4d7",
-    "size":  18649207,
-    "notes":  "• Auto settings rebuilt: photos no longer come out too dark. Macro now only turns ISO, and the camera picks the speed itself.\n• Faster for running bugs: Pro is ready in about 3 seconds.\n• New: Auto shot. Tap the SHARPNESS box and Macro takes the pictures by itself when the bug is sharp.\n• New: \"Move back a little\" when you\u0027re too close to focus.\n• The labels follow when you change the picture format."
+    "versionCode":  7,
+    "versionName":  "0.5.0",
+    "url":  "https://daniel12312515312.github.io/lumen/macro/macro-0.5.0.apk",
+    "sha256":  "4c7c9bdc47107fc8d1f2b41dc37d0419c10dd0382bf9982c6a6cb3f294d5d39e",
+    "size":  18882467,
+    "notes":  "• New: Looks for MACRO photos: Pro, Clean, Vivid, Golden and Cinema. The bug and the background are treated separately.\n• Choose one in the app and every new MACRO photo gets it by itself, with one strength slider.\n• The camera\u0027s original is always kept. \"Macro photos\" in the app changes the look or brings the original back.\n• Looks are off until you choose one, and need access to files and photos."
 }
