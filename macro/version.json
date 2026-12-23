@@ -1,8 +1,8 @@
 {
-    "versionCode":  8,
-    "versionName":  "0.5.1",
-    "url":  "https://daniel12312515312.github.io/lumen/macro/macro-0.5.1.apk",
-    "sha256":  "f008d17c6344bb62d7018be0b719af4702241e06cdd909be2a58edec6c56268d",
-    "size":  18885159,
-    "notes":  "• Fixed: MACRO sometimes didn\u0027t appear in the camera. It now also shows up when the camera opens from the lock screen, starts slowly, or uses the Full picture format."
+    "versionCode":  9,
+    "versionName":  "0.6.0",
+    "url":  "https://daniel12312515312.github.io/lumen/macro/macro-0.6.0.apk",
+    "sha256":  "3f4bf46a976fa183d50891c2eda94d782bded4265f1937c45a436a9083cb0ec4",
+    "size":  18890135,
+    "notes":  "• New: hold the phone sideways. The bug\u0027s name, sharpness and hints turn with it, and Auto shot works there too.\n• All five looks are new, based on measurements of 180 featured macro photos: calmer greens, a brighter bug, softer lights, and no artificial blur.\n• Bug names are also found with the phone on its side."
 }
