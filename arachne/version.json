@@ -1,8 +1,8 @@
 {
-    "versionCode":  6,
-    "versionName":  "0.2.4",
-    "url":  "https://github.com/Daniel12312515312/lumen/releases/download/arachne-0.2.4/arachne-0.2.4.apk",
-    "sha256":  "8ba689baa76cfc4afdae722aa89ed46bec3eb6517659481c1cdf7a1423c47c6d",
-    "size":  225152046,
-    "notes":  "44 מינים עם מודל תלת־ממדי, רקעים חדשים מהטבע, ציד, זום בתמונות וחיפוש ביומן. מכאן העדכונים מגיעים לבד."
+    "versionCode":  7,
+    "versionName":  "0.3.0",
+    "url":  "https://github.com/Daniel12312515312/lumen/releases/download/arachne-0.3.0/arachne-0.3.0.apk",
+    "sha256":  "7e98e13052dd29277dbc1e5f0a21bbeeea1c12f763b57b62eb0bd8a5309b4d86",
+    "size":  268005223,
+    "notes":  "הממשק של הגרסה הראשונה חזר: מסך ראשי עם הרשימה, ההשוואה והיומן, ועמוד לכל עכביש.\nכשמחליקים בין עכבישים רואים מיד את התמונה המלאה בטבע, בלי קפיצה.\nסרטונים חדשים בטבע לחלק מהעכבישים. השאר יגיעו בעדכון הבא."
 }
