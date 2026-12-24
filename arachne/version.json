@@ -1,8 +1,8 @@
 {
-    "versionCode":  9,
-    "versionName":  "0.3.2",
-    "url":  "https://github.com/Daniel12312515312/lumen/releases/download/arachne-0.3.2/arachne-0.3.2.apk",
-    "sha256":  "105c4a412f3851c73c82798731522ac2bda7f1bac95fcbd48ad8bf0bfd7d4657",
-    "size":  314204182,
-    "notes":  "בעמוד של כל עכביש רואים אותו פעם אחת: עכביש חי אחד גדול עם השם עליו. הסרטון נפתח מכפתור \"סרטון\"."
+    "versionCode":  10,
+    "versionName":  "0.3.3",
+    "url":  "https://github.com/Daniel12312515312/lumen/releases/download/arachne-0.3.3/arachne-0.3.3.apk",
+    "sha256":  "f19567249ba4a1b7ac334d1484049157e6e091afd64a3e0a3c3d105ba2cad6a3",
+    "size":  314421217,
+    "notes":  "חדש: \"איזה עכביש ראיתי?\". עונים על חמש שאלות קצרות ורואים אילו מינים מתאימים. עובד בלי אינטרנט.\nחדש: עכבישים שחיים על רשת עגולה טווים אותה מחדש. לוחצים על \"לטוות רשת\" בעמוד שלהם."
 }
