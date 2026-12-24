@@ -1,8 +1,8 @@
 {
-    "versionCode":  8,
-    "versionName":  "0.3.1",
-    "url":  "https://github.com/Daniel12312515312/lumen/releases/download/arachne-0.3.1/arachne-0.3.1.apk",
-    "sha256":  "a376ce78cb7870a9587e1111e7348afe08bec88f837cfba1bab538b85f83b403",
-    "size":  314202130,
-    "notes":  "סרטון בטבע לכל 44 העכבישים שיש להם מודל."
+    "versionCode":  9,
+    "versionName":  "0.3.2",
+    "url":  "https://github.com/Daniel12312515312/lumen/releases/download/arachne-0.3.2/arachne-0.3.2.apk",
+    "sha256":  "105c4a412f3851c73c82798731522ac2bda7f1bac95fcbd48ad8bf0bfd7d4657",
+    "size":  314204182,
+    "notes":  "בעמוד של כל עכביש רואים אותו פעם אחת: עכביש חי אחד גדול עם השם עליו. הסרטון נפתח מכפתור \"סרטון\"."
 }
