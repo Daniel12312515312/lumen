@@ -1,8 +1,8 @@
 {
-    "versionCode":  30,
-    "versionName":  "0.22.1",
-    "url":  "https://daniel12312515312.github.io/lumen/terra/terra-0.22.1.apk",
-    "sha256":  "f736a64cf501926060b746c6336d13b742efe1262f1224798abf49acd122166c",
-    "size":  21017224,
-    "notes":  "מצב MACRO הוסר מהאפליקציה. שם החרק מעל המצלמה עובד כמו קודם, והחיסכון בסוללה נשאר."
+    "versionCode":  31,
+    "versionName":  "0.23.0",
+    "url":  "https://daniel12312515312.github.io/lumen/terra/terra-0.23.0.apk",
+    "sha256":  "c537412b824ef1de83d66d1e75528800117fbd31c04f769aad19f9a6787dd9f4",
+    "size":  21017592,
+    "notes":  "תמונות העכבישים שמוינו ב-Terra מופיעות עכשיו גם באפליקציית Arachne, כל אחת אצל המין שלה."
 }
