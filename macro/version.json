@@ -1,8 +1,8 @@
 {
-    "versionCode":  10,
-    "versionName":  "0.7.0",
-    "url":  "https://daniel12312515312.github.io/lumen/macro/macro-0.7.0.apk",
-    "sha256":  "aae7070c03744565e28021a2e6108591780c74b61ec61d005d4cc04ab494109b",
-    "size":  18897987,
-    "notes":  "• New: see and change the look without leaving the camera. The chip under SHARPNESS shows which look is on.\n• Tap it to see what\u0027s in front of the camera in every look, live. Tap one to use it for the next photos.\n• The chip also says when a photo has been saved with its look."
+    "versionCode":  12,
+    "versionName":  "0.8.0",
+    "url":  "https://daniel12312515312.github.io/lumen/macro/macro-0.8.0.apk",
+    "sha256":  "7306a086947f6a0569ac4a9ef7aace0deddb6926a4cb752bbb2f196da89f9762",
+    "size":  18909367,
+    "notes":  "• New: less noise. New MACRO photos lose their grain, the bug keeps every hair. The camera\u0027s original is kept, and you can switch it off.\r\n• New: right after a photo MACRO says if it\u0027s sharp, a little soft or blurry, and which one of a series is the best.\r\n• Tap to focus: after you tap the bug, MACRO no longer turns the settings, so the focus stays where you put it.\r\n• Auto shot is gone: only you take the pictures."
 }
