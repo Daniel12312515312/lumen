@@ -1,8 +1,8 @@
 {
-    "versionCode":  11,
-    "versionName":  "1.5.3",
-    "url":  "https://daniel12312515312.github.io/lumen/finder/file-finder-1.5.3.apk",
-    "sha256":  "a3b67844df2d9059d1af4e0cb4324a1bc703ab6771948be3de679790b35f838a",
-    "size":  106173,
-    "notes":  "רשימות מבחן: תלמיד אחד בכל תוצאה עם הכיתה והחדר שלו, בלי הכותרת הארוכה ובלי שמות של תלמידים אחרים בהערות."
+    "versionCode":  12,
+    "versionName":  "1.5.4",
+    "url":  "https://daniel12312515312.github.io/lumen/finder/file-finder-1.5.4.apk",
+    "sha256":  "c7ddaaf4364951f56a19f73cd07583f6b16474d7d44bb264480c91950012f82a",
+    "size":  107861,
+    "notes":  "תיקון: קבצים גדולים שאינם רשימות של אנשים לא ייחסמו עוד בטעות. ההודעה עכשיו מסבירה בדיוק מה נמצא."
 }
