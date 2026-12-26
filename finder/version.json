@@ -1,8 +1,8 @@
 {
-    "versionCode":  15,
-    "versionName":  "1.5.7",
-    "url":  "https://daniel12312515312.github.io/lumen/finder/file-finder-1.5.7.apk",
-    "sha256":  "92db7c8db53be8dafa276541e2ad8a33b92308020654d85b0fdea7b54d9d865a",
-    "size":  109449,
-    "notes":  "הסרת מגבלת 20 מגה לרשימות אנשים."
+    "versionCode":  16,
+    "versionName":  "1.6.0",
+    "url":  "https://daniel12312515312.github.io/lumen/finder/file-finder-1.6.0.apk",
+    "sha256":  "b0e28c355b856b555aeb08fc849b4c620e2e076e8f1a63d96325f56edafa5faf",
+    "size":  121637,
+    "notes":  "חיפוש נוסף מסנן עכשיו בתוך התוצאות ולא שוכח את החיפוש הראשון. אפשר לחבר כמה קבצים לאותו חיפוש ולתת שם לכל אחד. אפשר לפתוח קובצי DB. בלי מגבלת גודל ב-DB ובחיבור קבצים."
 }
