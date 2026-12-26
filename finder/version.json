@@ -1,8 +1,8 @@
 {
-    "versionCode":  9,
-    "versionName":  "1.5.1",
-    "url":  "https://daniel12312515312.github.io/lumen/finder/file-finder-1.5.1.apk",
-    "sha256":  "899addc58ae537ead15c1736d40a6b62790b05c86763cdc10dc2fd4caf3661fe",
-    "size":  102641,
-    "notes":  "מספרי חדרים כבר לא נמחקים בטעות כאילו הם תעודות זהות. קריאת הקבצים חזרה לדרך של הגרסה הקודמת. העיצוב והצ׳אטים השמורים נשארו."
+    "versionCode":  10,
+    "versionName":  "1.5.2",
+    "url":  "https://daniel12312515312.github.io/lumen/finder/file-finder-1.5.2.apk",
+    "sha256":  "686637a86a182f5ad2ce052420d0d20d5529a0fb6bb8d8a14fc7c24cd60ee104",
+    "size":  105629,
+    "notes":  "רשימות כיתה מתחלקות שוב לתלמיד אחד בכל תוצאה, עם הכיתה, המספר ברשימה והכותרת שמעליה. האפליקציה כבר לא מוחקת שום פרט מהקובץ."
 }
