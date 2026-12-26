@@ -1,8 +1,8 @@
 {
-    "versionCode":  3,
-    "versionName":  "1.2.0",
-    "url":  "https://daniel12312515312.github.io/lumen/finder/file-finder-1.2.0.apk",
-    "sha256":  "f533f92ea276f277f82d1bc29d6fe3d37134e8e14fd6e341b7a217397ad55795",
-    "size":  72077,
-    "notes":  "שמות שחוזרים בכרטיס אחד עם מעבר והשוואה, פרטים שכתובים כמו הודעה, ועדכון מתוך האפליקציה."
+    "versionCode":  4,
+    "versionName":  "1.3.0",
+    "url":  "https://daniel12312515312.github.io/lumen/finder/file-finder-1.3.0.apk",
+    "sha256":  "58faed54be8deeee6a39333ef4c5111da3ef0c5a527dc8feee2a64fb5e9c3cf9",
+    "size":  96445,
+    "notes":  "פריט אחד בכל פעם עם הבא, הקודם וביטול. צלילים כמו בטלגרם, עם כפתור השתקה. קריאת קובצי PDF ו-Word."
 }
