@@ -1,8 +1,8 @@
 {
-    "versionCode":  4,
-    "versionName":  "1.3.0",
-    "url":  "https://daniel12312515312.github.io/lumen/finder/file-finder-1.3.0.apk",
-    "sha256":  "58faed54be8deeee6a39333ef4c5111da3ef0c5a527dc8feee2a64fb5e9c3cf9",
-    "size":  96445,
-    "notes":  "פריט אחד בכל פעם עם הבא, הקודם וביטול. צלילים כמו בטלגרם, עם כפתור השתקה. קריאת קובצי PDF ו-Word."
+    "versionCode":  5,
+    "versionName":  "1.3.1",
+    "url":  "https://daniel12312515312.github.io/lumen/finder/file-finder-1.3.1.apk",
+    "sha256":  "3bc190007766c593dfbd1e7a1c53ec1e395e653deda12bfbfa1d7e7f6233c30f",
+    "size":  96457,
+    "notes":  "פריט אחד בכל פעם עם הבא, הקודם וביטול. צלילים כמו בטלגרם, עם כפתור השתקה. קריאת קובצי PDF ו-Word. תיקון לרשימות ארוכות מאוד."
 }
