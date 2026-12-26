@@ -1,8 +1,8 @@
 {
-    "versionCode":  12,
-    "versionName":  "1.5.4",
-    "url":  "https://daniel12312515312.github.io/lumen/finder/file-finder-1.5.4.apk",
-    "sha256":  "c7ddaaf4364951f56a19f73cd07583f6b16474d7d44bb264480c91950012f82a",
-    "size":  107861,
-    "notes":  "תיקון: קבצים גדולים שאינם רשימות של אנשים לא ייחסמו עוד בטעות. ההודעה עכשיו מסבירה בדיוק מה נמצא."
+    "versionCode":  13,
+    "versionName":  "1.5.5",
+    "url":  "https://daniel12312515312.github.io/lumen/finder/file-finder-1.5.5.apk",
+    "sha256":  "c08ecc423ec1c66591487d96f3f4d760022aedc7ee2fff95a1487bec24cc4bbf",
+    "size":  107629,
+    "notes":  "הסרת המגבלה של 20 מגה על רשימות אנשים. כל קובץ נפתח בלי הגבלה."
 }
