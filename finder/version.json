@@ -1,8 +1,8 @@
 {
-    "versionCode":  10,
-    "versionName":  "1.5.2",
-    "url":  "https://daniel12312515312.github.io/lumen/finder/file-finder-1.5.2.apk",
-    "sha256":  "686637a86a182f5ad2ce052420d0d20d5529a0fb6bb8d8a14fc7c24cd60ee104",
-    "size":  105629,
-    "notes":  "רשימות כיתה מתחלקות שוב לתלמיד אחד בכל תוצאה, עם הכיתה, המספר ברשימה והכותרת שמעליה. האפליקציה כבר לא מוחקת שום פרט מהקובץ."
+    "versionCode":  11,
+    "versionName":  "1.5.3",
+    "url":  "https://daniel12312515312.github.io/lumen/finder/file-finder-1.5.3.apk",
+    "sha256":  "a3b67844df2d9059d1af4e0cb4324a1bc703ab6771948be3de679790b35f838a",
+    "size":  106173,
+    "notes":  "רשימות מבחן: תלמיד אחד בכל תוצאה עם הכיתה והחדר שלו, בלי הכותרת הארוכה ובלי שמות של תלמידים אחרים בהערות."
 }
