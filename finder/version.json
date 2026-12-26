@@ -1,8 +1,8 @@
 {
-    "versionCode":  18,
-    "versionName":  "1.6.2",
-    "url":  "https://daniel12312515312.github.io/lumen/finder/file-finder-1.6.2.apk",
-    "sha256":  "0ae66d3eda9b9eeb993172b388827b1be11e7c39a25dcef315e41d9b02a100b4",
-    "size":  125625,
-    "notes":  "חיפוש שם בקבצים מחוברים מראה תמיד את המידע מכל הקבצים, מסודר לפי שם הקובץ, גם אחרי שסיננת לפי קובץ אחד. אם השם לא נמצא באחד הקבצים, זה כתוב בכרטיס."
+    "versionCode":  19,
+    "versionName":  "1.6.3",
+    "url":  "https://daniel12312515312.github.io/lumen/finder/file-finder-1.6.3.apk",
+    "sha256":  "fc4865b8bcc005a0edfcebcd0f1e4cb2fbe5b2d7976c610e2968e8de9da0ca0d",
+    "size":  131173,
+    "notes":  "אפשר לשמור באפליקציה גם רשימות ענקיות, בלי מגבלת גודל. חיפוש שמות וחיבור של קבצים כבדים מהירים הרבה יותר. אם שמירה נכשלת, כתוב למה."
 }
