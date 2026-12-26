@@ -1,8 +1,8 @@
 {
-    "versionCode":  13,
-    "versionName":  "1.5.5",
-    "url":  "https://daniel12312515312.github.io/lumen/finder/file-finder-1.5.5.apk",
-    "sha256":  "c08ecc423ec1c66591487d96f3f4d760022aedc7ee2fff95a1487bec24cc4bbf",
-    "size":  107629,
-    "notes":  "הסרת המגבלה של 20 מגה על רשימות אנשים. כל קובץ נפתח בלי הגבלה."
+    "versionCode":  14,
+    "versionName":  "1.5.6",
+    "url":  "https://daniel12312515312.github.io/lumen/finder/file-finder-1.5.6.apk",
+    "sha256":  "fc2b8a522da710d7da83b9dfca8488384d5aad02e71191214f92391525554bae",
+    "size":  109681,
+    "notes":  "חיפוש לפי שם מלא: שם פרטי ושם משפחה יחד, בלי להתערבב עם רחוב באותו שם. המגבלה של 20 מגה לרשימות של פרטי אנשים חזרה, בגרסה המתוקנת שלא חוסמת קבצים אחרים."
 }
