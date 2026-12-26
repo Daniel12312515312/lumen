@@ -1,8 +1,8 @@
 {
-    "versionCode":  8,
-    "versionName":  "1.5.0",
-    "url":  "https://daniel12312515312.github.io/lumen/finder/file-finder-1.5.0.apk",
-    "sha256":  "a144f985640b09618dd676913e02f6e0a94746cb002799d40c8c8c18c43d1ca6",
-    "size":  103513,
-    "notes":  "סרגל כפתורים דק וכרטיס קטן וברור. כל תלמיד הוא תוצאה נפרדת גם כשיש כמה רשימות זו ליד זו. שמירת קבצים באפליקציה עם שם, וצ׳אט נפרד לכל קובץ."
+    "versionCode":  9,
+    "versionName":  "1.5.1",
+    "url":  "https://daniel12312515312.github.io/lumen/finder/file-finder-1.5.1.apk",
+    "sha256":  "899addc58ae537ead15c1736d40a6b62790b05c86763cdc10dc2fd4caf3661fe",
+    "size":  102641,
+    "notes":  "מספרי חדרים כבר לא נמחקים בטעות כאילו הם תעודות זהות. קריאת הקבצים חזרה לדרך של הגרסה הקודמת. העיצוב והצ׳אטים השמורים נשארו."
 }
