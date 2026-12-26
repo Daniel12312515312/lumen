@@ -1,8 +1,8 @@
 {
-    "versionCode":  20,
-    "versionName":  "1.6.4",
-    "url":  "https://daniel12312515312.github.io/lumen/finder/file-finder-1.6.4.apk",
-    "sha256":  "cc00637eaf37efd3816fe189e4240cdc3719368da3eee8cb1ca35b28ad2adf9f",
-    "size":  131625,
-    "notes":  "כשיש כמה אפשרויות לאותו שם, רואים כל אחת בנפרד ועוברים ביניהן בכפתורים. בקבצים מחוברים כל קובץ מופיע במסגרת משלו."
+    "versionCode":  21,
+    "versionName":  "1.7.0",
+    "url":  "https://daniel12312515312.github.io/lumen/finder/file-finder-1.7.0.apk",
+    "sha256":  "c9bea02ba4eecf38fa4bae80a2a74d112c2b64c172a5364b21d0025d2cf42349",
+    "size":  132773,
+    "notes":  "עיצוב חדש, כמו בוט בטלגרם: כפתורים קטנים ונקיים, תוצאות צפופות יותר, וכל קובץ בצבע משלו."
 }
