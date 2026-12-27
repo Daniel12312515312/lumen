@@ -1,8 +1,8 @@
 {
-    "versionCode":  25,
-    "versionName":  "1.9.0",
-    "url":  "https://daniel12312515312.github.io/lumen/finder/file-finder-1.9.0.apk",
-    "sha256":  "7540846abc7533a0b6b3aff6603498834332b7f589ab7019515266fed1c0ec43",
-    "size":  145673,
-    "notes":  "כפתורים חדשים בכרטיס: מעבר לאמא ומעבר לאבא. תיקון: בחיבור קבצים שם של הורה כבר לא נחשב לשם של האדם עצמו."
+    "versionCode":  26,
+    "versionName":  "1.9.1",
+    "url":  "https://daniel12312515312.github.io/lumen/finder/file-finder-1.9.1.apk",
+    "sha256":  "575b264b26229d0357784698cc67e0bda844ee2b28815cab7aeb7277d3b77370",
+    "size":  150521,
+    "notes":  "הכפתורים מעבר לאמא ומעבר לאבא עובדים בהרבה יותר סוגי קבצים: כותרות שונות, קובץ בלי כותרות, הערות ומספר זהות."
 }
