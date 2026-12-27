@@ -1,8 +1,8 @@
 {
-    "versionCode":  24,
-    "versionName":  "1.8.2",
-    "url":  "https://daniel12312515312.github.io/lumen/finder/file-finder-1.8.2.apk",
-    "sha256":  "9bed5c9a55dc2a51330cfe85311901e723d819d212a6c649905631f762ef1616",
-    "size":  143413,
-    "notes":  "קובצי TXT, CSV ו-DB נפתחים הרבה יותר מהר."
+    "versionCode":  25,
+    "versionName":  "1.9.0",
+    "url":  "https://daniel12312515312.github.io/lumen/finder/file-finder-1.9.0.apk",
+    "sha256":  "7540846abc7533a0b6b3aff6603498834332b7f589ab7019515266fed1c0ec43",
+    "size":  145673,
+    "notes":  "כפתורים חדשים בכרטיס: מעבר לאמא ומעבר לאבא. תיקון: בחיבור קבצים שם של הורה כבר לא נחשב לשם של האדם עצמו."
 }
