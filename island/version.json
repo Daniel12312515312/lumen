@@ -1,8 +1,8 @@
 {
-    "versionCode":  45,
-    "versionName":  "0.44.0",
-    "url":  "https://daniel12312515312.github.io/lumen/island/island-0.44.0.apk",
-    "sha256":  "23ba467a8b4e39aa11d730dbb0f07caf91aeea06d0af9991efdf1d5ba2b2ee0d",
+    "versionCode":  46,
+    "versionName":  "0.44.1",
+    "url":  "https://daniel12312515312.github.io/lumen/island/island-0.44.1.apk",
+    "sha256":  "3edf5a5cae97a9ee2d9eccb6844ffff268ad4ada9f18fd868cbd4e0bda749608",
     "size":  2267796,
-    "notes":  "• העטיפה גדלה מהאי אל תוך הנגן, והנגן נפתח ונסגר יחד עם האצבע\n• החלקה הצידה על האי מעבירה שיר\n• אחרי עצירה האי נשאר דקה\n• טיימר בלי מוזיקה נפתח בלחיצה, ומסתיים בזמן גם כשהמסך כבוי\n• עטיפה חדה יותר, ותמיד של השיר הנכון\n• פחות סוללה כשהמסך כבוי"
+    "notes":  "• אחרי עצירה האי נשאר 3 שניות ונעלם"
 }
