@@ -1,8 +1,8 @@
 {
-    "versionCode":  23,
-    "versionName":  "1.8.1",
-    "url":  "https://daniel12312515312.github.io/lumen/finder/file-finder-1.8.1.apk",
-    "sha256":  "1eede1514d9f087bc76bafec692067e3bdb8736613c540cbf61944aadecf150e",
-    "size":  142569,
-    "notes":  "\"הבא\" ו\"הקודם\" מגיבים מיד, גם כשכמה קבצים מחוברים, ואף לחיצה לא הולכת לאיבוד.\nקובצי אקסל וקובצי טקסט נפתחים הרבה יותר מהר."
+    "versionCode":  24,
+    "versionName":  "1.8.2",
+    "url":  "https://daniel12312515312.github.io/lumen/finder/file-finder-1.8.2.apk",
+    "sha256":  "9bed5c9a55dc2a51330cfe85311901e723d819d212a6c649905631f762ef1616",
+    "size":  143413,
+    "notes":  "קובצי TXT, CSV ו-DB נפתחים הרבה יותר מהר."
 }
