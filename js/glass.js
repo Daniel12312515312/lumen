@@ -198,7 +198,7 @@ function kindOf(el) {
   return 'lens';
 }
 function tag(el) {
-  if (el.id === 'tabbar' && matchMedia('(min-width: 1000px)').matches) return; // PC side menu: not floating
+  if (el.id === 'tabbar' && matchMedia('(min-width: 820px)').matches) return; // PC side menu: not floating
   el.dataset.glass = kindOf(el);
 }
 function untag(el) { delete el.dataset.glass; el.style.backdropFilter = ''; el.style.webkitBackdropFilter = ''; }

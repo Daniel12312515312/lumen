@@ -598,7 +598,7 @@ body.np-open #toast { bottom: calc(var(--safe-b) + 150px); }
 
 /* ───────── Floating glass dock (phone) ───────── */
 .tab-ind { display: none; }
-@media (max-width: 999px) {
+@media (max-width: 819px) {
   :root { --tab-h: 80px; }
   #tabbar { left: 14px; right: 14px; bottom: calc(var(--safe-b) + 12px); height: 62px; padding: 6px; border-radius: 31px;
     background: rgba(22,22,28,.62);
@@ -618,7 +618,7 @@ body.np-open #toast { bottom: calc(var(--safe-b) + 150px); }
 @keyframes dock-in { from { transform: translate3d(0, 30px, 0) scale(.94); opacity: 0; } }
 
 /* ───────── PC layout ───────── */
-@media (min-width: 1000px) {
+@media (min-width: 820px) {
   :root { --side-w: 248px; --bar-h: 92px; }
 
   /* side menu */
@@ -678,7 +678,7 @@ body.np-open #toast { bottom: calc(var(--safe-b) + 150px); }
   #mini { display: none !important; }
   #dbar:not(.hidden) { display: grid; }
   #dbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 7; height: var(--bar-h);
-    grid-template-columns: minmax(0, 1fr) minmax(400px, 1.4fr) minmax(0, 1fr); align-items: center; gap: 24px; padding: 0 20px;
+    grid-template-columns: minmax(0, 1fr) minmax(250px, 1.4fr) minmax(max-content, 1fr); align-items: center; gap: 24px; padding: 0 20px;
     background: rgba(8,8,12,.66); backdrop-filter: blur(30px) saturate(1.4); -webkit-backdrop-filter: blur(30px) saturate(1.4); }
   .db-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
   .db-now { display: flex; align-items: center; gap: 14px; min-width: 0; text-align: left; }
@@ -735,7 +735,7 @@ body.np-open #toast { bottom: calc(var(--safe-b) + 150px); }
 }
 
 /* ───────── Playlist / album header on PC (phone: see Liquid glass) ───────── */
-@media (min-width: 1000px) {
+@media (min-width: 820px) {
   .ch { padding: 18px 20px 0; }
   .ch-bg { height: 640px; }
   .ch-art-wrap { --cw: 270px; }
@@ -777,7 +777,7 @@ body.np-open #toast { bottom: calc(var(--safe-b) + 150px); }
 
 /* ───────── Desktop volume ───────── */
 .db-vol { display: none; }
-@media (min-width: 1000px) {
+@media (min-width: 820px) {
   .db-vol { display: flex; align-items: center; gap: 2px; width: 132px; flex: none; }
   .db-vbar { flex: 1; padding: 10px 0; cursor: pointer; touch-action: none; }
   .db-vbar .np-bar { height: 4px; }
@@ -788,7 +788,7 @@ body.np-open #toast { bottom: calc(var(--safe-b) + 150px); }
   .db-vol.locked .db-vbar { cursor: not-allowed; }
   .db-right .np-device { max-width: 120px; }
 }
-@media (min-width: 1000px) and (max-width: 1360px) {
+@media (min-width: 820px) and (max-width: 1480px) {
   .db-right .np-device span { display: none; }
 }
 .icon-btn.on .i.icon-out { animation: icon-out .22s ease-out both; } /* the like "pop" must not hold the old heart back */
@@ -921,7 +921,7 @@ body.np-open #toast { bottom: calc(var(--safe-b) + 150px); }
 .search-box.lg:focus-within { background: linear-gradient(180deg, rgba(255,255,255,.18), rgba(255,255,255,.06)), rgba(14,14,20,.16); }
 
 /* ── Dock (phone) ── */
-@media (max-width: 999px) {
+@media (max-width: 819px) {
   :root { --tab-h: 84px; --mini-h: 64px; }
   #tabbar.lg { --lg-bezel: 22; --lg-depth: 14; --lg-blur: 3.5; left: 16px; right: 16px; bottom: calc(var(--safe-b) + 12px); height: 66px; padding: 6px; border-radius: 33px;
     background: linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.03)), rgba(12,12,18,.3);
@@ -962,7 +962,7 @@ body.np-open #toast { bottom: calc(var(--safe-b) + 150px); }
 .np-bottom .ctl { background: none; box-shadow: none; border-radius: 50%; }
 .np-bottom .ctl.on { background: var(--sg); box-shadow: var(--rim-soft); }
 /* the bottom row sits clear of the screen edge and the gesture bar */
-@media (max-width: 999px) { .np-controls { padding-bottom: calc(18px + var(--safe-b)); } #np { padding-bottom: 0; } .np-bottom { margin-top: 6px; } .np-buttons { margin-bottom: 4px; } }
+@media (max-width: 819px) { .np-controls { padding-bottom: calc(18px + var(--safe-b)); } #np { padding-bottom: 0; } .np-bottom { margin-top: 6px; } .np-buttons { margin-bottom: 4px; } }
 .np-art { outline: 1px solid rgba(255,255,255,.14); outline-offset: -1px; transition: transform .7s var(--spring), border-radius .4s;
   box-shadow: 0 30px 70px rgba(0,0,0,.55), 0 0 90px -24px color-mix(in srgb, var(--accent) 65%, transparent); }
 #np.paused[data-mode="cover"] .np-art { box-shadow: 0 30px 70px rgba(0,0,0,.55), 0 0 90px -24px color-mix(in srgb, var(--accent) 65%, transparent); }
@@ -1000,7 +1000,7 @@ body.np-open #toast { bottom: calc(var(--safe-b) + 150px); }
   /* the app reaches the very top of the window; the close / minimise buttons float on the same background */
   #drag { display: block; position: fixed; top: 0; left: 0; right: 0; height: var(--tb); z-index: 50; -webkit-app-region: drag; app-region: drag; }
 }
-@media (min-width: 1000px) {
+@media (min-width: 820px) {
   :root { --tb: 0px; }
   @media (display-mode: window-controls-overlay) { :root { --tb: env(titlebar-area-height, 34px); } }
   /* side menu and player bar fade into the background instead of ending in a hard edge */
@@ -1021,7 +1021,7 @@ body.np-open #toast { bottom: calc(var(--safe-b) + 150px); }
 }
 
 /* ───────── PC: the side menu and lists are not floating glass ───────── */
-@media (min-width: 1000px) {
+@media (min-width: 820px) {
   #tabbar.lg { --lg-off: 1; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; box-shadow: none; border-radius: 0; }
   .tab-ind { display: none; }
   .list, .tracklist, .lib-list { margin: 0; }
@@ -1097,7 +1097,7 @@ body.np-open #np-bg .bg-layer { animation-play-state: running; } /* only the son
 .np-context b { font-size: 14px; margin-top: 1px; }
 
 /* cover mode: a big rounded cover, title row under it */
-.np-head { --art: min(calc(100vw - 56px), calc(100dvh - 520px)); padding: 0 28px; }
+.np-head { --art: min(calc(100vw - 56px), max(72px, calc(100dvh - 520px))); padding: 0 28px; }
 .np-art { border-radius: 22px; }
 .np-meta { margin-top: 26px; }
 .np-title { font-size: 23px; font-weight: 800; letter-spacing: -.02em; }
@@ -1111,7 +1111,7 @@ body.np-open #np-bg .bg-layer { animation-play-state: running; } /* only the son
 
 /* the glass slab */
 .np-controls { padding: 0 12px 12px; }
-@media (max-width: 999px) { .np-controls { padding-bottom: calc(12px + var(--safe-b)); } }
+@media (max-width: 819px) { .np-controls { padding-bottom: calc(12px + var(--safe-b)); } }
 #np:not([data-mode="cover"]) .np-controls { padding-top: 0; background: none; }
 .np-card { position: relative; border-radius: 34px; padding: 8px 20px 10px; }
 #np.idle[data-mode="lyrics"] .np-controls { transform: translateY(40px); }
@@ -1148,7 +1148,7 @@ body.np-open #np-bg .bg-layer { animation-play-state: running; } /* only the son
 .ly-track { padding: 0 30px 0 26px; }
 .ly-line { padding: 12px 0; }
 .ly-inner { font-weight: 800; line-height: 1.22; letter-spacing: -.02em; --sa: .3; --ua: .3; }
-@media (max-width: 999px) { .ly-inner { font-size: clamp(26px, 7.4vw, 33px); } }
+@media (max-width: 819px) { .ly-inner { font-size: clamp(26px, 7.4vw, 33px); } }
 .ly-line.active .ly-inner { --sa: 1; --ua: .42; }
 .lyrics.manual .ly-line:not(.active) .ly-inner { --sa: .55; --ua: .55; }
 .w { padding: .08em .02em; margin: -.08em -.02em; }
@@ -1185,7 +1185,7 @@ html.lg-prism .np-card.lg, html.lg-prism .sheet.lg { background: linear-gradient
   transition: opacity .3s ease, transform .4s cubic-bezier(.5, 0, .75, .2), visibility 0s linear .4s; }
 
 /* ───────── PC: the new look on the desktop layout too ───────── */
-@media (min-width: 1000px) {
+@media (min-width: 820px) {
   /* player bar: a floating slab of Rainbow glass; the page scrolls on underneath it */
   #dbar.lg { --lg-bezel: 20; --lg-depth: 12; --lg-blur: 7; left: calc(var(--side-w) + 16px); right: 16px; bottom: 14px; height: 80px; border-radius: 28px; padding: 0 18px;
     background: linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.03)), rgba(12,12,18,.42);
@@ -1220,7 +1220,7 @@ html.lg-prism .np-card.lg, html.lg-prism .sheet.lg { background: linear-gradient
 
 /* PC: the side menu's shade fades far into the page with an eased curve, so menu and page read as one surface
    (it used to drop to nothing right at the menu's edge, which looked like a cut). Static: costs nothing per frame. */
-@media (min-width: 1000px) {
+@media (min-width: 820px) {
   #tabbar { background: none; }
   #app::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--side-w) + 300px); pointer-events: none;
     background: linear-gradient(90deg, rgba(0,0,0,.58) 0%, rgba(0,0,0,.54) 28%, rgba(0,0,0,.45) 40%, rgba(0,0,0,.33) 52%,
@@ -1304,7 +1304,7 @@ body.rc-open #app, body.rc-open #np { visibility: hidden; }
 .rc-play .i { width: 20px; height: 20px; }
 .rc-done { background: rgba(255,255,255,.12); box-shadow: var(--rim-soft); margin-top: 10px; }
 .rc-play:active, .rc-done:active { transform: scale(.97); }
-@media (min-width: 1000px) {
+@media (min-width: 820px) {
   .rc-slide { max-width: 520px; }
   .rc-card .rc-collage { max-height: 42vh; margin: 0 auto; }
 }
@@ -1319,7 +1319,7 @@ body.rc-open #app, body.rc-open #np { visibility: hidden; }
 .st-recap b { font-size: 22px; font-weight: 850; letter-spacing: -.02em; }
 .st-recap span { font-size: 12.5px; color: rgba(255,255,255,.7); font-weight: 600; }
 .st-recap .i { position: absolute; right: 12px; top: 12px; width: 20px; height: 20px; opacity: .8; }
-@media (min-width: 1000px) { .st-recaps { padding-left: 0; padding-right: 0; } }
+@media (min-width: 820px) { .st-recaps { padding-left: 0; padding-right: 0; } }
 
 /* Search: things you opened (each one removable) */
 .recent-h { align-items: flex-end; gap: 12px; }
@@ -1336,7 +1336,7 @@ body.rc-open #app, body.rc-open #np { visibility: hidden; }
 
 /* ───────── PC full screen: big cover on the left, big lyrics on the right, controls fade away ───────── */
 #np-full, .db-full { display: none; }
-@media (min-width: 1000px) {
+@media (min-width: 820px) {
   #np-full, .db-full { display: grid; }
   #np-full { margin-left: auto; margin-right: 8px; }
   #np.full .np-main { grid-template-columns: minmax(380px, 42%) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); column-gap: 72px; padding: 0 72px; }
@@ -1368,23 +1368,26 @@ body.rc-open #app, body.rc-open #np { visibility: hidden; }
 /* the way out of full screen stays on screen even in a narrow window */
 #np.full #np-full { display: grid; margin-left: auto; margin-right: 8px; }
 
+/* the song's name stays right under the cover (the phone's stretchy title row must not leak in here) */
+@media (min-width: 820px) { #np .np-meta, #np:not([data-mode="cover"]) .np-meta { flex: none; } }
+
 /* full screen: cover, song name and controls are one column of the same width, stacked (never on top of each other) */
-@media (min-width: 1000px) {
-  #np.full { --col: max(340px, min(calc((100vw - 144px) * .42 - 20px), calc(100vh - 340px), 760px)); }
+@media (min-width: 820px) {
+  #np.full { --col: max(340px, min(calc((100vw - 144px) * .42 - 20px), calc(100vh - 372px), 760px)); }
   #np.full .np-main { grid-template-columns: var(--col) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; padding: 0 72px 30px; }
-  #np.full:not([data-mode="cover"]) .np-head, #np.full .np-head { --art: min(var(--col), calc(100vh - 340px)); justify-content: flex-end; padding: 0; }
+  #np.full:not([data-mode="cover"]) .np-head, #np.full .np-head { --art: min(var(--col), calc(100vh - 372px)); justify-content: flex-end; padding: 0; }
   #np.full .np-panel { grid-row: 1 / span 2; }
   #np.full .np-controls, #np.full:not([data-mode="cover"]) .np-controls { position: static; width: auto; min-width: 0; max-width: none; padding: 22px 0 0; }
 }
 
 /* player bar in a narrower window: the side groups take only the room they need */
-@media (min-width: 1000px) and (max-width: 1360px) {
+@media (min-width: 820px) and (max-width: 1480px) {
   #dbar { grid-template-columns: minmax(0, 1fr) minmax(250px, 1.5fr) auto; gap: 18px; }
   .db-buttons { gap: 6px; }
   .db-right { gap: 0; }
   .db-vol { width: 104px; }
 }
-@media (min-width: 1000px) and (max-width: 1180px) {
+@media (min-width: 820px) and (max-width: 1180px) {
   :root { --side-w: 212px; }
   .db-sleep:not(.on) { display: none; } /* still in the song's ⋯ menu */
   .db-right .icon-btn, .db-right .np-device { width: 36px; padding: 0; justify-content: center; }
@@ -1393,15 +1396,78 @@ body.rc-open #app, body.rc-open #np { visibility: hidden; }
 }
 
 /* a standing screen (or a tall window): cover on top, lyrics in the middle, controls at the bottom */
-@media (min-width: 1000px) and (max-aspect-ratio: 1/1) {
+@media (min-width: 820px) and (max-aspect-ratio: 1/1) {
   #np, #np.full { --col: min(calc(100vw - 160px), 760px); }
   #np .np-main, #np.full .np-main { grid-template-columns: var(--col); grid-template-rows: auto minmax(0, 1fr) auto; justify-content: center; row-gap: 0; padding: 0 0 36px; }
   #np .np-head, #np:not([data-mode="cover"]) .np-head, #np.full .np-head, #np.full:not([data-mode="cover"]) .np-head {
-    grid-column: 1; grid-row: 1; justify-content: flex-start; padding: 12px 0 0; --art: min(var(--col), 34vh); }
+    grid-column: 1; grid-row: 1; justify-content: flex-start; padding: 12px 0 0; --art: min(var(--col), 34vh, max(150px, calc(100vh - 640px))); }
   #np.full .np-head, #np.full:not([data-mode="cover"]) .np-head { --art: min(var(--col), 38vh); }
   #np .np-panel, #np:not([data-mode="cover"]) .np-panel, #np.full .np-panel { grid-column: 1; grid-row: 2; margin-top: 18px; }
   #np .np-controls, #np:not([data-mode="cover"]) .np-controls, #np.full .np-controls, #np.full:not([data-mode="cover"]) .np-controls { grid-column: 1; grid-row: 3; padding: 18px 0 0; }
-  #np .ly-inner { font-size: 40px; }
-  #np.full .ly-inner { font-size: 50px; }
+  #np .ly-inner { font-size: clamp(30px, 3.8vw, 40px); }
+  #np.full .ly-inner { font-size: clamp(34px, 4.6vw, 50px); }
   #np .ly-track { padding: 0; }
+}
+
+/* half-screen PC windows (820–999): still the PC layout, with the side menu folded to icons */
+@media (min-width: 820px) and (max-width: 999px) {
+  :root { --side-w: 76px; }
+  #tabbar { padding-left: 10px; padding-right: 10px; }
+  .side-brand { justify-content: center; padding: 0 0 18px; }
+  .side-brand span, .tab span, .side-h, .side-text, .side-install { display: none; }
+  .tab { justify-content: center; padding: 0; }
+  .side-item { justify-content: center; padding: 6px 0; }
+  .view { padding-left: 24px; padding-right: 24px; }
+  .shortcuts { grid-template-columns: repeat(3, 1fr); }
+  #np .np-main { column-gap: 36px; padding: 0 32px 24px; }
+  #np.full .np-main { column-gap: 44px; padding: 0 40px 24px; }
+}
+/* the song's name keeps a readable width: pressing it opens the lyrics, so the lyrics button can go */
+@media (min-width: 820px) and (max-width: 1300px) {
+  #dbar { grid-template-columns: minmax(0, 1fr) minmax(250px, 1.15fr) auto; gap: 14px; }
+  .db-right [data-act="lyrics"] { display: none; }
+  .db-now { gap: 10px; }
+  .db-vol { width: 84px; }
+}
+
+/* narrowest: a running sleep timer shows as the lit moon only, and the volume folds to its button */
+@media (min-width: 820px) and (max-width: 1060px) {
+  .db-sleep.on { width: 36px !important; padding: 0 !important; }
+  .db-sleep.on span { display: none; }
+  #dbar:has(.db-sleep.on) .db-vbar { display: none; }
+  #dbar:has(.db-sleep.on) .db-vol { width: auto; }
+}
+
+/* low PC windows: no room for a big cover, so a small one sits beside the song's name, right above the controls */
+@media (min-width: 820px) and (max-height: 660px) and (min-aspect-ratio: 1/1) {
+  #np .np-head, #np:not([data-mode="cover"]) .np-head, #np.full .np-head, #np.full:not([data-mode="cover"]) .np-head {
+    --art: clamp(56px, calc(100vh - 400px), 150px); flex-direction: row; align-items: flex-end; justify-content: flex-start; gap: 16px; }
+  #np .np-art-wrap, #np:not([data-mode="cover"]) .np-art-wrap { margin: 0; }
+  #np .np-meta, #np:not([data-mode="cover"]) .np-meta, #np.full .np-meta { flex: 1; margin: 0; min-height: min(var(--art), 64px); }
+  #np .np-art, #np:not([data-mode="cover"]) .np-art, #np.full .np-art { border-radius: 14px; box-shadow: 0 10px 26px rgba(0,0,0,.45); }
+  #np .np-title, #np:not([data-mode="cover"]) .np-title, #np.full .np-title { font-size: 21px; }
+  #np .np-artist, #np:not([data-mode="cover"]) .np-artist, #np.full .np-artist { font-size: 15px; }
+  #np.full .ly-inner { font-size: clamp(30px, 3vw, 46px); }
+}
+
+/* small windows (under 820): the phone layout, but it stays one tidy centred column instead of stretching */
+@media (min-width: 600px) and (max-width: 819px) {
+  .np-card { max-width: 560px; margin-left: auto; margin-right: auto; }
+  #np:not([data-mode="cover"]) .np-head, #np[data-mode="cover"] .np-meta { width: 100%; max-width: 600px; margin-left: auto; margin-right: auto; }
+  .ly-track { padding-left: max(26px, calc((100% - 556px) / 2)); padding-right: max(30px, calc((100% - 556px) / 2)); }
+  #tabbar.lg, #mini.lg { left: max(16px, calc((100vw - 600px) / 2)); right: max(16px, calc((100vw - 600px) / 2)); }
+}
+@media (min-width: 480px) and (max-width: 819px) and (max-height: 660px) {
+  #np[data-mode="cover"] .np-head { --art: clamp(64px, calc(100dvh - 330px), 160px); flex-direction: row; align-items: center; justify-content: flex-start; gap: 18px; }
+  #np[data-mode="cover"] .np-art-wrap { margin: 0; }
+  #np[data-mode="cover"] .np-meta { flex: 1; margin: 0; }
+}
+@media (max-width: 819px) and (max-height: 520px) {
+  .np-top { height: 54px; }
+  .np-card { padding: 0 18px 6px; }
+  .np-buttons { margin-top: 0; margin-bottom: 2px; }
+  .np-card .ctl { width: 44px; height: 44px; }
+  .np-card .ctl.play { width: 54px; height: 54px; }
+  .np-bottom { padding-top: 4px; margin-top: 0; }
+  .ly-pill { height: 34px; }
 }

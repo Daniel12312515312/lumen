@@ -132,7 +132,7 @@ function applyColors(info) {
   // phone: the status bar stays pure black (the screen reads as one piece). PC: the window's title bar takes the
   // background's own colour, so it melts into the app instead of sitting on top as a black strip
   let tc = '#000000';
-  if (matchMedia('(min-width: 1000px)').matches && info.avg) {
+  if (matchMedia('(min-width: 820px)').matches && info.avg) {
     const k = .82 * Math.max(.3, 1 - (.1 + info.lum * .2) - .1); // the colour layer's opacity × the shade on top
     tc = '#' + info.avg.map(v => Math.round(Math.min(255, v * k)).toString(16).padStart(2, '0')).join('');
   }

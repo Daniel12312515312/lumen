@@ -14,7 +14,7 @@ const np = $('#np');
 const app = $('#app');
 const mini = $('#mini');
 const dbar = $('#dbar');
-const wide = matchMedia('(min-width: 1000px)'); // desktop layout: side menu, player bar, cover + lyrics side by side
+const wide = matchMedia('(min-width: 820px)'); // desktop layout: side menu, player bar, cover + lyrics side by side
 const isDesktop = () => wide.matches;
 const D = {
   art: $('.db-art', dbar), title: $('.db-title', dbar), artist: $('.db-artist', dbar), like: $('.db-like', dbar),

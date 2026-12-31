@@ -11,7 +11,7 @@ const bar = $('#handoff');
 let pending = null, watching = false, dismissed = null;
 
 /** Lumen is running on a phone (not the PC layout). */
-export const onPhone = () => /Android|iPhone|iPad/i.test(navigator.userAgent) && !matchMedia('(min-width: 1000px)').matches;
+export const onPhone = () => /Android|iPhone|iPad/i.test(navigator.userAgent) && !matchMedia('(min-width: 820px)').matches;
 
 /** Remember which Spotify device is this phone (when it's picked from the phone). */
 export function rememberPhone(d) {
