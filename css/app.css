@@ -1363,3 +1363,45 @@ body.rc-open #app, body.rc-open #np { visibility: hidden; }
   #np.full.idle[data-mode="lyrics"] .np-controls { transform: translate3d(0, 18px, 0); }
   .db-full .i { width: 18px !important; height: 18px !important; }
 }
+
+/* ───────── PC windows of every shape: moving Lumen to another screen re-lays it out cleanly ───────── */
+/* the way out of full screen stays on screen even in a narrow window */
+#np.full #np-full { display: grid; margin-left: auto; margin-right: 8px; }
+
+/* full screen: cover, song name and controls are one column of the same width, stacked (never on top of each other) */
+@media (min-width: 1000px) {
+  #np.full { --col: max(340px, min(calc((100vw - 144px) * .42 - 20px), calc(100vh - 340px), 760px)); }
+  #np.full .np-main { grid-template-columns: var(--col) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; padding: 0 72px 30px; }
+  #np.full:not([data-mode="cover"]) .np-head, #np.full .np-head { --art: min(var(--col), calc(100vh - 340px)); justify-content: flex-end; padding: 0; }
+  #np.full .np-panel { grid-row: 1 / span 2; }
+  #np.full .np-controls, #np.full:not([data-mode="cover"]) .np-controls { position: static; width: auto; min-width: 0; max-width: none; padding: 22px 0 0; }
+}
+
+/* player bar in a narrower window: the side groups take only the room they need */
+@media (min-width: 1000px) and (max-width: 1360px) {
+  #dbar { grid-template-columns: minmax(0, 1fr) minmax(250px, 1.5fr) auto; gap: 18px; }
+  .db-buttons { gap: 6px; }
+  .db-right { gap: 0; }
+  .db-vol { width: 104px; }
+}
+@media (min-width: 1000px) and (max-width: 1180px) {
+  :root { --side-w: 212px; }
+  .db-sleep:not(.on) { display: none; } /* still in the song's ⋯ menu */
+  .db-right .icon-btn, .db-right .np-device { width: 36px; padding: 0; justify-content: center; }
+  .db-sleep.on { width: auto !important; padding: 0 8px !important; }
+  .db-vol { width: 92px; }
+}
+
+/* a standing screen (or a tall window): cover on top, lyrics in the middle, controls at the bottom */
+@media (min-width: 1000px) and (max-aspect-ratio: 1/1) {
+  #np, #np.full { --col: min(calc(100vw - 160px), 760px); }
+  #np .np-main, #np.full .np-main { grid-template-columns: var(--col); grid-template-rows: auto minmax(0, 1fr) auto; justify-content: center; row-gap: 0; padding: 0 0 36px; }
+  #np .np-head, #np:not([data-mode="cover"]) .np-head, #np.full .np-head, #np.full:not([data-mode="cover"]) .np-head {
+    grid-column: 1; grid-row: 1; justify-content: flex-start; padding: 12px 0 0; --art: min(var(--col), 34vh); }
+  #np.full .np-head, #np.full:not([data-mode="cover"]) .np-head { --art: min(var(--col), 38vh); }
+  #np .np-panel, #np:not([data-mode="cover"]) .np-panel, #np.full .np-panel { grid-column: 1; grid-row: 2; margin-top: 18px; }
+  #np .np-controls, #np:not([data-mode="cover"]) .np-controls, #np.full .np-controls, #np.full:not([data-mode="cover"]) .np-controls { grid-column: 1; grid-row: 3; padding: 18px 0 0; }
+  #np .ly-inner { font-size: 40px; }
+  #np.full .ly-inner { font-size: 50px; }
+  #np .ly-track { padding: 0; }
+}
