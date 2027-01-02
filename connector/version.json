@@ -1,8 +1,8 @@
 {
-    "versionCode":  48,
-    "versionName":  "0.9.21",
-    "url":  "https://daniel12312515312.github.io/lumen/connector/connector-0.9.21.apk",
-    "sha256":  "b9cf8591005847c2955c6b3423d82090088712e6c30b23df8a9eab8fe3b9c275",
-    "size":  9658963,
-    "notes":  "שמע כמעט בלי דיליי: הטלפון כרמקול וכמיקרופון עובדים עם השהיה נמוכה שלא מצטברת, והשהיה האמיתית מוצגת במסך אודיו"
+    "versionCode":  49,
+    "versionName":  "0.9.22",
+    "url":  "https://daniel12312515312.github.io/lumen/connector/connector-0.9.22.apk",
+    "sha256":  "3864e93798121d045a765edb0ad059d11b16a3d22959fea86417a9121ca808b3",
+    "size":  9666587,
+    "notes":  "כמה טלפונים כרמקול אחד: כל הטלפונים המחוברים מנגנים את המחשב באותו רגע, עם כיוון עדין לכל טלפון"
 }
