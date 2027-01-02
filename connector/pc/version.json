@@ -1,8 +1,8 @@
 {
-    "version":  "0.8.3",
-    "url":  "https://daniel12312515312.github.io/lumen/connector/pc/Connector-0.8.3.exe",
-    "sha256":  "1abf08b559ef6ddfb6e99c29f4c5a06ba48b3478a9a2ba340ed92342973c5d4b",
-    "size":  28649906,
-    "notes":  "כמה טלפונים כרמקול אחד: כל הטלפונים המחוברים מנגנים את המחשב באותו רגע, עם כיוון עדין לכל טלפון",
-    "sig":  "881NFxIm/2S1H5Qn98D1dG86V5WwUVbRxvOI09TwaaRCbw7yQXr0Y1fAzYSZeHNekUmkx8HA6kxmcnW31y9MWQ=="
+    "version":  "0.8.4",
+    "url":  "https://daniel12312515312.github.io/lumen/connector/pc/Connector-0.8.4.exe",
+    "sha256":  "819501abf5ffc303539137abb6f3e72dddd4164f59f0a1bc68e9f362f9be5e37",
+    "size":  28670386,
+    "notes":  "מצב קולנוע: שני טלפונים בקצוות השולחן הופכים לרמקול שמאלי וימני מסונכרנים. יש כפתורים להחלפת צדדים ולצליל בדיקה. הדיליי ירד עוד, ואחרי הפסקה בצליל הוא כבר לא גדל.",
+    "sig":  "VdUlYph85dT1KeEAH/H1boGakrwCp1d47H4iXl/udMV/k6bxb7s9g1HXuIOM6+jHk1mflQZ7eE8l6Iup7UI95A=="
 }
