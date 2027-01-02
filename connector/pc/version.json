@@ -1,8 +1,8 @@
 {
-    "version":  "0.8.2",
-    "url":  "https://daniel12312515312.github.io/lumen/connector/pc/Connector-0.8.2.exe",
-    "sha256":  "05fe8ca232ac38c6450afb08a691ae77faf19d1ccce6d180f0cb1f061bfb65aa",
-    "size":  28645810,
-    "notes":  "שמע כמעט בלי דיליי: הטלפון כרמקול וכמיקרופון עובדים עם השהיה נמוכה שלא מצטברת, והשהיה האמיתית מוצגת במסך אודיו",
-    "sig":  "unMRbqk5M3sX4Rtp1gLnLd9acet2ewrZDhSLfCdDNv8YS2Kx6rOow0eS7KYWoUjxMxXihw0RrBWe5xitVHLoVg=="
+    "version":  "0.8.3",
+    "url":  "https://daniel12312515312.github.io/lumen/connector/pc/Connector-0.8.3.exe",
+    "sha256":  "1abf08b559ef6ddfb6e99c29f4c5a06ba48b3478a9a2ba340ed92342973c5d4b",
+    "size":  28649906,
+    "notes":  "כמה טלפונים כרמקול אחד: כל הטלפונים המחוברים מנגנים את המחשב באותו רגע, עם כיוון עדין לכל טלפון",
+    "sig":  "881NFxIm/2S1H5Qn98D1dG86V5WwUVbRxvOI09TwaaRCbw7yQXr0Y1fAzYSZeHNekUmkx8HA6kxmcnW31y9MWQ=="
 }
