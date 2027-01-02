@@ -1,8 +1,8 @@
 {
-    "versionCode":  47,
-    "versionName":  "0.9.20",
-    "url":  "https://daniel12312515312.github.io/lumen/connector/connector-0.9.20.apk",
-    "sha256":  "5a090b27ae4040d9d5ab6e26a7b00ba8eac6202f6ae75d46dc57a2029a92bf75",
-    "size":  9650479,
-    "notes":  "סאונד נקי בשיקוף שמע מהמחשב: בלי קרקושים וקטיעות (Opus דרך השרת, באפר חכם, החלקת קליקים)"
+    "versionCode":  48,
+    "versionName":  "0.9.21",
+    "url":  "https://daniel12312515312.github.io/lumen/connector/connector-0.9.21.apk",
+    "sha256":  "b9cf8591005847c2955c6b3423d82090088712e6c30b23df8a9eab8fe3b9c275",
+    "size":  9658963,
+    "notes":  "שמע כמעט בלי דיליי: הטלפון כרמקול וכמיקרופון עובדים עם השהיה נמוכה שלא מצטברת, והשהיה האמיתית מוצגת במסך אודיו"
 }
