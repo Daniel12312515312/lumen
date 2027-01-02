@@ -1,8 +1,8 @@
 {
-    "versionCode":  49,
-    "versionName":  "0.9.22",
-    "url":  "https://daniel12312515312.github.io/lumen/connector/connector-0.9.22.apk",
-    "sha256":  "3864e93798121d045a765edb0ad059d11b16a3d22959fea86417a9121ca808b3",
-    "size":  9666587,
-    "notes":  "כמה טלפונים כרמקול אחד: כל הטלפונים המחוברים מנגנים את המחשב באותו רגע, עם כיוון עדין לכל טלפון"
+    "versionCode":  50,
+    "versionName":  "0.9.23",
+    "url":  "https://daniel12312515312.github.io/lumen/connector/connector-0.9.23.apk",
+    "sha256":  "511b7a3b01f862b0816fd87dd323c2482745441b08327847fae6be1a3eb45888",
+    "size":  9678187,
+    "notes":  "מצב קולנוע בלשונית אודיו: שני טלפונים בקצוות השולחן, אחד רמקול שמאלי ואחד ימני, מסונכרנים. הדיליי ירד עוד, הצליל נקי יותר, וקטיעה קצרה ב-Wi-Fi כמעט לא נשמעת. צריך את Connector 0.8.4 במחשב."
 }
